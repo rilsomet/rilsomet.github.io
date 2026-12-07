@@ -390,6 +390,14 @@ window.__BS = {igrat};
   const proba = location.pathname.includes('-proba'); // проверочная копия сайта — заявки помечаются
   const metka = [q.get('f'), q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ') || (document.referrer ? 'с сайта ' + new URL(document.referrer).hostname : 'прямой заход');
   const otkuda = (proba ? 'проверочная копия · ' : '') + metka;
+  // Счётчик заходов для воронки в Content OS: без личных данных — что случилось, метка, телефон/компьютер (включён 07.12).
+  const SCHET = true;
+  const otmetka = {};
+  const schet = (sobytie) => { if (!SCHET || otmetka[sobytie]) return; otmetka[sobytie] = 1;
+    try { fetch(ZAYAVKI_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ tip: 'zahod', sobytie, otkuda, ustr: matchMedia('(pointer:coarse)').matches ? 'telefon' : 'kompyuter' }) }).catch(() => {}); } catch (e) {} };
+  schet('sait');
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#bron"],[data-bron]')) schet('okno'); });
   const knTekst = kn.textContent;
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); if (kn.disabled) return;
