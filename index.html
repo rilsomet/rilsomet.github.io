@@ -8,7 +8,9 @@
 <link rel="preload" href="shrifty/stolzl_medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="shrifty/stolzl_book.woff2" as="font" type="font/woff2" crossorigin>
 <!-- до первой отрисовки: шапка и всё вокруг оффера скрыты, пока идёт вступление — без мелькания в первые доли секунды -->
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vst-idet');</script>
+<!-- пришёл из второго сообщения бота (ссылка с #x2): вступления нет, окно брони уже открыто с первого кадра, без выезда (слово владельца 08.12) -->
+<script>{ const k = document.documentElement; if (new URLSearchParams(location.hash.slice(1)).has('x2')) k.classList.add('br-x2-vhod', 'br-otkr', 'br-srazu');
+  else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) k.classList.add('vst-idet'); }</script>
 <style>
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
    PICTURE: живая сцена 9:16 из системы монтажа в карточке. COLOUR: #F5F5F7 фон, #1D1D1F текст, два серых; акцент — синий
@@ -196,7 +198,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     zhdat.then(idti, idti);
   };
   window.__VST = {igrat, blik: posle};
-  igrat(); }
+  if (!kor.classList.contains('br-x2-vhod')) igrat(); }
 </script>
 
 <style>
@@ -638,6 +640,7 @@ window.__BS = {igrat};
 .br-gotovo .br-kanal svg{color:var(--seryy)}
 .br.gotovo form{display:none}.br.gotovo .br-gotovo{display:block}.br.gotovo .br-gotovo i{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.br,.br-fon,.br-gotovo i{transition:none}}
+html.br-srazu .br,html.br-srazu .br-fon{transition:none}
 </style>
 <section class="fin v-sin r-a" id="bron" aria-labelledby="fin-zag">
 <div class="fin-k">
@@ -771,6 +774,9 @@ window.__BS = {igrat};
     otpravit(body);
   });
   const gotovoX2 = () => { otkr(); gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; br.classList.add('gotovo'); };
+  // вход из второго сообщения бота: окно уже открыто с первого кадра (класс br-otkr стоит с самого начала страницы), здесь только
+  // включаем ×2 и подставляем ник; плавность возвращаем после первой отрисовки — чтобы закрытие и следующие открытия шли как обычно
+  if (izX2) { tOtkr = Date.now(); otkr(); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('br-srazu'))); }
   window.__BR = {gotovoX2, x2: () => { x2rezhim = true; otkr(); }, otkr, zakr, gotovo: () => { otkr(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
 </script>
 
