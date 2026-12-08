@@ -578,7 +578,7 @@ window.__BS = {igrat};
 .kn:disabled{opacity:.35;cursor:default;background:var(--sin)}
 /* окно брони */
 .br-fon{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease}
-.br{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:92vh;overflow:auto;padding:10px var(--f-pole) calc(var(--f-pole) + env(safe-area-inset-bottom));border-radius:var(--f-radius) var(--f-radius) 0 0;background:#fff;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.br{position:fixed;left:0;right:0;bottom:-120px;z-index:41;max-width:560px;margin:0 auto;max-height:calc(92vh + 120px);overflow:auto;overscroll-behavior:contain;padding:10px var(--f-pole) calc(var(--f-pole) + env(safe-area-inset-bottom) + 120px);border-radius:var(--f-radius) var(--f-radius) 0 0;background:#fff;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .br-otkr .br-fon{opacity:1;pointer-events:auto}.br-otkr .br{transform:none}
 .br-ruchka{width:36px;height:5px;margin:0 auto 14px;border-radius:3px;background:#D1D1D6}
 .br-x{position:absolute;right:14px;top:14px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(29,29,31,.07);color:var(--seryy);font-size:0;cursor:pointer}
@@ -609,9 +609,8 @@ window.__BS = {igrat};
 .x2-pk::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.3,.8,.3,1)}
 .br-x2.on .x2-pk{background:var(--sin)}
 .br-x2.on .x2-pk::after{transform:translateX(18px)}
-.x2-pod{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.3,.8,.3,1),opacity .3s ease}
-.br-x2.on .x2-pod{grid-template-rows:1fr;opacity:1}
-.x2-pod>div{overflow:hidden}
+.x2-pod{display:none}
+.br-x2.on .x2-pod{display:block}
 .x2-pod p{margin:0;padding:0 6px}
 .x2-pod .x2-p1{padding-top:10px;font-size:14px;line-height:1.4;color:var(--ink)}
 .x2-pod .x2-p2{margin-top:4px;font-size:13px;line-height:1.4;color:var(--seryy)}
@@ -687,12 +686,23 @@ window.__BS = {igrat};
   const x2b = document.getElementById('br-x2');
   const x2set = (v, otvet) => { x2 = v; x2v = otvet || (v ? 'da' : ''); x2b.classList.toggle('on', v); x2b.querySelector('.x2-kn').setAttribute('aria-checked', v);
     x2b.querySelectorAll('[data-x2]').forEach((b) => { const on = b.dataset.x2 === x2v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); };
-  // Раскрытие ×2 растёт ВВЕРХ (слово владельца 08.12 14:21): низ окна и кнопка «Занять место» стоят на месте, картинка и текст
-  // выдвигаются над галочкой — всё видно сразу, листать не нужно. Пока идёт раскрытие, окно держит расстояние до своего низа.
-  const x2derzhat = () => { const br0 = document.querySelector('.br'); const niz = br0.scrollHeight - br0.scrollTop - br0.clientHeight; const t0 = performance.now();
-    const shag = () => { br0.scrollTop = br0.scrollHeight - br0.clientHeight - niz; if (performance.now() - t0 < 600) requestAnimationFrame(shag); }; requestAnimationFrame(shag); };
-  x2b.querySelector('.x2-kn').addEventListener('click', () => { x2derzhat(); x2set(!x2); });
-  x2b.querySelectorAll('[data-x2]').forEach((b) => b.addEventListener('click', () => { x2derzhat(); x2set(b.dataset.x2 === 'da', b.dataset.x2); }));
+  // Раскрытие ×2 растёт ВВЕРХ (слово владельца 08.12 14:21): кнопка «Занять место» стоит на месте, картинка и текст выдвигаются
+  // над галочкой. Плавность (замечание 14:41): раскладка меняется один раз, а движение — только сдвигом (transform), без пересчёта
+  // страницы на каждом кадре: так анимация идёт ровно и на iPhone.
+  const x2anim = (izmenit) => { const br0 = br, kids = [...br0.querySelectorAll('.br-ruchka, h3, .br-str, #br-forma > *')].filter((e) => e.offsetParent);
+    const pod = x2b.querySelector('.x2-pod'), knB = kn.getBoundingClientRect().top, sB = br0.getBoundingClientRect().top, do_ = kids.map((e) => e.getBoundingClientRect().top);
+    izmenit();
+    br0.scrollTop += kn.getBoundingClientRect().top - knB;
+    const ds = sB - br0.getBoundingClientRect().top;
+    const vse = [[br0, ds], ...kids.map((e, i) => [e, do_[i] - e.getBoundingClientRect().top - ds])].filter(([, d]) => Math.abs(d) > .5);
+    vse.forEach(([e, d]) => { e.style.transition = 'none'; e.style.transform = `translateY(${d}px)`; });
+    if (x2) { pod.style.transition = 'none'; pod.style.opacity = '0'; }
+    br0.getBoundingClientRect();
+    requestAnimationFrame(() => { vse.forEach(([e]) => { e.style.transition = 'transform .45s cubic-bezier(.25,.8,.3,1)'; e.style.transform = ''; });
+      if (x2) { pod.style.transition = 'opacity .3s ease .18s'; pod.style.opacity = '1'; }
+      setTimeout(() => { vse.forEach(([e]) => { e.style.transition = ''; }); pod.style.transition = ''; }, 520); }); };
+  x2b.querySelector('.x2-kn').addEventListener('click', () => x2anim(() => x2set(!x2)));
+  x2b.querySelectorAll('[data-x2]').forEach((b) => b.addEventListener('click', () => x2anim(() => x2set(b.dataset.x2 === 'da', b.dataset.x2))));
   const izBota = (() => { const h = new URLSearchParams(location.hash.slice(1)); const o = {};
     [['u', 'tg'], ['n', 'imya'], ['t', 'tel']].forEach(([k, pole]) => { const v = (h.get(k) || '').trim(); if (v && !v.includes('{{')) o[pole] = v; });
     if (Object.keys(o).length || izX2) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
@@ -743,21 +753,23 @@ window.__BS = {igrat};
   schet('sait');
   document.addEventListener('click', (e) => { if (e.target.closest('a[href="#bron"],[data-bron]')) schet('okno'); });
   const knTekst = kn.textContent;
-  f.addEventListener('submit', async (e) => {
+  // Заявка (замечание владельца 14:41: «Отправляем…» висело долго): «Готово» показываем сразу по нажатию, а заявка уходит в фоне.
+  // Пока почтальон не подтвердил приём, она лежит в памяти браузера и уйдёт ещё раз при следующем заходе — ничего не теряется.
+  const OCHERED = 'rilsomet-ochered';
+  const ochered = () => { try { return JSON.parse(localStorage.getItem(OCHERED) || '[]'); } catch (e) { return []; } };
+  const zapOchered = (o) => { try { o.length ? localStorage.setItem(OCHERED, JSON.stringify(o)) : localStorage.removeItem(OCHERED); } catch (e) {} };
+  const otpravit = (body) => { if (OBRAZEC) return; zapOchered([...ochered().filter((x) => x !== body), body]);
+    fetch(ZAYAVKI_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body })
+      .then(() => zapOchered(ochered().filter((x) => x !== body))).catch(() => {}); };
+  ochered().forEach((body) => otpravit(body));
+  f.addEventListener('submit', (e) => {
     e.preventDefault(); if (kn.disabled) return;
     const d = new FormData(f);
     const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, x2: x2 ? 'да' : x2v === 'net' ? 'нет' : '', sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
-    kn.disabled = true; kn.textContent = 'Отправляем…';
-    try {
-      if (!OBRAZEC) await fetch(ZAYAVKI_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
-      if (x2) { gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; }
-      zapomnit(); x2rezhim = false; br.classList.add('gotovo'); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
-      kn.textContent = knTekst;
-    } catch (err) {
-      kn.textContent = 'Нет связи. Нажми ещё раз'; kn.disabled = false;
-    }
+    if (x2) { gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; }
+    zapomnit(); x2rezhim = false; br.scrollTop = 0; br.classList.add('gotovo'); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+    otpravit(body);
   });
-  if (izX2) setTimeout(() => { tOtkr = Date.now(); otkr(); }, 350);
   const gotovoX2 = () => { otkr(); gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; br.classList.add('gotovo'); };
   window.__BR = {gotovoX2, x2: () => { x2rezhim = true; otkr(); }, otkr, zakr, gotovo: () => { otkr(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
 </script>
