@@ -405,7 +405,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <h2 id="vs-zag">Твоя экономия<br>и выхлоп уже в<br>первый месяц</h2>
 <div class="vs-per" role="tablist"><button type="button" class="on" data-v="sam" role="tab" aria-selected="true">монтирую сам</button><button type="button" data-v="mon" role="tab" aria-selected="false">есть монтажёр</button></div>
 <div class="vs-k vs-t">
-<div class="vs-sh"><b>Сам</b><b>Рилсомёт</b></div>
+<div class="vs-sh"><b>сам</b><b>Рилсомёт</b></div>
 <div id="vs-stroki" aria-live="polite"></div>
 </div>
 <p class="vs-itogo" id="vs-itogo"></p>
@@ -599,10 +599,42 @@ window.__BS = {igrat};
 .br .br-sogl input:checked{border-color:var(--sin);background-color:var(--sin);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .br .br-sogl a{color:var(--sin);text-decoration:none}
 .br .kn{height:var(--f-kn-vys)}
+/* ×2 к спец условиям (идея владельца 08.12): переключатель в окне брони, раскрывает пояснение. Вид — класс у .br:
+   x2-plashka / x2-golub / x2-galka / x2-danet. Из второго сообщения бота сайт открывается с #x2 — окно брони сразу с включённым ×2. */
+.br .br-x2{margin-top:var(--f-zazor)}
+.x2-kn{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--f-pole-vys);padding:10px 12px 10px 14px;border:0;border-radius:var(--f-pole-radius);background:var(--f-fon-pol);color:var(--ink);font:500 15px Stolzl,system-ui,sans-serif;text-align:left;cursor:pointer;transition:box-shadow .25s,background .25s;-webkit-tap-highlight-color:transparent}
+.x2-tx{flex:1}
+.x2-nak{flex:none;font:500 15px/1 Stolzl,system-ui,sans-serif;font-style:normal;letter-spacing:-.03em;padding:4px 8px 5px;border-radius:7px;background:#fff;color:var(--ink);box-shadow:0 2px 0 -.5px var(--sin),0 2px 0 .5px var(--ink),0 0 0 1px var(--ink);transform:rotate(-6deg)}
+.x2-pk{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:#D1D1D6;transition:background .25s}
+.x2-pk::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.3,.8,.3,1)}
+.br-x2.on .x2-pk{background:var(--sin)}
+.br-x2.on .x2-pk::after{transform:translateX(18px)}
+.x2-pod{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.3,.8,.3,1),opacity .3s ease}
+.br-x2.on .x2-pod{grid-template-rows:1fr;opacity:1}
+.x2-pod>div{overflow:hidden}
+.x2-pod p{margin:0;padding:0 6px}
+.x2-pod .x2-p1{padding-top:10px;font-size:14px;line-height:1.4;color:var(--ink)}
+.x2-pod .x2-p2{margin-top:4px;font-size:13px;line-height:1.4;color:var(--seryy)}
+.x2-dn{display:none}
+.x2-dn>span{display:block;margin:0 4px 6px;font-size:var(--f-metka);color:var(--tihiy)}
+.x2-per{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:var(--f-pole-radius);background:var(--f-fon-pol)}
+.x2-per button{height:calc(var(--f-pole-vys) - 6px);border:0;border-radius:calc(var(--f-pole-radius) - 3px);background:none;color:var(--seryy);font:500 15px Stolzl,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.x2-per button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(29,29,31,.12)}
+.br.x2-golub .x2-kn{background:#EEF2FC;box-shadow:inset 0 0 0 1.5px rgba(47,95,214,.28)}
+.br.x2-golub .br-x2.on .x2-kn{box-shadow:inset 0 0 0 1.5px var(--sin)}
+.br.x2-galka .x2-kn{min-height:0;padding:2px 4px;background:none;font:400 14px Stolzl,system-ui,sans-serif;gap:10px}
+.br.x2-galka .x2-nak{display:none}
+.br.x2-galka .x2-pk{order:-1;width:22px;height:22px;border-radius:7px;border:1.5px solid #C7C7CC;background:#fff center/14px no-repeat}
+.br.x2-galka .x2-pk::after{display:none}
+.br.x2-galka .br-x2.on .x2-pk{border-color:var(--sin);background-color:var(--sin);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.x2-kart{display:block;width:100%;height:auto;margin-top:12px;border-radius:var(--f-pole-radius)}
+.br.x2-danet .x2-kn{display:none}
+.br.x2-danet .x2-dn{display:block}
 .br-gotovo{display:none;padding:26px 0 10px;text-align:center}
 .br-gotovo i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--sin);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
 .br-gotovo b{display:block;font-weight:500;font-size:var(--f-zag);letter-spacing:-.03em}
 .br-gotovo p{margin:6px 0 0;font-size:var(--f-str);color:var(--seryy)}
+.br-gotovo .br-mel{display:block;margin-top:10px;font-size:13px;color:var(--tihiy)}
 .br-gotovo .br-kanal{display:inline-flex;align-items:center;gap:6px;height:44px;margin:18px 0 6px;padding:0 20px;border-radius:22px;background:var(--fon);color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .br-gotovo .br-kanal svg{color:var(--seryy)}
 .br.gotovo form{display:none}.br.gotovo .br-gotovo{display:block}.br.gotovo .br-gotovo i{transform:none;opacity:1}
@@ -619,14 +651,17 @@ window.__BS = {igrat};
 </section>
 <div class="br-o" id="br-o">
 <div class="br-fon" data-zakr></div>
-<div class="br" role="dialog" aria-modal="true" aria-labelledby="br-zag">
+<div class="br x2-galka" role="dialog" aria-modal="true" aria-labelledby="br-zag">
 <div class="br-ruchka"></div><button type="button" class="br-x" data-zakr aria-label="Закрыть">Закрыть</button>
 <form id="br-forma" novalidate>
 <h3 id="br-zag">Занять место</h3>
 <label class="pl"><span>Имя</span><input type="text" name="imya" autocomplete="given-name" required></label>
 <label class="pl"><span>Телеграм</span><input type="text" name="tg" placeholder="@ник" autocomplete="off" autocapitalize="off" required></label>
 <label class="pl"><span>Телефон</span><input type="tel" name="tel" placeholder="+7" inputmode="tel" autocomplete="tel" required></label>
-<div class="br-vyb"><span>Как монтируешь сейчас</span><div class="br-per" role="radiogroup"><button type="button" data-v="sam" role="radio" aria-checked="false">Сам</button><button type="button" data-v="mon" role="radio" aria-checked="false">есть монтажёр</button></div></div>
+<div class="br-vyb"><span>Как монтируешь сейчас</span><div class="br-per" role="radiogroup"><button type="button" data-v="sam" role="radio" aria-checked="false">сам</button><button type="button" data-v="mon" role="radio" aria-checked="false">есть монтажёр</button></div></div>
+<div class="br-x2" id="br-x2"><button type="button" class="x2-kn" role="switch" aria-checked="false"><i class="x2-nak">×2</i><span class="x2-tx">Хочу ×2 к&nbsp;спец условиям</span><i class="x2-pk" aria-hidden="true"></i></button>
+<div class="x2-dn"><span>Хочу ×2 к&nbsp;спец условиям</span><div class="x2-per" role="radiogroup"><button type="button" data-x2="da" role="radio" aria-checked="false">Да, хочу ×2</button><button type="button" data-x2="net" role="radio" aria-checked="false">Нет</button></div></div>
+<div class="x2-pod"><div><img class="x2-kart" src="x2-krug.jpg" width="720" height="540" alt="×2 к спец условиям" decoding="async"><p class="x2-p1">Даю каждому за простой созвон<br>с моей командой. Поспрашиваем как сейчас делишки с рилсами обстоят и отпустим ;)</p></div></div></div>
 <label class="br-sogl"><input type="checkbox" name="sogl" required><span>Согласен на&nbsp;<a href="soglasie.html" target="_blank" rel="noopener">обработку персональных данных</a> по&nbsp;<a href="politika.html" target="_blank" rel="noopener">политике</a></span></label>
 <input type="text" name="lovushka" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" class="kn" disabled>Занять место</button>
@@ -646,15 +681,27 @@ window.__BS = {igrat};
   const gTekst = [gB.innerHTML, gP.innerHTML];
   // Человек пришёл из бота: бот кладёт в ссылку после «#» то, что уже знает (u — ник, n — имя, t — телефон).
   // Часть после «#» не уходит на сервер. Читаем один раз, убираем из адреса и подставляем в пустые поля окна брони.
+  // ×2 к спец условиям: из второго сообщения бота ссылка с #x2 — окно брони открывается сразу, ×2 включён.
+  const izX2 = new URLSearchParams(location.hash.slice(1)).has('x2');
+  let x2rezhim = izX2, x2 = false, x2v = '';
+  const x2b = document.getElementById('br-x2');
+  const x2set = (v, otvet) => { x2 = v; x2v = otvet || (v ? 'da' : ''); x2b.classList.toggle('on', v); x2b.querySelector('.x2-kn').setAttribute('aria-checked', v);
+    x2b.querySelectorAll('[data-x2]').forEach((b) => { const on = b.dataset.x2 === x2v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); };
+  // Раскрытие ×2 растёт ВВЕРХ (слово владельца 08.12 14:21): низ окна и кнопка «Занять место» стоят на месте, картинка и текст
+  // выдвигаются над галочкой — всё видно сразу, листать не нужно. Пока идёт раскрытие, окно держит расстояние до своего низа.
+  const x2derzhat = () => { const br0 = document.querySelector('.br'); const niz = br0.scrollHeight - br0.scrollTop - br0.clientHeight; const t0 = performance.now();
+    const shag = () => { br0.scrollTop = br0.scrollHeight - br0.clientHeight - niz; if (performance.now() - t0 < 600) requestAnimationFrame(shag); }; requestAnimationFrame(shag); };
+  x2b.querySelector('.x2-kn').addEventListener('click', () => { x2derzhat(); x2set(!x2); });
+  x2b.querySelectorAll('[data-x2]').forEach((b) => b.addEventListener('click', () => { x2derzhat(); x2set(b.dataset.x2 === 'da', b.dataset.x2); }));
   const izBota = (() => { const h = new URLSearchParams(location.hash.slice(1)); const o = {};
     [['u', 'tg'], ['n', 'imya'], ['t', 'tel']].forEach(([k, pole]) => { const v = (h.get(k) || '').trim(); if (v && !v.includes('{{')) o[pole] = v; });
-    if (Object.keys(o).length) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (Object.keys(o).length || izX2) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     return o; })();
   const podstavit = () => { Object.entries(izBota).forEach(([pole, v]) => { const x = f.elements[pole]; if (!x || x.value) return;
       x.value = pole === 'tg' ? '@' + v.replace(/^@+/, '') : pole === 'tel' ? (v.replace(/\D/g, '').length >= 10 ? '+' + v.replace(/\D/g, '') : '') : v; });
     proverit(); };
   const otkr = () => {
-    const bylo = uzhe(); if (!bylo) setTimeout(podstavit, 0);
+    const bylo = uzhe() && !x2rezhim; if (!bylo) setTimeout(podstavit, 0); if (x2rezhim) x2set(true);
     gB.innerHTML = bylo ? 'Место уже за&nbsp;тобой' : gTekst[0];
     gP.innerHTML = bylo ? 'Следи за&nbsp;новостями в&nbsp;моём Телеграм' : gTekst[1];
     br.classList.toggle('gotovo', bylo); document.documentElement.classList.add('br-otkr'); };
@@ -699,17 +746,20 @@ window.__BS = {igrat};
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); if (kn.disabled) return;
     const d = new FormData(f);
-    const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
+    const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, x2: x2 ? 'да' : x2v === 'net' ? 'нет' : '', sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
     kn.disabled = true; kn.textContent = 'Отправляем…';
     try {
       if (!OBRAZEC) await fetch(ZAYAVKI_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
-      zapomnit(); br.classList.add('gotovo'); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      if (x2) { gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; }
+      zapomnit(); x2rezhim = false; br.classList.add('gotovo'); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
       kn.textContent = knTekst;
     } catch (err) {
       kn.textContent = 'Нет связи. Нажми ещё раз'; kn.disabled = false;
     }
   });
-  window.__BR = {otkr, zakr, gotovo: () => { otkr(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
+  if (izX2) setTimeout(() => { tOtkr = Date.now(); otkr(); }, 350);
+  const gotovoX2 = () => { otkr(); gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; br.classList.add('gotovo'); };
+  window.__BR = {gotovoX2, x2: () => { x2rezhim = true; otkr(); }, otkr, zakr, gotovo: () => { otkr(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
 </script>
 
 <style>
