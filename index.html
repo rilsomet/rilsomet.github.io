@@ -738,7 +738,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
     const bylo = uzhe() && !x2rezhim; if (!bylo) setTimeout(podstavit, 0); if (x2rezhim) x2set(true);
     gB.innerHTML = bylo ? 'Место уже за&nbsp;тобой' : gTekst[0];
     gP.innerHTML = bylo ? 'Следи за&nbsp;новостями в&nbsp;моём Телеграм' : gTekst[1];
-    br.classList.toggle('gotovo', bylo); document.documentElement.classList.add('br-otkr'); };
+    br.classList.toggle('gotovo', bylo); document.documentElement.classList.add('br-otkr'); schet('okno'); };
   const zakr = () => document.documentElement.classList.remove('br-otkr');
   // На iPhone первое нажатие иногда не доходило до «щелчка»: кнопка темнела, окно не открывалось (замечание владельца 08.12 12:02).
   // Поэтому окно открывается прямо по отпусканию пальца, если палец не листал; «щелчок» следом ничего не ломает, а случайное
@@ -775,7 +775,8 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
     try { fetch(ZAYAVKI_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ tip: 'zahod', sobytie, otkuda, ustr: matchMedia('(pointer:coarse)').matches ? 'telefon' : 'kompyuter' }) }).catch(() => {}); } catch (e) {} };
   schet('sait');
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href="#bron"],[data-bron]')) schet('okno'); });
+  // «открыл окно брони» считается в самом открытии окна (замечание при проверке 08.12 15:45): на телефоне окно открывается по отпусканию
+  // пальца, и «щелчок» по кнопке до счётчика уже не доходил — с 12:02 окно с телефона не считалось. Вход из бота (#x2) — тоже окно.
   const knTekst = kn.textContent;
   // Заявка (замечание владельца 14:41: «Отправляем…» висело долго): «Готово» показываем сразу по нажатию, а заявка уходит в фоне.
   // Пока почтальон не подтвердил приём, она лежит в памяти браузера и уйдёт ещё раз при следующем заходе — ничего не теряется.
