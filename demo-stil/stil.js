@@ -313,7 +313,14 @@ function rilsometStil(host, put, rolik) {
   const pusk = () => { if (igraet) return; igraet = true; t0 = null; raf = requestAnimationFrame(tik); };
   const stoy = () => { igraet = false; V.forEach(({e}) => e.pause()); };
   if (stop != null) { zamorozka = true; zagruzit(); setTimeout(() => kadr(+stop), 600); setTimeout(() => kadr(+stop), 2500); }
-  else new IntersectionObserver((zz) => zz.forEach((x) => { if (x.isIntersecting) { zagruzit(); if (x.intersectionRatio > 0.15) pusk(); } else stoy(); }), {threshold: [0, 0.15], rootMargin: '300px 0px'}).observe(host);
+  else {
+    // заранее (за экран до блока) — только грузим снимки и видео; играет — только когда блок на экране хотя бы на четверть;
+    // ушёл с экрана совсем и вернулся — с начала (слово владельца 08.12: каждая анимация начинается, когда до неё дошёл)
+    new IntersectionObserver((zz) => { if (zz.some((x) => x.isIntersecting)) zagruzit(); }, {rootMargin: '100% 0px'}).observe(host);
+    let snachala = true;
+    new IntersectionObserver((zz) => zz.forEach((x) => {
+      if (x.intersectionRatio >= 0.25) { zagruzit(); if (snachala) { snachala = false; tSeychas = 0; kadr(0); } pusk(); }
+      else if (!x.isIntersecting) { stoy(); snachala = true; } else stoy(); }), {threshold: [0, 0.25]}).observe(host); }
   kadr(0);
   window.__STIL = {kadr: (t) => { zamorozka = true; stoy(); kadr(t); }, igrat: () => { zamorozka = false; tSeychas = 0; t0 = null; pusk(); }, T};
 }

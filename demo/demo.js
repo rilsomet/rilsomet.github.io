@@ -1081,16 +1081,16 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
   }
 
   // ../../../reels-system/scene-library/shared/shrifty/stolzl_light.otf
-  var stolzl_light_default = "demo/fonts/stolzl_light.otf";
+  var stolzl_light_default = "demo/fonts/stolzl_light.woff2";
 
   // ../../../reels-system/scene-library/shared/shrifty/stolzl_regular.otf
-  var stolzl_regular_default = "demo/fonts/stolzl_regular.otf";
+  var stolzl_regular_default = "demo/fonts/stolzl_regular.woff2";
 
   // ../../../reels-system/scene-library/shared/shrifty/stolzl_medium.otf
-  var stolzl_medium_default = "demo/fonts/stolzl_medium.otf";
+  var stolzl_medium_default = "demo/fonts/stolzl_medium.woff2";
 
   // ../../../reels-system/scene-library/shared/shrifty/stolzl_bold.otf
-  var stolzl_bold_default = "demo/fonts/stolzl_bold.otf";
+  var stolzl_bold_default = "demo/fonts/stolzl_bold.woff2";
 
   // ../../../reels-system/scene-library/shared/shrifty/shrifty.ts
   var SHRIFTY = [
@@ -1467,8 +1467,13 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
         }
         if (po) po(t);
         if (vbox && api.slot) vbox.style.transform = `scale(${(parseFloat(getComputedStyle(api.slot).width) || 1080) / 1080})`;
-        requestAnimationFrame(kadr);
+        if (vidno) requestAnimationFrame(kadr); else idet = false;
       };
+      // сцену не видно (пролистали ниже) — кадры не считаются и видео стоят: телефон не тратит силы, листание не тормозит
+      let vidno = true, idet = true;
+      new IntersectionObserver((zz) => { vidno = zz[0].isIntersecting;
+        if (vidno && !idet) { idet = true; pred = performance.now(); requestAnimationFrame(kadr); }
+        if (!vidno) { if (syroe) syroe.pause(); if (gotovyy) gotovyy.pause(); } }, { rootMargin: "100px 0px" }).observe(host);
       requestAnimationFrame(kadr);
     });
   }

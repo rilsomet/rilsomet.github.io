@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рилсомёт</title>
+<!-- шрифты грузятся первыми: вступление показывает оффер сразу в Stolzl, без подмены шрифта на лету (замечание владельца 08.12 11:45) -->
+<link rel="preload" href="shrifty/stolzl_medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shrifty/stolzl_book.woff2" as="font" type="font/woff2" crossorigin>
+<!-- до первой отрисовки: шапка и всё вокруг оффера скрыты, пока идёт вступление — без мелькания в первые доли секунды -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('vst-idet');</script>
 <style>
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
    PICTURE: живая сцена 9:16 из системы монтажа в карточке. COLOUR: #F5F5F7 фон, #1D1D1F текст, два серых; акцент — синий
    из значка «0 мин» (кнопки и главное «0 минут»); зелёная точка — только «работает». TYPE: Stolzl.
    LAYOUT: телефон первым, всё по центру, заголовок ромбом. Все отступы — ручки ниже (:root), подбираются в образце. */
-@font-face{font-family:Stolzl;src:url(shrifty/stolzl_book.otf) format("opentype");font-weight:350;font-display:swap}
-@font-face{font-family:Stolzl;src:url(shrifty/stolzl_regular.otf) format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:Stolzl;src:url(shrifty/stolzl_medium.otf) format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:Stolzl;src:url(shrifty/stolzl_book.woff2) format("woff2");font-weight:350;font-display:swap}
+@font-face{font-family:Stolzl;src:url(shrifty/stolzl_regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Stolzl;src:url(shrifty/stolzl_medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--fon:#F5F5F7;--ink:#1D1D1F;--seryy:#6E6E73;--tihiy:#86868B;--zel:#30B15B;
  --sin:#2F5FD6;--sin-verh:#5585F2;--sin-niz:#2C59D2;--sin-zhat:#244BB0}
 /* ручки первого экрана — одним местом; значения подобрал владелец в образце (07.12 13:39), записаны в brend/baza.md */
@@ -34,7 +39,10 @@
  --vst-pauza:1.2s;--vst-poezdka:.6s;--vst-masht:1;--blik-t:.9s;--blik-cvet:#8FB0FF;--nol-zader:1s;--nol-t:.8s;
  --pl-shrift:21px;--pl-pole:8px;--pl-zazor:5px;--pl-podpis:13px;--znak:28px;--scena-fon:#F5F5F7}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+/* сайт листается только вниз: в Safari на iPhone наклонённые сцены анимаций раздували ширину страницы, и она ездила вбок
+   (замечание владельца 08.12 11:34). Сцены обрезаются по своей карточке (contain:paint), а вбок страница не листается вовсе */
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:hidden}
+button,a,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{margin:0;background:var(--fon);color:var(--ink);font:350 17px/1.47 Stolzl,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -46,7 +54,7 @@ a{color:inherit;text-decoration:none}
 .znak{display:flex;align-items:center;gap:9px;font-weight:500;font-size:16px;letter-spacing:-.02em}
 .znak img{width:var(--znak);height:var(--znak);border-radius:calc(var(--znak) * .227);box-shadow:0 2px 6px rgba(22,52,140,.18)}
 .mini{background:var(--sin);color:#fff;font-size:13px;font-weight:500;padding:8px 15px;border-radius:980px;transition:background .2s}
-.mini:hover{background:var(--sin-zhat)}
+@media (hover:hover){.mini:hover{background:var(--sin-zhat)}}
 /* пометка «программа для Mac» в шапке — варианты классом у body (слово владельца 08.12 11:17):
    sh-ryadom — «для Mac» серым в строку с именем; sh-pod — вторая строчка «программа для macOS» под именем;
    sh-metka — маленькая метка «macOS» после имени; sh-polosa — тонкая чёрная полоса над шапкой; без класса — как было */
@@ -64,7 +72,7 @@ body.sh-polosa .nav-pol{display:block}
 </style>
 <div class="nav-pol">Программа для Mac <span>· не курс</span></div>
 <header class="nav">
-<a class="znak bez-znaka" href="#verh"><img src="znak.png" alt="" width="28" height="28"><span class="zn-t"><span>Рилсомёт <span class="zn-mac">для Mac</span></span><span class="zn-pod">программа для macOS</span></span><span class="zn-metka">macOS</span></a>
+<a class="znak" href="#verh"><span class="zn-t"><span>Рилсомёт <span class="zn-mac">для Mac</span></span><span class="zn-pod">программа для macOS</span></span><span class="zn-metka">macOS</span></a>
 <a class="mini" href="#bron">Занять место</a>
 </header>
 
@@ -83,7 +91,7 @@ body.sh-polosa .nav-pol{display:block}
 .pod.v4 .nol{color:var(--sin)}.pod.v4 .nol::before{content:"";position:absolute;left:-3px;right:-3px;bottom:1px;height:45%;background:rgba(85,133,242,.2);border-radius:4px;transform:rotate(-2deg);z-index:-1}
 /* сцена — карточка; поля карточки отдельно от полей страницы; полоса прогресса — слой поверх карточки */
 .scena-o{position:relative;margin:var(--pod-scena) calc(var(--scena-pole) - var(--pole)) 0}
-.scena{width:100%;aspect-ratio:9/16;overflow:hidden;background:var(--scena-fon);border-radius:var(--scena-radius);clip-path:inset(0 round var(--scena-radius));-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);isolation:isolate}
+.scena{width:100%;aspect-ratio:9/16;overflow:hidden;contain:paint;background:var(--scena-fon);border-radius:var(--scena-radius);clip-path:inset(0 round var(--scena-radius));-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);isolation:isolate}
 .polosa{border-radius:var(--scena-radius)}
 .fakty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--plitki-zazor);max-width:420px;margin:var(--scena-plitki) auto 0}
 /* все шесть плиток одинаковые: одна высота, один отступ, всё по центру; значение и подпись — по одной строке, одного размера */
@@ -110,12 +118,14 @@ body.sh-polosa .nav-pol{display:block}
 .fakty.p-sin .glavnyy{background:linear-gradient(180deg,var(--sin-verh),var(--sin-niz));color:#fff}.fakty.p-sin .glavnyy span{color:rgba(255,255,255,.78)}
 .knopki{margin-top:var(--plitki-knopka);display:flex;flex-direction:column;align-items:center}
 .glav{display:inline-flex;align-items:center;justify-content:center;height:var(--knopka-vys);background:var(--sin);color:#fff;font-weight:500;font-size:var(--knopka-shrift);padding:0 28px;border-radius:980px;box-shadow:0 6px 18px rgba(47,95,214,.28);transition:background .2s,transform .2s}
-.glav:hover{background:var(--sin-zhat)}.glav:active{transform:scale(.97)}
+@media (hover:hover){.glav:hover{background:var(--sin-zhat)}}.glav:active{transform:scale(.97)}
 /* «Без правок» под подзаголовком — пометка с галочкой (слово владельца 08.12) */
 .bezpr{display:inline-flex;align-items:center;gap:6px;margin:var(--bp-otst) 0 0;padding:5px 12px 5px 9px;border-radius:980px;background:color-mix(in srgb,var(--sin) calc(var(--bp-ton) * 100%),#fff);color:var(--bp-cvet);font-weight:500;font-size:var(--bp-shrift);line-height:1.2}
 .bezpr svg{flex:none;width:calc(var(--bp-shrift) + 2px);height:calc(var(--bp-shrift) + 2px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* плитки: три чёрные + широкая чёрная плашка «Программа для Mac. Не курс» (слово владельца 08.12) */
 .fakty.chern .fakt{background:var(--pl-chern-fon);color:#fff}.fakty.chern .fakt span{color:var(--pl-chern-podp)}
+/* «≈ 20₽» — бежевым Scrapbook, «за Reels» как было (слово владельца 08.12 11:34) */
+.fakty .fakt.bezh b{color:var(--pl-bezh,#F6EEDC)}
 .fakt.shir{grid-column:1/-1;flex-direction:row;gap:6px;min-height:var(--pl-shir-vys)}
 .fakt.shir b{font-size:var(--pl-shir-shrift)}.fakt.shir span{margin:0;font-size:var(--pl-shir-shrift);font-weight:500;letter-spacing:-.035em}
 /* «на прибыль»: один мягкий блик, когда оффер встал на место */
@@ -128,7 +138,7 @@ body.sh-polosa .nav-pol{display:block}
 .vstup{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:0 var(--pole-ofer);background:var(--fon);pointer-events:auto}
 .vstup h1{margin:0;white-space:nowrap;font-weight:500;font-size:clamp(20px,calc((100vw - 2 * var(--pole-ofer))/12.1),36px);line-height:1.08;letter-spacing:-.05em;text-align:center;transform-origin:50% 50%;opacity:0;transform:scale(var(--vst-masht))}
 .vstup h1 .tiho{color:var(--tihiy)}
-.vstup.poyav h1{opacity:1;transition:opacity .45s ease}
+.vstup.poyav h1{opacity:1;transition:opacity .3s ease}
 .vstup.uhod{background:transparent;transition:background var(--vst-poezdka) ease}
 .vstup.uhod h1{transition:transform var(--vst-poezdka) cubic-bezier(.65,0,.25,1)}
 html.vst-idet #ofer{opacity:0}
@@ -144,7 +154,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
 <div class="fakt"><b>Твой</b><span>стиль</span></div>
-<div class="fakt"><b>≈ 20₽</b><span>за Reels</span></div>
+<div class="fakt bezh"><b>≈ 20₽</b><span>за Reels</span></div>
 <div class="fakt shir"><b>Программа для macOS.</b><span>Не курс</span></div>
 </div>
 </main>
@@ -170,15 +180,23 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     sloy = document.createElement('div'); sloy.className = 'vstup'; sloy.setAttribute('aria-hidden', 'true'); sloy.innerHTML = '<h1>' + ofer.innerHTML + '</h1>';
     document.body.appendChild(sloy); kor.classList.add('vst-idet'); const h = sloy.firstChild;
     ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => addEventListener(e, propusk, {capture: true, passive: true}));
-    requestAnimationFrame(() => sloy && sloy.classList.add('poyav'));
-    potom(() => { if (!sloy) return; const a = h.getBoundingClientRect(), b = ofer.getBoundingClientRect(), m = b.width / (a.width / parseFloat(getComputedStyle(kor).getPropertyValue('--vst-masht')));
+    // оффер показываем, когда загружен его шрифт (только он, не дольше 1 с), — тогда он не меняет размер на лету и едет на место плавно
+    const zhdat = Promise.race([document.fonts ? document.fonts.load('500 36px Stolzl').catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]);
+    // шрифт не загрузился — всё равно показываем (никогда не оставляем пустой экран)
+    const idti = () => { if (!sloy) return; requestAnimationFrame(() => sloy && sloy.classList.add('poyav'));
+    potom(() => { if (!sloy) return;
+      // мерим сами строки текста (а не ширину блока): у настоящего оффера блок во всю ширину, у копии — по тексту; из-за этого
+      // раньше копия вырастала крупнее и в конце скачком садилась (замечание владельца 08.12 11:45). Масштаб — по размеру шрифта.
+      const tekst = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      const a = tekst(h), b = tekst(ofer), m = parseFloat(getComputedStyle(ofer).fontSize) / parseFloat(getComputedStyle(h).fontSize);
       const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-      sloy.classList.add('uhod'); h.style.transform = `translate(${dx}px,${dy}px) scale(${b.width / a.width * parseFloat(getComputedStyle(kor).getPropertyValue('--vst-masht'))})`; void m;
+      sloy.classList.add('uhod'); h.style.transform = `translate(${dx}px,${dy}px) scale(${m})`;
       potom(() => { kor.classList.remove('vst-idet'); if (sloy) { sloy.remove(); sloy = null; } idet = false;
-        ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => removeEventListener(e, propusk, true)); posle(); }, sek('--vst-poezdka')); }, sek('--vst-pauza'));
+        ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => removeEventListener(e, propusk, true)); posle(); }, sek('--vst-poezdka')); }, sek('--vst-pauza')); };
+    zhdat.then(idti, idti);
   };
   window.__VST = {igrat, blik: posle};
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', igrat); else igrat(); }
+  igrat(); }
 </script>
 
 <style>
@@ -187,7 +205,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
    точка идёт по шагам, текущий шаг чёрный, остальные серые. Внизу плашка «Без правок». Ручки — --kr-* (подбираются в образце). */
 :root{--kr-verh:0px;--kr-pole:15px;--kr-niz:56px;--kr-radius:28px;--kr-k-pole:26px;--kr-fon:#F6EEDC;--kr-zag-cvet:#2A1D14;--kr-zag-tiho:#9C8B76;--kr-metka-fon:rgba(42,29,20,.07);--kr-metka-cvet:#6B5A48;--kr-metka:13px;--kr-zag:26px;--kr-zag-sp:22px;
  --kr-ok-fon:#FFFFFF;--kr-ok-radius:20px;--kr-ok-pole:18px;--kr-ok-zag:15px;--kr-str:16px;--kr-str-pole:7px;--kr-pod:13.5px;
- --kr-seryy:#8E8E93;--kr-tekst:#1D1D1F;--kr-liniya:#D1D1D6;--kr-tochka:#D97757;--kr-start:.3s;--kr-shag:1s;
+ --kr-seryy:#8E8E93;--kr-tekst:#1D1D1F;--kr-liniya:#D1D1D6;--kr-tochka:#D97757;--kr-start:.3s;--kr-shag:.8s;
  --kr-bp-otst:22px;--kr-bp-radius:18px;--kr-bp-shrift:16px;--kr-bp-fon:#2F5FD6;--kr-bp-rost:.7s}
 .kr{max-width:680px;margin:var(--kr-verh) auto 0;padding:0 var(--kr-pole) var(--kr-niz)}
 .kr-k{padding:var(--kr-k-pole) 22px;border-radius:var(--kr-radius);background:var(--kr-fon);color:var(--kr-zag-cvet)}
@@ -224,7 +242,8 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <p class="kr-ok-zag">Так выглядит процесс</p>
 <div class="kr-lenta"><span class="kr-tochka" aria-hidden="true"></span>
 <ol class="kr-sp">
-<li>Ты просто снимаешь рилсы<br><small>Рилсомёт забирает их из&nbsp;галереи</small></li>
+<li>Ты просто снимаешь рилсы</li>
+<li>Рилсомёт забирает их из&nbsp;галереи</li>
 <li>Вырезает паузы</li>
 <li>Убирает повторы и&nbsp;оговорки</li>
 <li>Накладывает субтитры</li>
@@ -277,8 +296,8 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .sv p{margin:var(--sv-zag-str) auto 0;max-width:30em;font-size:var(--sv-str);line-height:1.4;color:var(--seryy);text-wrap:balance}
 /* кнопка «Хочу себе» под анимацией — бежевая с чёрным текстом, открывает окно брони, как «Занять место» (слово владельца 08.12 11:20) */
 .sv .kn{margin-top:var(--sv-an-kn);background:var(--sv-kn-fon);color:var(--sv-kn-tekst)}
-.sv .kn:hover{background:color-mix(in srgb,var(--sv-kn-fon) 92%,#000)}
-.sv-an{margin-top:var(--sv-str-an);width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:var(--sv-radius);clip-path:inset(0 round var(--sv-radius));background:var(--scena-fon,#F5F5F7)}
+@media (hover:hover){.sv .kn:hover{background:color-mix(in srgb,var(--sv-kn-fon) 92%,#000)}}
+.sv-an{margin-top:var(--sv-str-an);width:100%;aspect-ratio:9/16;overflow:hidden;contain:paint;border-radius:var(--sv-radius);clip-path:inset(0 round var(--sv-radius));background:var(--scena-fon,#F5F5F7)}
 </style>
 <section class="sv" id="stil" aria-labelledby="sv-zag">
 <h2 id="sv-zag">А что по стилю?</h2>
@@ -354,18 +373,19 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 :root{--vs-ch-zn:18px;--vs-ch-vys:64px;--vs-ch-vyezd:28px}
 /* «Итого» под сравнением — во сколько раз больше охвата и прибыли, число из калькулятора (слово владельца 08.12 09:11) */
 :root{--vs-itogo:22px;--vs-itogo-otst:28px}
-.vs-itogo{margin:var(--vs-itogo-otst) 6px 0;font-weight:500;font-size:var(--vs-itogo);line-height:1.2;letter-spacing:-.03em;color:var(--ink);text-align:center;text-wrap:balance}
+/* строки «Итого» заданы переносами — ромбом, одинаково в Safari и Chrome (у Safari своё «выравнивание строк», замечание владельца 08.12) */
+.vs-itogo{margin:var(--vs-itogo-otst) 6px 0;font-weight:500;font-size:var(--vs-itogo);line-height:1.2;letter-spacing:-.03em;color:var(--ink);text-align:center;text-wrap:wrap}
 .vs-itogo span{color:var(--sin);white-space:nowrap}
 /* «ни минуты» — тем же тихим цветом, что «Забудь про монтаж» в оффере (слово владельца 08.12 11:23) */
 .vs-itogo .tiho{font-style:normal;color:var(--tihiy)}
 .vs-fon{background:var(--bs-blok-fon);padding-top:var(--bs-fon-verh);margin-bottom:var(--bs-fon-niz)}
 /* ползунки: сразу или под кнопкой «Посчитай по своим цифрам» */
-.vs-otkr{display:none;align-items:center;justify-content:center;gap:8px;margin:var(--vs-k-polz) auto 0;height:44px;padding:0 6px;border:0;background:transparent;color:var(--sin);font:500 16px Stolzl,system-ui,sans-serif;cursor:pointer}
+.vs-otkr{display:none;outline:none;-webkit-user-select:none;user-select:none;align-items:center;justify-content:center;gap:8px;margin:var(--vs-k-polz) auto 0;height:44px;padding:0 6px;border:0;background:transparent;color:var(--sin);font:500 16px Stolzl,system-ui,sans-serif;cursor:pointer}
 .vs-otkr svg{flex:none;width:20px;height:20px;color:var(--sin)}
 .vs-otkr span{flex:none}
 .vs-otkr i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:transparent;font-style:normal;color:var(--sin);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
 .vs.polz-skryt .vs-otkr{display:flex}.vs.polz-skryt.otkryto .vs-otkr i{transform:rotate(180deg)}
-.vs-pw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.3,.8,.3,1)}
+.vs-pw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.2,.9,.25,1)}
 .vs.polz-skryt .vs-pw{grid-template-rows:0fr}.vs.polz-skryt.otkryto .vs-pw{grid-template-rows:1fr}
 .vs-pw>div{overflow:hidden}
 .vs-p{margin-top:var(--vs-k-polz);padding:var(--kl-k-pole);display:flex;flex-direction:column;gap:var(--kl-polz-zazor)}
@@ -439,8 +459,8 @@ const schet = () => {
 	sn.textContent = SN[vkl];
 	// «есть монтажёр» — про деньги: экономия = роликов в месяц × (монтажёру за ролик − себестоимость 20 ₽) (слово владельца 08.12 11:14)
 	itogo.innerHTML = vkl === 'mon'
-		? `Итого: ты экономишь<br><span>${ch(z.rd * DNEY * (z.cena - SEBEST))}\u00A0₽ в\u00A0месяц</span> и\u00A0можешь делать ${razS(raz(z)).replace(/ /g, '\u00A0')} больше<br>охвата и прибыли`
-		: `Итого: ты можешь<br>делать\u00A0<span>${razS(raz(z)).replace(/ /g, '\u00A0')}</span> больше охвата и\u00A0прибыли, не\u00A0тратя на\u00A0это <em class="tiho">ни\u00A0минуты</em>`;
+		? `Итого: ты экономишь<br><span>${ch(z.rd * DNEY * (z.cena - SEBEST))}\u00A0₽ в\u00A0месяц</span> и\u00A0можешь<br>делать ${razS(raz(z)).replace(/ /g, '\u00A0')} больше<br>охвата и прибыли`
+		: `Итого: ты можешь<br>делать\u00A0<span>${razS(raz(z)).replace(/ /g, '\u00A0')}</span> больше<br>охвата и\u00A0прибыли, не\u00A0тратя<br>на\u00A0это <em class="tiho">ни\u00A0минуты</em>`;
 };
 const narPolz = () => {
 	polz.innerHTML = POLZ[vkl].map(([id, podp, ot, doo, shag, , ed]) => { const v = zn[vkl][id];
@@ -531,7 +551,7 @@ window.__BS = {igrat};
 .fin.v-sin .fz-a .tiho,.fin.v-sin .fz-b small,.fin.v-ekran .fz-a .tiho,.fin.v-ekran .fz-b small{color:rgba(255,255,255,.7)}
 .fin.v-sin .fz-c small,.fin.v-ekran .fz-c small{color:#fff}
 .fin.v-sin p,.fin.v-ekran p{color:rgba(255,255,255,.82)}
-.fin.v-sin .kn,.fin.v-ekran .kn{background:#fff;color:var(--sin)}.fin.v-sin .kn:hover,.fin.v-ekran .kn:hover{background:#EEF2FC}
+.fin.v-sin .kn,.fin.v-ekran .kn{background:#fff;color:var(--sin)}@media (hover:hover){.fin.v-sin .kn:hover,.fin.v-ekran .kn:hover{background:#EEF2FC}}
 .fin.v-noch .fin-k{position:relative;overflow:hidden;isolation:isolate;background:#05060A;color:#fff;box-shadow:0 26px 50px -20px rgba(20,30,70,.6)}
 .fin.v-noch .fin-k::before{content:"";position:absolute;z-index:-1;left:50%;top:-55%;width:150%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(85,133,242,.6),rgba(85,133,242,0));animation:fin-svet 7s ease-in-out infinite alternate}
 .fin.v-noch .fz-a .tiho,.fin.v-noch .fz-b small{color:#8E8E93}
@@ -545,7 +565,7 @@ window.__BS = {igrat};
 .fin.v-bezh .fz-a .tiho,.fin.v-bezh .fz-b small{color:#9C8B76}
 .fin.v-bezh .fz-c small{color:#2F5FD6}
 .fin.v-bezh p{color:#6B5A48}
-.fin.v-bezh .kn{background:#2A1D14;color:#F6EEDC}.fin.v-bezh .kn:hover{background:#3E2C20}
+.fin.v-bezh .kn{background:#2A1D14;color:#F6EEDC}@media (hover:hover){.fin.v-bezh .kn:hover{background:#3E2C20}}
 .fin.v-ekran{max-width:none;padding:0;margin-bottom:var(--fb-niz)}
 .fin.v-ekran .fin-k{display:flex;flex-direction:column;justify-content:center;min-height:78vh;min-height:78svh;padding:48px 28px;border-radius:0}
 .fin.v-sin .fin-k,.fin.v-noch .fin-k,.fin.v-bezh .fin-k{padding-top:calc(var(--fb-k-pole) * 1.45);padding-bottom:calc(var(--fb-k-pole) * 1.2)}
@@ -554,11 +574,11 @@ window.__BS = {igrat};
 .fin.v-ekran .kn{max-width:420px;margin-left:auto;margin-right:auto}
 @media (prefers-reduced-motion:reduce){.fin.v-noch .fin-k::before,.fin.v-noch .kn{animation:none}}
 .kn{display:flex;align-items:center;justify-content:center;width:100%;height:var(--fb-kn-vys);border:0;border-radius:980px;background:var(--sin);color:#fff;font:500 17px Stolzl,system-ui,sans-serif;cursor:pointer;transition:background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
-.kn:hover{background:var(--sin-zhat)}
+@media (hover:hover){.kn:hover{background:var(--sin-zhat)}}
 .kn:disabled{opacity:.35;cursor:default;background:var(--sin)}
 /* окно брони */
-.br-fon{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s cubic-bezier(.3,.8,.3,1)}
-.br{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:92vh;overflow:auto;padding:10px var(--f-pole) calc(var(--f-pole) + env(safe-area-inset-bottom));border-radius:var(--f-radius) var(--f-radius) 0 0;background:#fff;transform:translateY(105%);transition:transform .5s cubic-bezier(.3,.8,.3,1);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.br-fon{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.br{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:92vh;overflow:auto;padding:10px var(--f-pole) calc(var(--f-pole) + env(safe-area-inset-bottom));border-radius:var(--f-radius) var(--f-radius) 0 0;background:#fff;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .br-otkr .br-fon{opacity:1;pointer-events:auto}.br-otkr .br{transform:none}
 .br-ruchka{width:36px;height:5px;margin:0 auto 14px;border-radius:3px;background:#D1D1D6}
 .br-x{position:absolute;right:14px;top:14px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(29,29,31,.07);color:var(--seryy);font-size:0;cursor:pointer}
@@ -639,7 +659,16 @@ window.__BS = {igrat};
     gP.innerHTML = bylo ? 'Следи за&nbsp;новостями в&nbsp;моём Телеграм' : gTekst[1];
     br.classList.toggle('gotovo', bylo); document.documentElement.classList.add('br-otkr'); };
   const zakr = () => document.documentElement.classList.remove('br-otkr');
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[href="#bron"],[data-bron]'); if (a) { e.preventDefault(); otkr(); } if (e.target.closest('[data-zakr]')) zakr(); });
+  // На iPhone первое нажатие иногда не доходило до «щелчка»: кнопка темнела, окно не открывалось (замечание владельца 08.12 12:02).
+  // Поэтому окно открывается прямо по отпусканию пальца, если палец не листал; «щелчок» следом ничего не ломает, а случайное
+  // закрытие тем же касанием отсекается.
+  const KNOPKA = 'a[href="#bron"],[data-bron]'; let pd = null, tOtkr = 0;
+  const otkrNa = () => { if (!document.documentElement.classList.contains('br-otkr')) { tOtkr = Date.now(); otkr(); } };
+  document.addEventListener('pointerdown', (e) => { pd = e.pointerType === 'mouse' ? null : {x: e.clientX, y: e.clientY, t: Date.now()}; }, {passive: true});
+  document.addEventListener('pointerup', (e) => { if (!pd || !e.target.closest(KNOPKA)) return;
+    if (Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 12 && Date.now() - pd.t < 800) otkrNa(); pd = null; }, {passive: true});
+  document.addEventListener('click', (e) => { const a = e.target.closest(KNOPKA); if (a) { e.preventDefault(); otkrNa(); return; }
+    if (e.target.closest('[data-zakr]') && Date.now() - tOtkr > 450) zakr(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zakr(); });
   const proverit = () => { const d = new FormData(f); kn.disabled = !(String(d.get('imya')).trim() && String(d.get('tg')).replace('@', '').trim() && String(d.get('tel')).replace(/\D/g, '').length >= 10 && kak && d.get('sogl')); };
   // один «@» в нике и один «+7» в телефоне, даже если человек вставил своё
@@ -788,7 +817,12 @@ window.__BS = {igrat};
 </footer>
 
 <script src="demo/demo.js"></script>
-<script>{ try { rilsometDemo(document.getElementById('scena'), 'demo/', document.getElementById('polosa')); } catch (e) { console.error(e); } }</script>
+<script>
+// первая анимация стартует, когда шрифт оффера уже пришёл: её видео (~2 МБ) не отнимают у телефона первые секунды —
+// оффер появляется сразу и при первом заходе (замечание владельца 08.12 11:55); пока идёт вступление, сцену всё равно не видно
+{ const start = () => { try { rilsometDemo(document.getElementById('scena'), 'demo/', document.getElementById('polosa')); } catch (e) { console.error(e); } };
+  Promise.race([document.fonts ? document.fonts.load('500 36px Stolzl').catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]).then(() => setTimeout(start, 200)); }
+</script>
 
 <style>
 /* ВРЕМЕННО, до компьютерной версии (слово владельца 07.12): на широком экране сайт стоит по центру колонкой ширины телефона —
@@ -805,12 +839,12 @@ window.__BS = {igrat};
 /* Появление при листании — одна система на весь сайт (слово владельца 08.12 09:06: грамотно, тормозят, входят слева и справа).
    Приёмы топовых сайтов: движение привязано к листанию, а не к таймеру — палец ведёт блок, листнул назад — блок уходит обратно;
    поверх — инерция: блок догоняет палец и мягко тормозит. Блоки входят «змейкой»: слева, справа, слева, финал — из глубины.
-   Заголовки проявляются сверху вниз, строка за строкой, из размытия в резкость. Внутри блока всё идёт ступеньками.
-   Плитки: левый ряд слева, правый справа. Крупные карточки без размытия (на телефоне это тяжело), мелкое — с размытием.
+   Заголовки проявляются сверху вниз, строка за строкой (без размытия: в Safari оно давало розовую полоску у текста и тормозило, 08.12). Внутри блока всё идёт ступеньками.
+   Плитки: левый ряд слева, правый справа. Блок полностью виден, когда его верх поднялся на четверть экрана (--poy-zona .25, слово владельца 08.12).
    В конце любого входа элемент стоит ровно на своём месте: раскладка и отступы не меняются.
    «на прибыль.» загорается, когда заголовок призыва проявился; по кнопке «Занять место» один раз проходит блик.
    Ручки — --poy-* в :root (подбираются в образце). «Уменьшить движение» в телефоне — всё стоит на месте. */
-:root{--poy-dx:64px;--poy-dy:48px;--poy-ugol:2deg;--poy-blur:10px;--poy-zona:.45;--poy-inerc:.12;--poy-shag:.06;--poy-glub:.86;--poy-blik:1.4s}
+:root{--poy-dx:64px;--poy-dy:48px;--poy-ugol:2deg;--poy-zona:.25;--poy-inerc:.12;--poy-shag:.06;--poy-glub:.86;--poy-blik:1.4s}
 html.js-poy body{overflow-x:clip}
 .js-poy .poy-z{-webkit-mask-image:linear-gradient(180deg,#000 var(--poy-m,100%),transparent calc(var(--poy-m,100%) + 45%));mask-image:linear-gradient(180deg,#000 var(--poy-m,100%),transparent calc(var(--poy-m,100%) + 45%))}
 /* «на прибыль.» загорается, когда заголовок проявился */
@@ -843,7 +877,7 @@ html.js-poy body{overflow-x:clip}
   const shag = (t) => {
     kadr = 0; const dt = t0 ? Math.min(64, t - t0) : 16.7; t0 = t;
     const cs = getComputedStyle(kor), vh = innerHeight, sy = scrollY, niz = sy + vh >= kor.scrollHeight - 2;
-    const dx = chislo(cs, '--poy-dx'), dy = chislo(cs, '--poy-dy'), ug = chislo(cs, '--poy-ugol'), bl = chislo(cs, '--poy-blur'),
+    const dx = chislo(cs, '--poy-dx'), dy = chislo(cs, '--poy-dy'), ug = chislo(cs, '--poy-ugol'),
       zona = Math.max(.05, chislo(cs, '--poy-zona')), inerc = Math.min(1, Math.max(.01, chislo(cs, '--poy-inerc'))), st = chislo(cs, '--poy-shag'), gl = chislo(cs, '--poy-glub');
     const kf = 1 - Math.pow(1 - inerc, dt / 16.7); let esche = false;
     ely.forEach((x) => {
@@ -851,11 +885,11 @@ html.js-poy body{overflow-x:clip}
       let cel = Math.min(1, Math.max(0, (vh - verh) / (vh * zona))); if (niz && x.y < sy + vh) cel = 1;
       x.s += (cel - x.s) * kf; if (Math.abs(cel - x.s) < .001) x.s = cel; else esche = true;
       const e = 1 - Math.pow(1 - x.s, 3), o = 1 - e, st_ = x.e.style;
-      if (x.s >= 1) { if (!x.gotov) { st_.transform = st_.opacity = st_.filter = ''; st_.removeProperty('--poy-m'); x.gotov = true; } }
+      if (x.s >= 1) { if (!x.gotov) { st_.transform = st_.opacity = ''; st_.removeProperty('--poy-m'); x.gotov = true; } }
       else { x.gotov = false;
         const tr = x.v === 'l' ? `translateX(${-o * dx}px) rotate(${-o * ug}deg)` : x.v === 'r' ? `translateX(${o * dx}px) rotate(${o * ug}deg)`
           : x.v === 'g' ? `translateY(${o * dy * 1.5}px) scale(${gl + (1 - gl) * e})` : `translateY(${o * dy * (x.v === 'z' ? .4 : .6)}px)`;
-        st_.transform = tr; st_.opacity = x.k ? Math.min(1, e * 1.6) : e; st_.filter = x.k ? '' : `blur(${o * bl}px)`;
+        st_.transform = tr; st_.opacity = x.k ? Math.min(1, e * 1.6) : e;
         if (x.v === 'z') st_.setProperty('--poy-m', (-45 + 145 * e) + '%'); }
       if (x.s > .97) x.e.classList.add('vidno');
     });
