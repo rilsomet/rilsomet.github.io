@@ -763,7 +763,15 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   const q = new URLSearchParams(location.search);
   const proba = /^\/(rilsomet-)?proba\//.test(location.pathname); // проверочная копия сайта — заявки помечаются
   const metka = [q.get('f'), q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ') || (document.referrer ? 'с сайта ' + new URL(document.referrer).hostname : 'прямой заход');
-  const otkuda = (proba ? 'проверочная копия · ' : '') + metka;
+  // Устройства владельца (слово владельца 08.12 16:03): один раз открыть сайт по ссылке с ?ya=1 — браузер запоминает «это я»,
+  // и всё с этого устройства помечается «test · владелец» — «Сводка» и Content OS такие строки не считают (как test*). ?ya=0 — снять.
+  const YA = 'rilsomet-ya'; let ya = false;
+  try { if (q.get('ya') === '1') localStorage.setItem(YA, '1'); if (q.get('ya') === '0') localStorage.removeItem(YA); ya = !!localStorage.getItem(YA); } catch (e) {}
+  if (q.has('ya')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    const t = document.createElement('div'); t.textContent = ya ? 'Это устройство отмечено как твоё — заходы и заявки с него не считаются' : 'Отметка «это я» снята';
+    t.style.cssText = 'position:fixed;left:50%;top:16px;translate:-50% 0;z-index:60;max-width:92vw;padding:10px 16px;border-radius:14px;background:#1D1D1F;color:#fff;font:500 14px/1.35 Stolzl,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 5000); }
+  const otkuda = (ya ? 'test · владелец · ' : '') + (proba ? 'проверочная копия · ' : '') + metka;
   // Счётчик заходов для воронки в Content OS (ЗАГОТОВКА 07.12): без личных данных — что случилось, метка, телефон/компьютер.
   // Включён 07.12 (слово владельца 20:09); «почтальон» v3.
   // Сайт открыт внутри образца-настройщика (во вложенном окне): ничего не отправляем — ни заходы, ни заявки,
