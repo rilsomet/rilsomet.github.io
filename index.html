@@ -9,7 +9,7 @@
 <link rel="preload" href="shrifty/stolzl_book.woff2" as="font" type="font/woff2" crossorigin>
 <!-- до первой отрисовки: шапка и всё вокруг оффера скрыты, пока идёт вступление — без мелькания в первые доли секунды -->
 <!-- пришёл из второго сообщения бота (ссылка с #x2): вступления нет, окно брони уже открыто с первого кадра, без выезда (слово владельца 08.12) -->
-<script>{ const k = document.documentElement; if (new URLSearchParams(location.hash.slice(1)).has('x2')) k.classList.add('br-x2-vhod', 'br-otkr', 'br-srazu');
+<script>{ const k = document.documentElement; if (new URLSearchParams(location.hash.slice(1)).has('x2')) k.classList.add('br-x2-vhod', 'br-otkr', 'br-srazu', 'x2-zhdu');
   else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) k.classList.add('vst-idet'); }</script>
 <style>
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
@@ -48,6 +48,9 @@ button,a,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipu
 body{margin:0;background:var(--fon);color:var(--ink);font:350 17px/1.47 Stolzl,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* вход из бота (#x2): браузер рисует страницу по частям — пока окно брони не нарисовано, сайт не показываем, чтобы не мелькали
+   шапка и оффер (замечание владельца 08.12 15:17, запись экрана) */
+html.x2-zhdu body>:not(#br-o){visibility:hidden}
 </style>
 </head>
 <body class="sh-pod">
@@ -183,9 +186,12 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     document.body.appendChild(sloy); kor.classList.add('vst-idet'); const h = sloy.firstChild;
     ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => addEventListener(e, propusk, {capture: true, passive: true}));
     // оффер показываем, когда загружен его шрифт (только он, не дольше 1 с), — тогда он не меняет размер на лету и едет на место плавно
-    const zhdat = Promise.race([document.fonts ? document.fonts.load('500 36px Stolzl').catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]);
+    const zhdat = Promise.race([document.fonts ? document.fonts.load('500 36px Stolzl').catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 3000))]);
     // шрифт не загрузился — всё равно показываем (никогда не оставляем пустой экран)
-    const idti = () => { if (!sloy) return; requestAnimationFrame(() => sloy && sloy.classList.add('poyav'));
+    const idti = () => { if (!sloy) return;
+      // шрифт так и не загрузился (медленный интернет в Телеграме) — вступление не играем, иначе оффер покажется чужим шрифтом
+      // и на глазах сменится на Stolzl, «станет крупнее» (замечание владельца 08.12 15:17). Сайт сразу как есть.
+      if (document.fonts && !document.fonts.check('500 36px Stolzl')) { konec(true); return; } requestAnimationFrame(() => sloy && sloy.classList.add('poyav'));
     potom(() => { if (!sloy) return;
       // мерим сами строки текста (а не ширину блока): у настоящего оффера блок во всю ширину, у копии — по тексту; из-за этого
       // раньше копия вырастала крупнее и в конце скачком садилась (замечание владельца 08.12 11:45). Масштаб — по размеру шрифта.
@@ -580,7 +586,7 @@ window.__BS = {igrat};
 .kn:disabled{opacity:.35;cursor:default;background:var(--sin)}
 /* окно брони */
 .br-fon{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease}
-.br{position:fixed;left:0;right:0;bottom:-120px;z-index:41;max-width:560px;margin:0 auto;max-height:calc(92vh + 120px);max-height:calc(min(86svh, var(--vidno, 100svh) * .86) + 120px);overflow:auto;overscroll-behavior:contain;padding:10px var(--f-pole) calc(var(--f-pole) + env(safe-area-inset-bottom) + 120px);border-radius:var(--f-radius) var(--f-radius) 0 0;background:#fff;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.br{position:fixed;left:0;right:0;bottom:-120px;z-index:41;max-width:560px;margin:0 auto;max-height:calc(92vh + 120px);max-height:calc(min(86svh, var(--vidno, 100svh) * .86) + 120px);overflow:auto;overscroll-behavior:contain;padding:10px var(--f-pole) calc(var(--f-pole) + env(safe-area-inset-bottom) + 120px + var(--br-niz-vys));border-radius:var(--f-radius) var(--f-radius) 0 0;background:#fff;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);will-change:transform;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .br-otkr .br-fon{opacity:1;pointer-events:auto}.br-otkr .br{transform:none}
 .br-ruchka{width:36px;height:5px;margin:0 auto 14px;border-radius:3px;background:#D1D1D6}
 .br-x{position:absolute;right:14px;top:14px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(29,29,31,.07);color:var(--seryy);font-size:0;cursor:pointer}
@@ -640,7 +646,15 @@ window.__BS = {igrat};
 .br-gotovo .br-kanal svg{color:var(--seryy)}
 .br.gotovo form{display:none}.br.gotovo .br-gotovo{display:block}.br.gotovo .br-gotovo i{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.br,.br-fon,.br-gotovo i{transition:none}}
-html.br-srazu .br,html.br-srazu .br-fon{transition:none}
+html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!important}
+/* Белая дымка внизу окна под стеклянной нижней панелью Телеграма и Safari (замечание владельца 08.12 15:17): сквозь панель было видно
+   продолжение окна (картинку ×2), и казалось, что окно обрезано. Только на телефонах; окно получает такой же запас снизу. */
+:root{--br-niz-vys:0px}
+.br-niz{display:none}
+@media (pointer:coarse){:root{--br-niz-vys:78px}
+ .br-niz{display:block;position:fixed;left:0;right:0;bottom:-120px;z-index:42;max-width:560px;margin:0 auto;height:calc(120px + var(--br-niz-vys));background:linear-gradient(to top,#fff calc(100% - 30px),rgba(255,255,255,0));pointer-events:none;opacity:0}
+ .br-otkr .br-niz{opacity:1;transition:opacity .2s ease .22s}
+ .br-srazu .br-niz{transition:none}}
 /* Верх и низ в браузере Телеграма (замечания владельца 08.12 15:05): его верхняя панель полупрозрачная и лежит над страницей —
    затемнение с размытием уходит под неё на 200px, чтобы сквозь панель был виден размытый сайт, а не резкий. Сайт под окном
    не прячем (владелец: размытый сайт должен оставаться). Низ — белый запас окна 120px под нижней панелью. */
@@ -676,6 +690,7 @@ html.br-srazu .br,html.br-srazu .br-fon{transition:none}
 </form>
 <div class="br-gotovo" aria-live="polite"><i><svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5l4.6 4.6L21 9.7"/></svg></i><b>Место за тобой.</b><p>Следи за новостями в&nbsp;моём Телеграм</p><a class="br-kanal" href="https://t.me/xxaritonov" target="_blank" rel="noopener">@xxaritonov<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
+<div class="br-niz" aria-hidden="true"></div>
 </div>
 <script>
 { const o = document.getElementById('br-o'), br = o.querySelector('.br'), f = document.getElementById('br-forma'), kn = f.querySelector('[type=submit]');
@@ -786,7 +801,7 @@ html.br-srazu .br,html.br-srazu .br-fon{transition:none}
   // пока открыта клавиатура (курсор в поле), высоту не трогаем — окно не прыгает под пальцем
   const vidno = () => { if (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return; const v = window.visualViewport; document.documentElement.style.setProperty('--vidno', (v ? v.height : innerHeight) + 'px'); };
   vidno(); if (window.visualViewport) visualViewport.addEventListener('resize', vidno); addEventListener('resize', vidno);
-  if (izX2) { tOtkr = Date.now(); otkr(); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('br-srazu'))); }
+  if (izX2) { tOtkr = Date.now(); otkr(); document.documentElement.classList.remove('x2-zhdu'); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('br-srazu'))); }
   window.__BR = {gotovoX2, x2: () => { x2rezhim = true; otkr(); }, otkr, zakr, gotovo: () => { otkr(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
 </script>
 
