@@ -698,7 +698,8 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   // Повторная заявка: браузер помнит, что человек уже занял место, и вместо формы сразу показывает «Место уже за тобой».
   const PAMYAT = 'rilsomet-bron';
   let pomnyu = false; // запасная память на время открытой страницы (в образце хранилище браузера бывает закрыто)
-  const uzhe = () => { if (pomnyu) return true; try { return !!localStorage.getItem(PAMYAT); } catch (e) { return false; } };
+  // Устройства владельца (?ya=1) — бронь можно проходить сколько угодно раз (слово владельца 09.12 08:10): «Место уже за тобой» не показываем.
+  const uzhe = () => { if (ya) return false; if (pomnyu) return true; try { return !!localStorage.getItem(PAMYAT); } catch (e) { return false; } };
   const zapomnit = () => { pomnyu = true; try { localStorage.setItem(PAMYAT, new Date().toISOString()); } catch (e) {} };
   const gB = br.querySelector('.br-gotovo b'), gP = br.querySelector('.br-gotovo p');
   const gTekst = [gB.innerHTML, gP.innerHTML];
@@ -740,6 +741,25 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
     gP.innerHTML = bylo ? 'Следи за&nbsp;новостями в&nbsp;моём Телеграм' : gTekst[1];
     br.classList.toggle('gotovo', bylo); document.documentElement.classList.add('br-otkr'); schet('okno'); };
   const zakr = () => document.documentElement.classList.remove('br-otkr');
+  // Окно брони смахивается вниз, как шторка в iPhone (слово владельца 09.12 08:10): тянешь — окно едет за пальцем, отпустил ниже
+  // ~90 px или быстрым движением — закрывается, иначе возвращается. Пока окно открыто, сайт под ним пальцем не листается:
+  // по затемнению — никак, по окну — только содержимое окна (если оно длиннее экрана).
+  { const fon = o.querySelector('.br-fon'); let t0 = null;
+    const otkryto = () => document.documentElement.classList.contains('br-otkr');
+    fon.addEventListener('touchmove', (e) => { if (otkryto()) e.preventDefault(); }, {passive: false});
+    br.addEventListener('touchstart', (e) => { if (!otkryto() || e.touches.length !== 1) { t0 = null; return; }
+      t0 = {y: e.touches[0].clientY, t: Date.now(), dy: 0, tyanu: false, sverhu: br.scrollTop <= 0}; }, {passive: true});
+    br.addEventListener('touchmove', (e) => { if (!t0) return; const dy = e.touches[0].clientY - t0.y; t0.dy = dy;
+      const listaetsya = br.scrollHeight > br.clientHeight + 1;
+      if (!t0.tyanu && dy > 6 && t0.sverhu && br.scrollTop <= 0) { t0.tyanu = true; br.style.transition = 'none'; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+      if (t0.tyanu) { e.preventDefault(); br.style.transform = 'translateY(' + Math.max(0, dy) + 'px)'; return; }
+      if (!listaetsya) e.preventDefault(); }, {passive: false});
+    const otpustil = () => { if (!t0 || !t0.tyanu) { t0 = null; return; }
+      const v = t0.dy / Math.max(1, Date.now() - t0.t); const zakryt = t0.dy > 90 || (v > 0.6 && t0.dy > 30); t0 = null;
+      br.style.transition = 'transform .26s cubic-bezier(.2,.9,.25,1)';
+      if (zakryt) { br.style.transform = 'translateY(105%)'; document.documentElement.classList.remove('br-otkr'); setTimeout(() => { br.style.transition = ''; br.style.transform = ''; }, 280); }
+      else { br.style.transform = ''; setTimeout(() => { br.style.transition = ''; }, 280); } };
+    br.addEventListener('touchend', otpustil); br.addEventListener('touchcancel', otpustil); }
   // На iPhone первое нажатие иногда не доходило до «щелчка»: кнопка темнела, окно не открывалось (замечание владельца 08.12 12:02).
   // Поэтому окно открывается прямо по отпусканию пальца, если палец не листал; «щелчок» следом ничего не ломает, а случайное
   // закрытие тем же касанием отсекается.
@@ -817,7 +837,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   const botZap = (o) => { try { o.length ? localStorage.setItem(BOT_OCHERED, JSON.stringify(o)) : localStorage.removeItem(BOT_OCHERED); } catch (e) {} };
   let botPamyat = [];
   const botSlat = (z) => fetch(BOT_URL[z.k], { method: 'POST', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ cid: z.cid, sobytie: z.k === 'x2' ? 'bron_x2' : 'bron' }) })
+      body: JSON.stringify({ cid: z.cid, klyuch: ya ? z.cid + '-' + z.id : z.cid, sobytie: z.k === 'x2' ? 'bron_x2' : 'bron' }) })
     .then((r) => r.json()).then((j) => { if (j && j.success) { botPamyat = botPamyat.filter((x) => x.id !== z.id); botZap(botOch().filter((x) => x.id !== z.id)); } }).catch(() => {});
   const botVse = () => { const o = botOch(); (o.length ? o : botPamyat).forEach(botSlat); };
   const botu = (k) => { if (OBRAZEC || !cid) return; const z = { id: Date.now() + '-' + k, k, cid };
