@@ -132,7 +132,7 @@ body.sh-polosa .nav-pol{display:block}
 .bezpr svg{flex:none;width:calc(var(--bp-shrift) + 2px);height:calc(var(--bp-shrift) + 2px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* плитки: три чёрные + широкая чёрная плашка «Программа для Mac. Не курс» (слово владельца 08.12) */
 .fakty.chern .fakt{background:var(--pl-chern-fon);color:#fff}.fakty.chern .fakt span{color:var(--pl-chern-podp)}
-/* «≈ 20₽» — бежевым Scrapbook, «за Reels» как было (слово владельца 08.12 11:34) */
+/* «~20р» — бежевым Scrapbook, подпись «себестоимость» как у остальных плиток (слово владельца 08.12 11:34, текст — 09.12) */
 .fakty .fakt.bezh b{color:var(--pl-bezh,#F6EEDC)}
 .fakt.shir{grid-column:1/-1;flex-direction:row;gap:6px;min-height:var(--pl-shir-vys)}
 .fakt.shir b{font-size:var(--pl-shir-shrift)}.fakt.shir span{margin:0;font-size:var(--pl-shir-shrift);font-weight:500;letter-spacing:-.035em}
@@ -157,14 +157,14 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <main class="hero" id="verh">
 <h1 id="ofer"><span class="tiho">Забудь про монтаж</span><br>Займись <span class="pribyl">прибылью</span></h1>
-<p class="pod v1">Claude смонтирует до<br>20 разговорных Reels за&nbsp;ночь в&nbsp;твоём стиле&nbsp;<span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
+<p class="pod v1">Claude смонтирует<br>до 20 разговорных Reels за&nbsp;ночь в&nbsp;твоём стиле&nbsp;<span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
 <p class="cepochka c-odna">для тех, кто устал выкидывать время<br>на ролики, которые могут даже не залететь<br>и не дать никакого выхлопа</p>
 <div class="scena-o pr-sprava pf-sin pd-tem pt-chern pp-net" id="scena-o"><div class="scena" id="scena" role="img" aria-label="Ночью Claude сам забирает видео из галереи телефона, режет паузы, ставит субтитры, анимации и музыку и к утру возвращает готовый Reels в галерею. Твоё время — 0 минут"></div><div class="polosa" id="polosa" aria-hidden="true"></div></div>
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
 <div class="fakt"><b>твой</b><span>стиль</span></div>
-<div class="fakt bezh"><b>≈ 20р</b><span>за Reels</span></div>
-<div class="fakt shir"><b>Программа для macOS.</b><span>Не курс</span></div>
+<div class="fakt bezh"><b>~20р</b><span>себестоимость</span></div>
+<div class="fakt shir"><b>Программа для macOS</b><span>+ Claude</span></div>
 </div>
 </main>
 <script>
@@ -234,7 +234,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .kr-sp li{padding:var(--kr-str-pole) 0;font-size:var(--kr-str);line-height:1.3;letter-spacing:-.01em;color:var(--kr-seryy);transition:color .3s ease}
 .kr-sp li small{display:block;margin-top:2px;font-size:var(--kr-pod);line-height:1.3;color:var(--kr-seryy);opacity:.85}
 .kr-sp li.seychas{color:var(--kr-tekst)}
-.kr-bp{margin-top:var(--kr-bp-otst);padding:16px 18px;border-radius:var(--kr-bp-radius);background:var(--kr-bp-fon);font-size:var(--kr-bp-shrift);line-height:1.35;color:#fff}
+.kr-bp{margin:var(--kr-bp-otst) 0 0;padding:16px 18px;border-radius:var(--kr-bp-radius);background:var(--kr-bp-fon);font-size:var(--kr-bp-shrift);line-height:1.35;color:#fff}
 .kr-bp b{font-weight:500}
 /* плашка «0 ручных правок» появляется, когда задачник дошёл до последнего шага (слово владельца 08.12 11:06) */
 /* до последнего шага бежевая карточка кончается сразу под задачником; на последнем шаге она плавно вытягивается вниз,
@@ -270,7 +270,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <p class="kr-ok-zag">Так выглядит процесс</p>
 <div class="kr-lenta"><span class="kr-tochka" aria-hidden="true"></span>
 <ol class="kr-sp">
-<li><span class="kr-p1">Ты просто снимаешь рилсы</span></li>
+<li><span class="kr-p1">Ты только снимаешь рилсы</span></li>
 <li>Claude забирает их из&nbsp;галереи</li>
 <li>Вырезает паузы</li>
 <li>Убирает повторы и&nbsp;оговорки</li>
@@ -283,7 +283,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ol>
 </div>
 </div>
-<div class="kr-bp-o"><div class="kr-bp-v"><p class="kr-bp"><b>0 ручных правок.<br></b><br>Система монтирует по&nbsp;точно заданным параметрам в твоём стиле. Тебе остается только снимать и заливать в блог.&nbsp;</p></div></div>
+<div class="kr-bp-o"><div class="kr-bp-v"><p class="kr-bp"><b>0 ручных правок.<br></b><br>Система монтирует по&nbsp;точно заданным параметрам, в&nbsp;этом и&nbsp;есть замысел&nbsp;— 0&nbsp;твоих минут.</p></div></div>
 </div>
 </section>
 <script>
@@ -329,7 +329,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <section class="sv" id="stil" aria-labelledby="sv-zag">
 <h2 id="sv-zag">А что по стилю?</h2>
-<p>Бери готовый или создай свой<br>— под себя и свой блог<br><br></p>
+<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude<br><br></p>
 <div class="sv-an" id="stil-an" role="img" aria-label="В окне правки курсор Claude открывает вкладку «Сцены» и большое окно библиотеки: нажимает на карточки — анимации играют, листает дальше, перебирает варианты и копирует один. Потом в чате Claude печатают просьбу сделать новую анимацию, задачник проходит шаги, и после обновления окна новая сцена «Удаляю приложение» уже в «Сценах»."></div>
 <button type="button" class="kn" data-bron>Занять место</button>
 </section>
@@ -369,6 +369,29 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </section>
 <script src="demo-zl/zl.js"></script>
 <script>{ try { rilsometZaletelTekst(document.getElementById('zl-zag')); rilsometZaletel(document.getElementById('zl-an'), 'demo-zl/'); } catch (e) { console.error(e); } }</script>
+
+<style>
+/* «Себестоимость 1 Reels ~20р» (слово владельца 09.12 16:29, вид — 16:37): маленький чёрный блок сразу после «Reels не залетел?» —
+   одна строка чёрным; не влезает — шрифт сам чуть уменьшается, строка не ломается. Тексты — sait/teksty/sebestoimost.md.
+   Ручки — --sb-* (подбираются в образце). */
+:root{--sb-verh:-45px;--sb-niz:56px;--sb-pole:15px;--sb-k-pole:20px;--sb-k-bok:18px;--sb-radius:22px;--sb-fon:#000000;--sb-cvet:#FFFFFF;--sb-cvet-cifra:#FFFFFF;--sb-shrift:16px;--sb-ves:400}
+.sb{max-width:680px;margin:var(--sb-verh) auto 0;padding:0 var(--sb-pole) var(--sb-niz)}
+.sb-k{padding:var(--sb-k-pole) var(--sb-k-bok);border-radius:var(--sb-radius);background:var(--sb-fon);text-align:center}
+.sb p{margin:0;white-space:nowrap;font-size:var(--sb-shrift);font-weight:var(--sb-ves);line-height:1.2;letter-spacing:-.02em;color:var(--sb-cvet)}
+.sb p b{font-weight:inherit;color:var(--sb-cvet-cifra)}
+</style>
+<section class="sb" id="sebest" aria-label="Себестоимость одного Reels — около 20 рублей">
+<div class="sb-k"><p id="sb-tekst">Себестоимость 1&nbsp;Reels ~<b>20р</b></p></div>
+</section>
+<script>
+// строка себестоимости всегда в одну строку: не влезает в карточку — шрифт сам чуть уменьшается
+{ const e = document.getElementById('sb-tekst'); let idet = false;
+  const vlez = () => { if (idet) return; idet = true; e.style.fontSize = ''; const w = e.clientWidth, sw = e.scrollWidth;
+    if (w && sw > w) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * w / sw * .98) + 'px'; idet = false; };
+  addEventListener('resize', vlez); addEventListener('load', vlez); if (document.fonts) document.fonts.ready.then(vlez);
+  new MutationObserver(() => requestAnimationFrame(vlez)).observe(e, {childList: true, subtree: true, characterData: true});
+  new MutationObserver(() => requestAnimationFrame(vlez)).observe(document.documentElement, {attributes: true, attributeFilter: ['style']}); vlez(); }
+</script>
 
 <style>
 /* Блок 2 «Сколько ты теряешь на монтаже» — один блок вместо двух (слово владельца 07.12 16:58): таблица «Было → Стало» с цифрами
@@ -591,6 +614,7 @@ window.__BS = {igrat};
 .fin-k{padding:var(--fb-k-pole) 22px;border-radius:var(--fb-radius);background:#fff;color:var(--ink);text-align:center;box-shadow:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
 .fin h2{margin:0;font-weight:500;font-size:var(--fb-zag);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
 .fin h2 span,.fin h2 small{display:block}
+.fin h2.fz-a{white-space:nowrap;text-wrap:nowrap}
 /* три раскладки заголовка — класс у .fin: r-a (лесенка), r-b (тихий ввод + крупный вывод), r-c (крупная боль + тихий вывод) */
 .fin h2.fz-b,.fin h2.fz-c{display:none}
 .fin.r-b h2.fz-a,.fin.r-c h2.fz-a{display:none}.fin.r-b h2.fz-b,.fin.r-c h2.fz-c{display:block}
@@ -719,7 +743,16 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
 </style>
 <section class="fin v-sin r-a" id="bron" aria-labelledby="fin-zag">
 <div class="fin-k">
-<h2 id="fin-zag" class="fz-a"><span class="tiho">Хватит сливать<br>время и&nbsp;деньги в<br>то, что не&nbsp;влияет <span class="yark">на&nbsp;прибыль.</span></span></h2>
+<h2 id="fin-zag" class="fz-a"><span class="tiho">Хватит сливать<br>время и&nbsp;деньги в<br>то, что не&nbsp;даёт<br><span class="yark">прибыль.</span></span></h2>
+<script>
+// заголовок призыва (слово владельца 09.12 16:20): строки — ровно там, где поставлен перенос; если самая длинная строка не
+// влезает в карточку, шрифт заголовка сам чуть уменьшается (сам по себе браузер ломал бы её ещё раз)
+{ const h = document.getElementById('fin-zag'); let idet = false;
+  const vlez = () => { if (idet) return; idet = true; h.style.fontSize = ''; const w = h.clientWidth, sw = h.scrollWidth;
+    if (w && sw > w) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * w / sw * .98) + 'px'; idet = false; };
+  addEventListener('resize', vlez); addEventListener('load', vlez); if (document.fonts) document.fonts.ready.then(vlez);
+  new MutationObserver(() => requestAnimationFrame(vlez)).observe(h, {childList: true, subtree: true, characterData: true}); vlez(); }
+</script>
 <h2 class="fz-b" aria-hidden="true"><small>забудь про монтаж</small><span>займись<br>прибылью</span></h2>
 <h2 class="fz-c" aria-hidden="true"><span>забудь про монтаж</span><small>займись прибылью</small></h2>
 <p>всего 100&nbsp;мест по&nbsp;спец условиям</p>
@@ -1043,7 +1076,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
    текст лежит так же, как на телефоне. Убрать, когда будет сделана компьютерная версия. */
 @media (min-width:600px){
   .nav{max-width:430px;margin:0 auto}
-  .hero,.kr,.sv,.zl,.vs,.nz,.fin,.qa{max-width:430px}
+  .hero,.kr,.sv,.zl,.sb,.vs,.nz,.fin,.qa{max-width:430px}
   .br{max-width:430px}
   .pv{max-width:430px}
   .hero h1{font-size:calc((430px - 2 * var(--pole-ofer))/12.1)} /* как на телефоне шириной 430 */
