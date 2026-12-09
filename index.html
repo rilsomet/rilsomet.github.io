@@ -154,7 +154,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <main class="hero" id="verh">
 <h1 id="ofer"><span class="tiho">Забудь про монтаж</span><br>Займись <span class="pribyl">прибылью</span></h1>
-<p class="pod v1">Рилсомёт смонтирует до 20 Reels в&nbsp;день в&nbsp;твоём стиле, без твоего участия <span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
+<p class="pod v1">Рилсомёт смонтирует<br>до 20 Reels в&nbsp;день в&nbsp;твоём стиле без твоего участия <span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
 <div class="scena-o pr-sprava pf-sin pd-tem pt-chern pp-net" id="scena-o"><div class="scena" id="scena" role="img" aria-label="Ночью Claude сам забирает видео из галереи телефона, режет паузы, ставит субтитры, анимации и музыку и к утру возвращает готовый Reels в галерею. Твоё время — 0 минут"></div><div class="polosa" id="polosa" aria-hidden="true"></div></div>
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
@@ -241,8 +241,24 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .kr-bp{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .6s ease .1s,transform var(--kr-bp-rost) cubic-bezier(.16,1,.3,1)}
 .kr-bp.vidna{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.kr-bp-o{grid-template-rows:1fr;transition:none}.kr-bp{opacity:1;transform:none;transition:none}}
+/* Первый шаг «Ты просто снимаешь рилсы» всегда в фокусе: он всё время чёрный и живой, чтобы человек видел — его дело только снимать
+   (слово владельца 09.12). Вид — класс у #kak: p1-net (как остальные шаги), p1-chern (просто чёрный), p1-zapis (мигает точка записи),
+   p1-blik (по тексту бежит блик), p1-dyh (дышит подложка), p1-shtrih (под текстом рисуется черта). Ручки — --kr-p1-*. */
+:root{--kr-p1-temp:1.6s;--kr-p1-cvet:#FF3B30;--kr-p1-blik:#D97757;--kr-p1-podl:#F6EEDC;--kr-p1-ves:400;--kr-p1-tochka:8px}
+.kr:not(.p1-net) .kr-sp li:first-child{color:var(--kr-tekst);font-weight:var(--kr-p1-ves)}
+.kr-p1{position:relative;display:inline-block}
+.kr.p1-zapis .kr-p1::before{content:"";display:inline-block;width:var(--kr-p1-tochka);height:var(--kr-p1-tochka);margin:0 8px 0 0;border-radius:50%;background:var(--kr-p1-cvet);vertical-align:.1em;animation:krP1Zapis var(--kr-p1-temp) ease-in-out infinite}
+@keyframes krP1Zapis{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.75)}}
+.kr.p1-blik .kr-p1{background:linear-gradient(100deg,var(--kr-tekst) 0 38%,var(--kr-p1-blik) 50%,var(--kr-tekst) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:krP1Blik var(--kr-p1-temp) linear infinite}
+@keyframes krP1Blik{0%{background-position:100% 0}70%,100%{background-position:0 0}}
+.kr.p1-dyh .kr-sp li:first-child{position:relative;isolation:isolate}
+.kr.p1-dyh .kr-sp li:first-child::after{content:"";position:absolute;z-index:-1;inset:1px -10px;border-radius:10px;background:var(--kr-p1-podl);animation:krP1Dyh var(--kr-p1-temp) ease-in-out infinite}
+@keyframes krP1Dyh{0%,100%{opacity:.25}50%{opacity:1}}
+.kr.p1-shtrih .kr-p1::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:1px;background:var(--kr-p1-blik);transform-origin:left;animation:krP1Shtrih var(--kr-p1-temp) cubic-bezier(.4,0,.2,1) infinite}
+@keyframes krP1Shtrih{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}85%,100%{transform:scaleX(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kr .kr-p1,.kr .kr-p1::before,.kr .kr-p1::after,.kr .kr-sp li:first-child::after{animation:none}.kr.p1-blik .kr-p1{color:var(--kr-tekst);background:none}}
 </style>
-<section class="kr" id="kak" aria-labelledby="kr-zag">
+<section class="kr p1-zapis" id="kak" aria-labelledby="kr-zag">
 <div class="kr-k">
 <p class="kr-m">Как это работает</p>
 <h2 id="kr-zag">Ты снимаешь<br>хоть 20&nbsp;Reels в&nbsp;день<br><span class="tiho">Он монтирует, пока<br>ты спишь</span></h2>
@@ -250,8 +266,8 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <p class="kr-ok-zag">Так выглядит процесс</p>
 <div class="kr-lenta"><span class="kr-tochka" aria-hidden="true"></span>
 <ol class="kr-sp">
-<li>Ты просто снимаешь рилсы</li>
-<li>Рилсомёт забирает их из&nbsp;галереи</li>
+<li><span class="kr-p1">Ты просто снимаешь рилсы</span></li>
+<li>Claude забирает их из&nbsp;галереи</li>
 <li>Вырезает паузы</li>
 <li>Убирает повторы и&nbsp;оговорки</li>
 <li>Накладывает субтитры</li>
@@ -302,16 +318,16 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .sv{max-width:680px;margin:var(--sv-verh) auto 0;padding:0 var(--sv-pole) var(--sv-niz);text-align:center}
 .sv h2{margin:0;font-weight:500;font-size:var(--sv-zag);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
 .sv p{margin:var(--sv-zag-str) auto 0;max-width:30em;font-size:var(--sv-str);line-height:1.4;color:var(--seryy);text-wrap:balance}
-/* кнопка «Хочу себе» под анимацией — бежевая с чёрным текстом, открывает окно брони, как «Занять место» (слово владельца 08.12 11:20) */
+/* кнопка под анимацией — бежевая с чёрным текстом, открывает окно брони; текст «Занять место», как у всех кнопок брони (слово владельца 08.12 11:20, текст — 09.12) */
 .sv .kn{margin-top:var(--sv-an-kn);background:var(--sv-kn-fon);color:var(--sv-kn-tekst)}
 @media (hover:hover){.sv .kn:hover{background:color-mix(in srgb,var(--sv-kn-fon) 92%,#000)}}
 .sv-an{margin-top:var(--sv-str-an);width:100%;aspect-ratio:9/16;overflow:hidden;contain:paint;border-radius:var(--sv-radius);clip-path:inset(0 round var(--sv-radius));background:var(--scena-fon,#F5F5F7)}
 </style>
 <section class="sv" id="stil" aria-labelledby="sv-zag">
 <h2 id="sv-zag">А что по стилю?</h2>
-<p>Бери готовый или создавай<br>свой стиль и дизайн<br>любого уровня<br><br></p>
+<p>Бери готовый или создай свой<br>— под себя и свой блог<br><br></p>
 <div class="sv-an" id="stil-an" role="img" aria-label="В окне правки курсор Claude открывает вкладку «Сцены» и большое окно библиотеки: нажимает на карточки — анимации играют, листает дальше, перебирает варианты и копирует один. Потом в чате Claude печатают просьбу сделать новую анимацию, задачник проходит шаги, и после обновления окна новая сцена «Удаляю приложение» уже в «Сценах»."></div>
-<button type="button" class="kn" data-bron>Хочу себе</button>
+<button type="button" class="kn" data-bron>Занять место</button>
 </section>
 <script src="demo-stil/stil.js"></script>
 <script>{ try { rilsometStil(document.getElementById('stil-an'), 'demo-stil/', 'demo/rolik.mp4'); } catch (e) { console.error(e); } }</script>
