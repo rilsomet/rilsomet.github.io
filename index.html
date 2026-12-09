@@ -22,7 +22,7 @@
 :root{--fon:#F5F5F7;--ink:#1D1D1F;--seryy:#6E6E73;--tihiy:#86868B;--zel:#30B15B;
  --sin:#2F5FD6;--sin-verh:#5585F2;--sin-niz:#2C59D2;--sin-zhat:#244BB0}
 /* ручки первого экрана — одним местом; значения подобрал владелец в образце (07.12 13:39), записаны в brend/baza.md */
-:root{--pole:15px;--pole-ofer:37px;--verh:127px;--h1-pod:15px;--pod-scena:62px;--scena-pole:20px;--scena-radius:28px;
+:root{--pole:15px;--pole-ofer:37px;--verh:127px;--h1-pod:15px;--pod-scena:11px;--pod-cep:41px;--cep-shrift:15px;--pole-cep:20px;--scena-pole:20px;--scena-radius:28px;
  --po-vys:6px;--po-pole:20px;--po-niz:22px;--po-radius:3px;--po-fon:.12;--po-prozr:1;--po-shrift:14px;--po-zazor:10px;--po-plashka:.5;--po-plashka-pole:12px;
  --plashka:2;--kursor:1.4;--pl-ton:.14;--scena-plitki:20px;--plitki-zazor:8px;--plitki-knopka:34px;--pl-vys:72px;
  --knopka-shrift:17px;--knopka-vys:48px;
@@ -77,7 +77,7 @@ body.sh-polosa .nav-pol{display:block}
 </style>
 <div class="nav-pol">Программа для Mac <span>· не курс</span></div>
 <header class="nav">
-<a class="znak" href="#verh"><span class="zn-t"><span>Рилсомёт <span class="zn-mac">для Mac</span></span><span class="zn-pod">программа для macOS</span></span><span class="zn-metka">macOS</span></a>
+<a class="znak" href="#verh"><span class="zn-t"><span>Рилсомёт в Claude<span class="zn-mac">для Mac</span></span><span class="zn-pod">программа для macOS</span></span><span class="zn-metka">macOS</span></a>
 <a class="mini" href="#bron">Занять место</a>
 </header>
 
@@ -87,6 +87,9 @@ body.sh-polosa .nav-pol{display:block}
 .hero h1{margin:0 calc(var(--pole-ofer) - var(--pole));white-space:nowrap;font-weight:500;font-size:clamp(20px,calc((100vw - 2 * var(--pole-ofer))/12.1),36px);line-height:1.08;letter-spacing:-.05em}
 .hero h1 .tiho{color:var(--tihiy)}
 .pod .vmeste{white-space:nowrap}
+/* цепочка под подзаголовком (слово владельца 09.12): одна строка сама ужимается, чтобы не вылезти за край */
+.cepochka{text-wrap:balance;margin:var(--pod-cep) calc(var(--pole-cep) - var(--pole)) 0;font-size:var(--cep-shrift);line-height:1.35;color:var(--seryy)}
+.cepochka.c-odna{white-space:nowrap;font-size:min(var(--cep-shrift),calc((100vw - 2 * var(--pole-cep)) / 30))}
 .pod{text-wrap:balance;margin:var(--h1-pod) calc(var(--pole-pod) - var(--pole)) 0;font-size:var(--pod-shrift);line-height:1.35;color:var(--seryy)}
 /* «0 минут» в подзаголовке — главный смысл; вариант задаёт класс у .pod */
 .nol{position:relative;display:inline-block;white-space:nowrap;color:var(--ink);font-weight:500;z-index:0}
@@ -154,12 +157,13 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <main class="hero" id="verh">
 <h1 id="ofer"><span class="tiho">Забудь про монтаж</span><br>Займись <span class="pribyl">прибылью</span></h1>
-<p class="pod v1">Рилсомёт смонтирует<br>до 20 Reels в&nbsp;день в&nbsp;твоём стиле без твоего участия <span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
+<p class="pod v1">Claude смонтирует до<br>20 разговорных Reels за&nbsp;ночь в&nbsp;твоём стиле&nbsp;<span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
+<p class="cepochka c-odna">для тех, кто устал выкидывать время<br>на ролики, которые могут даже не залеть<br>и не дать никакого выхлопа</p>
 <div class="scena-o pr-sprava pf-sin pd-tem pt-chern pp-net" id="scena-o"><div class="scena" id="scena" role="img" aria-label="Ночью Claude сам забирает видео из галереи телефона, режет паузы, ставит субтитры, анимации и музыку и к утру возвращает готовый Reels в галерею. Твоё время — 0 минут"></div><div class="polosa" id="polosa" aria-hidden="true"></div></div>
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
-<div class="fakt"><b>Твой</b><span>стиль</span></div>
-<div class="fakt bezh"><b>≈ 20₽</b><span>за Reels</span></div>
+<div class="fakt"><b>твой</b><span>стиль</span></div>
+<div class="fakt bezh"><b>≈ 20р</b><span>за Reels</span></div>
 <div class="fakt shir"><b>Программа для macOS.</b><span>Не курс</span></div>
 </div>
 </main>
@@ -260,7 +264,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <section class="kr p1-zapis" id="kak" aria-labelledby="kr-zag">
 <div class="kr-k">
-<p class="kr-m">Как это работает</p>
+<p class="kr-m">вот твоя новая реальность<br></p>
 <h2 id="kr-zag">Ты снимаешь<br>хоть 20&nbsp;Reels в&nbsp;день<br><span class="tiho">Он монтирует, пока<br>ты спишь</span></h2>
 <div class="kr-okno">
 <p class="kr-ok-zag">Так выглядит процесс</p>
@@ -331,6 +335,40 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </section>
 <script src="demo-stil/stil.js"></script>
 <script>{ try { rilsometStil(document.getElementById('stil-an'), 'demo-stil/', 'demo/rolik.mp4'); } catch (e) { console.error(e); } }</script>
+
+<style>
+/* Блок «Reels не залетел?» (слово владельца 09.12 13:07, доводка 13:46) — сразу после «А что по стилю?», перед «Сколько ты теряешь».
+   Бежевая карточка Scrapbook: сверху весь текст одним крупным шрифтом, как оффер, по центру; каждое слово — своим цветом
+   (строка --zl-slova: номер цвета 1…4 по порядку слов, цвета --zl-c1…--zl-c4); переносы — как в тексте. Под текстом — анимация
+   на том же бежевом, до краёв карточки, низ кадра обрезан (видно --zl-vys из --zl-kadr). Анимация — demo-zl/zl.js.
+   Ручки — --zl-* (подбираются в образце). */
+:root{--zl-verh:0px;--zl-pole:15px;--zl-niz:56px;--zl-radius:28px;--zl-k-verh:26px;--zl-k-bok:29px;--zl-fon:#F6EEDC;
+ --zl-zag-k:1;--zl-str-an:26px;--zl-vys:128;--zl-kadr:150;--zl-sdvig:0;
+ --zl-c1:#1D1D1F;--zl-c2:#9C8B76;--zl-c3:#2F5FD6;--zl-c4:#D97757;--zl-chern-fon:#000000;--zl-ch1:#FFFFFF;--zl-ch2:#8E8E93;--zl-ch3:#5E8BFF;--zl-ch4:#F6EEDC;--zl-slova:"2 2 2 4 4 4 4 4 2 2 2 2 4 4";
+ --zl-temp:1.25;--zl-shir:700;--zl-naklon:1;--zl-blizko:1.45;--zl-podlet:1.6;--zl-perevorot:.45;--zl-temno:.62;--zl-tekst0:66;--zl-pauza:1.4;--zl-ten:.28;
+ --zl-ryvok:1.6;--zl-stop:.75;--zl-ostanovok:4;--zl-telo:#1F1B18}
+.zl{max-width:680px;margin:var(--zl-verh) auto 0;padding:0 var(--zl-pole) var(--zl-niz)}
+.zl-k{padding:var(--zl-k-verh) var(--zl-k-bok) 0;border-radius:var(--zl-radius);background:var(--zl-fon-t,var(--zl-fon));overflow:hidden;clip-path:inset(0 round var(--zl-radius));text-align:center}
+.zl h2{margin:0;font-weight:500;font-size:calc(clamp(20px,calc((100vw - 2 * var(--pole-ofer))/12.1),36px) * var(--zl-zag-k));line-height:1.08;letter-spacing:-.05em;color:var(--zl-c1)}
+.zl .zl-c1{color:var(--zl-c1)}.zl .zl-c2{color:var(--zl-c2)}.zl .zl-c3{color:var(--zl-c3)}.zl .zl-c4{color:var(--zl-c4)}
+.zl-an{position:relative;margin:var(--zl-str-an) calc(-1 * var(--zl-k-bok)) 0;aspect-ratio:100 / var(--zl-vys);overflow:hidden;contain:paint;background:var(--zl-fon-a,var(--zl-fon))}
+/* фон блока (слово владельца 09.12 14:27 — чёрный под текстом): zl-chern — чёрный целиком, zl-chern-verh — чёрный под текстом,
+   анимация на бежевом; без класса — бежевый. На чёрном слова берут свои цвета --zl-ch1…--zl-ch4 (по тем же номерам) */
+.zl.zl-chern,.zl.zl-chern-verh{--zl-fon-t:var(--zl-chern-fon)}
+.zl.zl-chern{--zl-fon-a:var(--zl-chern-fon)}
+.zl.zl-chern h2,.zl.zl-chern-verh h2{color:var(--zl-ch1)}
+.zl.zl-chern .zl-c1,.zl.zl-chern-verh .zl-c1{color:var(--zl-ch1)}.zl.zl-chern .zl-c2,.zl.zl-chern-verh .zl-c2{color:var(--zl-ch2)}
+.zl.zl-chern .zl-c3,.zl.zl-chern-verh .zl-c3{color:var(--zl-ch3)}.zl.zl-chern .zl-c4,.zl.zl-chern-verh .zl-c4{color:var(--zl-ch4)}
+@media (min-width:600px){.zl h2{font-size:calc((430px - 2 * var(--pole-ofer))/12.1 * var(--zl-zag-k))}}
+</style>
+<section class="zl zl-chern" id="zaletel" aria-labelledby="zl-zag">
+<div class="zl-k">
+<h2 id="zl-zag">Reels не залетел?<br>Да и хрен с ним!&nbsp;Ты всё равно потратил 0 минут<br></h2>
+<div class="zl-an" id="zl-an" role="img" aria-label="Профиль в Инстаграме на iPhone листается рывками: ролики один за другим переворачиваются — на обороте у каждого «0 минут»."></div>
+</div>
+</section>
+<script src="demo-zl/zl.js"></script>
+<script>{ try { rilsometZaletelTekst(document.getElementById('zl-zag')); rilsometZaletel(document.getElementById('zl-an'), 'demo-zl/'); } catch (e) { console.error(e); } }</script>
 
 <style>
 /* Блок 2 «Сколько ты теряешь на монтаже» — один блок вместо двух (слово владельца 07.12 16:58): таблица «Было → Стало» с цифрами
@@ -982,7 +1020,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
 .pv.v-dve .pv-niz{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.pv.v-dve .pv-kopi{margin:0;white-space:nowrap}
 </style>
 <footer class="pv v-levo f-bel s-ser" id="podval">
-<a class="pv-brend" href="#verh"><img src="znak.png" alt="" width="28" height="28">Рилсомёт</a>
+<a class="pv-brend" href="#verh"><img src="znak.png" alt="" width="28" height="28"><span class="pv-imya">Рилсомёт в Claude</span></a>
 <p class="pv-kto">Семён Харитонов</p>
 <nav class="pv-doki pv-svyaz" aria-label="Связь"><a href="https://t.me/tpxxar" target="_blank" rel="noopener">Написать в Телеграм</a><a href="mailto:xxaritonovs@yandex.ru">xxaritonovs@yandex.ru</a></nav>
 <div class="pv-razd"></div>
@@ -1005,7 +1043,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
    текст лежит так же, как на телефоне. Убрать, когда будет сделана компьютерная версия. */
 @media (min-width:600px){
   .nav{max-width:430px;margin:0 auto}
-  .hero,.kr,.sv,.vs,.nz,.fin,.qa{max-width:430px}
+  .hero,.kr,.sv,.zl,.vs,.nz,.fin,.qa{max-width:430px}
   .br{max-width:430px}
   .pv{max-width:430px}
   .hero h1{font-size:calc((430px - 2 * var(--pole-ofer))/12.1)} /* как на телефоне шириной 430 */
