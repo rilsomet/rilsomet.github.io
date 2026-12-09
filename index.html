@@ -771,6 +771,13 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
     const t = document.createElement('div'); t.textContent = ya ? 'Это устройство отмечено как твоё — заходы и заявки с него не считаются' : 'Отметка «это я» снята';
     t.style.cssText = 'position:fixed;left:50%;top:16px;translate:-50% 0;z-index:60;max-width:92vw;padding:10px 16px;border-radius:14px;background:#1D1D1F;color:#fff;font:500 14px/1.35 Stolzl,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)';
     document.body.appendChild(t); setTimeout(() => t.remove(), 5000); }
+  // Сброс для проверок (09.12): ?sbros=1 — сайт забывает на этом устройстве, что место уже занято, и номер человека из бота,
+  // чтобы владелец мог пройти бронь заново. Людям эту ссылку не даём.
+  if (q.get('sbros') === '1') { try { ['rilsomet-bron', 'rilsomet-cid', 'rilsomet-bot-ochered'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    const t = document.createElement('div'); t.textContent = 'Память брони на этом устройстве очищена — можно занимать место заново';
+    t.style.cssText = 'position:fixed;left:50%;top:16px;translate:-50% 0;z-index:60;max-width:92vw;padding:10px 16px;border-radius:14px;background:#1D1D1F;color:#fff;font:500 14px/1.35 Stolzl,system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 5000); }
   const otkuda = (ya ? 'test · владелец · ' : '') + (proba ? 'проверочная копия · ' : '') + metka;
   // Счётчик заходов для воронки в Content OS (ЗАГОТОВКА 07.12): без личных данных — что случилось, метка, телефон/компьютер.
   // Включён 07.12 (слово владельца 20:09); «почтальон» v3.
