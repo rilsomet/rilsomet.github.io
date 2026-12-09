@@ -302,8 +302,11 @@ function rilsometStil(host, put, rolik) {
       if (vid && e.paused) e.play().catch(() => {}); if (!vid && !e.paused) e.pause(); });
   };
   let gruzim = false;
-  const zagruzit = () => { if (gruzim) return; gruzim = true; st.querySelectorAll('img[data-src]').forEach((e) => { e.src = e.dataset.src; });
+  // загрузка снимков и видео — в свободную минуту браузера, а не посреди кадра листания (иначе соседний блок на миг подтормаживает);
+  // картинки распаковываются в фоне
+  const zagruzitSrazu = () => { st.querySelectorAll('img[data-src]').forEach((e) => { e.decoding = 'async'; e.src = e.dataset.src; });
     st.querySelectorAll('[data-fon]').forEach((e) => { e.style.backgroundImage = `url(${e.dataset.fon})`; }); V.forEach(({e, src}) => { e.src = src; }); };
+  const zagruzit = () => { if (gruzim) return; gruzim = true; if (window.requestIdleCallback) requestIdleCallback(zagruzitSrazu, {timeout: 1200}); else setTimeout(zagruzitSrazu, 60); };
   const adres = new URLSearchParams(location.search), stop = adres.get('st');
   let t0 = null, igraet = false, raf = 0, nTemp = 0;
   const tik = (now) => { raf = 0; if (!igraet) return;

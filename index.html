@@ -356,7 +356,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 /* 3. лента вбок: блок (заголовок, карточки, точки) встаёт по центру экрана и стоит; листание вниз двигает ленту влево, пока не
    покажется последняя карточка, — потом сайт листается дальше. Положение ленты считает скрипт (translateX у .dk-pin). */
 .dk.dk-js.an-lenta .dk-pin{display:flex;align-items:stretch;gap:var(--dk-le-zazor);margin:0 calc(-1 * var(--dk-pole));padding:12px calc(var(--dk-pole) + var(--dk-le-kraj));will-change:transform}
-.dk.dk-js.an-lenta .dk-k{flex:0 0 100%;margin:0}
+.dk.dk-js.an-lenta .dk-k{flex:0 0 100%;margin:0;will-change:transform}
 .dk-tochki{display:none;justify-content:center;gap:2px;margin-top:4px}
 .dk.dk-js.an-lenta .dk-tochki{display:flex}
 .dk-tochki button{width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -389,7 +389,12 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
   // строки — как поставлены: не влезает самая длинная — шрифт карточки чуть уменьшается (docs/sait-pravila.md, разд. 2)
   const vlez = () => F.forEach((e) => { e.style.fontSize = ''; const w = e.clientWidth, sw = e.scrollWidth; if (w && sw > w) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * w / sw) + 'px'; });
   const vysota = () => { s.style.removeProperty('--dk-vys'); let m = 0; K.forEach((k) => { m = Math.max(m, k.offsetHeight); }); s.style.setProperty('--dk-vys', m + 'px'); return m; };
-  let r0 = null, akt = 0, sygrano = false, tm = 0, lePut = 0, leShag = 0;
+  let r0 = null, akt = 0, sygrano = false, tm = 0, lePut = 0, leShag = 0, leTop = 0, lePinW = 0, leC = [];
+  // высота экрана без панелей браузера (100svh): не меняется, когда Safari прячет и показывает свои панели при листании —
+  // блок не прыгает на первом смахивании; если браузер не знает svh — обычная высота окна
+  const zond = document.createElement('div'); zond.setAttribute('aria-hidden', 'true');
+  zond.style.cssText = 'position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; s.appendChild(zond);
+  const ekran = () => zond.offsetHeight || innerHeight;
   const h2blok = () => h2.offsetHeight + parseFloat(getComputedStyle(h2).marginBottom || 0);
   const sbros = () => { K.forEach((k) => { k.style.transform = ''; k.style.opacity = ''; k.style.zIndex = ''; k.style.transition = ''; k.style.removeProperty('--t'); });
     sc.style.height = ''; lip.style.height = ''; lip.style.top = ''; pin.style.height = ''; pin.style.transform = ''; clearInterval(tm); };
@@ -403,17 +408,20 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
         if (sl) p = cl(1 - (sl.getBoundingClientRect().top - (verh + (i + 1) * shag)) / k.offsetHeight, 0, 1);
         k.style.transform = p ? `scale(${1 - p * (1 - mash)})` : ''; k.style.setProperty('--t', (p * temno).toFixed(3)); }); }
     else if (r === 'an-koloda') { const verh = v('--dk-ko-verh', 120), sd = v('--dk-ko-sdvig', 12), ug = v('--dk-ko-ugol', 3), vy = v('--dk-ko-vylet', .6);
-      const vsego = (N - 1) * innerHeight * v('--dk-ko-put', 70) / 100, p = vsego > 0 ? cl((verh - lip.getBoundingClientRect().top - h2blok()) / vsego, 0, 1) * (N - 1) : 0;
+      const vsego = (N - 1) * ekran() * v('--dk-ko-put', 70) / 100, p = vsego > 0 ? cl((verh - lip.getBoundingClientRect().top - h2blok()) / vsego, 0, 1) * (N - 1) : 0;
       K.forEach((k, i) => { const rel = i - p; k.style.zIndex = String(N - i);
         if (rel < 0) { const t = cl(-rel, 0, 1); k.style.transform = `translate(${t * vy * 115}%, ${-t * 35}%) rotate(${t * vy * 16}deg)`; k.style.opacity = String(1 - t); }
         else { const g = Math.min(rel, N); k.style.transform = `translateY(${g * sd}px) scale(${1 - g * .045}) rotate(${(i % 2 ? 1 : -1) * Math.min(g, 1) * ug}deg)`; k.style.opacity = ''; } }); }
     else if (r === 'an-lenta') { const ug = v('--dk-le-ugol', 3), mash = v('--dk-le-mash', .92), pauza = cl(v('--dk-le-pauza', .3), 0, .9);
-      const vsego = sc.offsetHeight - lip.offsetHeight, p = vsego > 0 ? cl((parseFloat(lip.style.top) - sc.getBoundingClientRect().top) / vsego, 0, 1) : 0;
-      // пауза: на каждой карточке лента чуть стоит, между ними — плавный переезд
-      const pp = p * (N - 1), n = Math.min(Math.floor(pp), N - 2), f = pp - n, g = cl((f - pauza / 2) / (1 - pauza), 0, 1), e = g * g * (3 - 2 * g);
-      const x = (n + e) * leShag; pin.style.transform = `translateX(${-x}px)`;
-      const c = pin.clientWidth / 2 + x; let best = 0, bd = 9;
-      K.forEach((k, i) => { const d = (k.offsetLeft + k.offsetWidth / 2 - c) / leShag, a = Math.abs(d); if (a < bd) { bd = a; best = i; }
+      const vsego = sc.offsetHeight - lip.offsetHeight, p = vsego > 0 ? cl((leTop - sc.getBoundingClientRect().top) / vsego, 0, 1) : 0;
+      // лента трогается сразу, как только блок встал по центру; остановки — только на средних карточках (на первой человек уже
+      // прочитал, пока листал к блоку); переезд — мягкий, но без медленного старта
+      const D = pauza / (1 - pauza), T = (N - 1) + (N - 2) * D, ease = (g) => .5 * g + .5 * g * g * (3 - 2 * g);
+      let t = p * T, x = (N - 1) * leShag;
+      for (let k = 0; k < N - 1; k++) { if (t <= 1) { x = (k + ease(t)) * leShag; break; } t -= 1; if (k < N - 2) { if (t <= D) { x = (k + 1) * leShag; break; } t -= D; } }
+      pin.style.transform = `translate3d(${-x}px,0,0)`;
+      const c = lePinW / 2 + x; let best = 0, bd = 9;
+      K.forEach((k, i) => { const d = (leC[i] - c) / leShag, a = Math.abs(d); if (a < bd) { bd = a; best = i; }
         k.style.transform = `scale(${1 - Math.min(a, 1) * (1 - mash)}) rotate(${cl(d, -1, 1) * ug}deg)`; k.style.zIndex = String(10 - Math.round(Math.min(a, 2) * 4)); });
       toch.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === best)); }
     else if (r === 'an-veer') { const sd = v('--dk-ve-sdvig', 64), ug = v('--dk-ve-ugol', 4);
@@ -423,9 +431,11 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     tm = setInterval(() => { const rt = pin.getBoundingClientRect(); if (sygrano && rt.top < innerHeight && rt.bottom > 0) { akt = (akt + 1) % N; kadr(); } }, sek * 1000); };
   const nastroit = () => { const r = rezhim(); if (r !== r0) { sbros(); r0 = r; akt = 0; sygrano = false; }
     vlez(); const m = vysota();
-    if (r === 'an-koloda') { pin.style.height = (m + (N - 1) * v('--dk-ko-sdvig', 12)) + 'px'; lip.style.height = (h2blok() + pin.offsetHeight + (N - 1) * innerHeight * v('--dk-ko-put', 70) / 100) + 'px'; }
+    if (r === 'an-koloda') { pin.style.height = (m + (N - 1) * v('--dk-ko-sdvig', 12)) + 'px'; lip.style.height = (h2blok() + pin.offsetHeight + (N - 1) * ekran() * v('--dk-ko-put', 70) / 100) + 'px'; }
     else if (r === 'an-lenta') { lip.style.height = ''; const vl = lip.offsetHeight; leShag = K[0].offsetWidth + v('--dk-le-zazor', 12); lePut = (N - 1) * leShag * v('--dk-le-put', 1);
-      lip.style.top = Math.max(56, (innerHeight - vl) / 2) + 'px'; sc.style.height = (vl + lePut) + 'px'; }
+      leTop = Math.max(56, (ekran() - vl) / 2); lip.style.top = leTop + 'px'; sc.style.height = (vl + lePut) + 'px';
+      // места карточек считаем один раз здесь, а не на каждом кадре листания
+      lePinW = pin.clientWidth; leC = K.map((k) => k.offsetLeft + k.offsetWidth / 2); }
     else if (r === 'an-veer') pin.style.height = (m + (N - 1) * v('--dk-ve-sdvig', 64)) + 'px';
     else if (r === 'an-raskl') { if (sygrano) K.forEach((k, i) => { k.style.transition = 'none'; k.style.zIndex = String(N - i); k.style.transform = `rotate(${(i % 2 ? 1 : -1) * v('--dk-ra-ugol', 1.5)}deg)`; }); else kuchka(); }
     kadr(); };
@@ -437,14 +447,19 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
   toch.innerHTML = K.map(() => '<button type="button" tabindex="-1"></button>').join('');
   // точка — сайт сам долистывает до этой карточки
   toch.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { const vsego = sc.offsetHeight - lip.offsetHeight;
-    scrollTo({top: scrollY + sc.getBoundingClientRect().top - parseFloat(lip.style.top || 0) + vsego * i / (N - 1), behavior: 'smooth'}); }));
+    scrollTo({top: scrollY + sc.getBoundingClientRect().top - leTop + vsego * i / (N - 1), behavior: 'smooth'}); }));
   K.forEach((k, i) => k.addEventListener('click', () => { if (r0 !== 'an-veer') return; akt = i; kadr(); avto(); }));
-  let raf = 0; const naScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; kadr(); proverka(); }); };
+  // кадр считаем, только когда блок рядом с экраном
+  let raf = 0; const naScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const rt = sc.getBoundingClientRect(); if (rt.bottom > -300 && rt.top < innerHeight + 300) kadr(); proverka(); }); };
   addEventListener('scroll', naScroll, {passive: true});
-  addEventListener('resize', () => requestAnimationFrame(nastroit)); addEventListener('load', () => { nastroit(); proverka(); });
+  // пересчёт — только когда меняется ширина (поворот телефона); панели Safari при листании меняют только высоту — их не замечаем
+  let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; requestAnimationFrame(nastroit); } });
+  addEventListener('load', () => { nastroit(); proverka(); });
   if (document.fonts) document.fonts.ready.then(nastroit);
   new MutationObserver(() => requestAnimationFrame(() => { nastroit(); proverka(); avto(); })).observe(s, {attributes: true, attributeFilter: ['class']});
-  new MutationObserver(() => requestAnimationFrame(nastroit)).observe(kor, {attributes: true, attributeFilter: ['style']});
+  // ручки образца (--dk-*) — пересчёт; остальные изменения стиля страницы (например, высота окна брони) блок не трогают
+  const dkStil = () => [...kor.style].filter((n) => n.startsWith('--dk-')).map((n) => n + ':' + kor.style.getPropertyValue(n)).join(';');
+  let dk0 = dkStil(); new MutationObserver(() => { const x = dkStil(); if (x !== dk0) { dk0 = x; requestAnimationFrame(nastroit); } }).observe(kor, {attributes: true, attributeFilter: ['style']});
   new MutationObserver(() => requestAnimationFrame(nastroit)).observe(pin, {childList: true, subtree: true, characterData: true});
   // для образца: «Анимация ещё раз»
   window.__DK = {snova: () => {
