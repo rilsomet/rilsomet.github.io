@@ -36,7 +36,7 @@
  --fb-verh:15px;--fb-pole:15px;--fb-radius:24px;--fb-k-pole:28px;--fb-zag:30.5px;--fb-zag-zag:9px;--fb-zag-str:27px;--fb-str:14.5px;--fb-str-kn:8px;--fb-kn-vys:50px;--fb-niz:56px;--fb-fon:#000005;
  --f-radius:28px;--f-pole:20px;--f-zag:24px;--f-str:15px;--f-pole-vys:50px;--f-pole-radius:14px;--f-shrift:17px;--f-metka:13px;--f-zazor:10px;--f-kn-vys:50px;--f-fon-pol:#F5F5F7;
  --q-verh:0px;--q-pole:15px;--q-zag:28px;--q-zag-sp:20px;--q-niz:56px;--q-radius:24px;--q-gr:13px;--q-gr-otst:22px;--q-gr-sp:8px;--q-pv:17px;--q-pg:18px;--q-vopr:17px;--q-otv:15.5px;--q-otv-otst:6px;--q-plus:20px;--q-vopr-cvet:#1D1D1F;--q-otv-cvet:#6E6E73;--q-plus-cvet:#2F5FD6;
- --n-verh:0px;--n-otst:32px;--n-k-pole:22px;--n-k-radius:28px;--n-pole:15px;--n-zag:28px;--n-zag-pl:20px;--n-niz:40px;--n-zazor:10px;--n-radius:24px;--n-pole-pl:18px;--n-vys:80px;--n-znachok:34px;--n-zn-sl:12px;--n-slovo:20px;--n-zn-cvet:#FFFFFF;--n-pl-fon:#000005;--n-pl-tekst:#FFFFFF;--n-zn-tolsh:1.5;--n-ton:.07;
+ --n-verh:10px;--n-otst:16px;--n-otst-verh:26px;--n-otst-niz:26px;--n-k-pole:22px;--n-k-radius:28px;--n-pole:15px;--n-zag:28px;--n-zag-pl:20px;--n-niz:40px;--n-zazor:10px;--n-radius:24px;--n-pole-pl:18px;--n-vys:80px;--n-znachok:34px;--n-zn-sl:12px;--n-slovo:20px;--n-zn-cvet:#FFFFFF;--n-pl-fon:#000005;--n-pl-tekst:#FFFFFF;--n-zn-tolsh:1.5;--n-ton:.07;
  --bp-otst:14px;--bp-shrift:14px;--bp-ton:.1;--bp-cvet:#2F5FD6;--pl-chern-fon:#1D1D1F;--pl-chern-podp:#A1A1A6;--pl-shir-vys:52px;--pl-shir-shrift:17px;
  --vst-pauza:1.2s;--vst-poezdka:.6s;--vst-masht:1;--blik-t:.9s;--blik-cvet:#8FB0FF;--nol-zader:1s;--nol-t:.8s;
  --pl-shrift:21px;--pl-pole:8px;--pl-zazor:5px;--pl-podpis:13px;--znak:28px;--scena-fon:#F5F5F7}
@@ -329,9 +329,9 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <section class="sv" id="stil" aria-labelledby="sv-zag">
 <h2 id="sv-zag">А что по стилю?</h2>
-<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude<br><br></p>
+<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude. Твори<br>без границ.<br><br></p>
 <div class="sv-an" id="stil-an" role="img" aria-label="В окне правки курсор Claude открывает вкладку «Сцены» и большое окно библиотеки: нажимает на карточки — анимации играют, листает дальше, перебирает варианты и копирует один. Потом в чате Claude печатают просьбу сделать новую анимацию, задачник проходит шаги, и после обновления окна новая сцена «Удаляю приложение» уже в «Сценах»."></div>
-<button type="button" class="kn" data-bron>Занять место</button>
+<button type="button" class="kn" data-bron>хочу себе</button>
 </section>
 <script src="demo-stil/stil.js"></script>
 <script>{ try { rilsometStil(document.getElementById('stil-an'), 'demo-stil/', 'demo/rolik.mp4'); } catch (e) { console.error(e); } }</script>
@@ -374,7 +374,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 /* «Себестоимость 1 Reels ~20р» (слово владельца 09.12 16:29, вид — 16:37): маленький чёрный блок сразу после «Reels не залетел?» —
    одна строка чёрным; не влезает — шрифт сам чуть уменьшается, строка не ломается. Тексты — sait/teksty/sebestoimost.md.
    Ручки — --sb-* (подбираются в образце). */
-:root{--sb-verh:-45px;--sb-niz:56px;--sb-pole:15px;--sb-k-pole:20px;--sb-k-bok:18px;--sb-radius:22px;--sb-fon:#000000;--sb-cvet:#FFFFFF;--sb-cvet-cifra:#FFFFFF;--sb-shrift:16px;--sb-ves:400}
+:root{--sb-verh:-45px;--sb-niz:56px;--sb-pole:15px;--sb-k-pole:20px;--sb-k-bok:18px;--sb-radius:22px;--sb-fon:#000000;--sb-cvet:#FFFFFF;--sb-cvet-cifra:#A9C1FF;--sb-shrift:16px;--sb-ves:400}
 .sb{max-width:680px;margin:var(--sb-verh) auto 0;padding:0 var(--sb-pole) var(--sb-niz)}
 .sb-k{padding:var(--sb-k-pole) var(--sb-k-bok);border-radius:var(--sb-radius);background:var(--sb-fon);text-align:center}
 .sb p{margin:0;white-space:nowrap;font-size:var(--sb-shrift);font-weight:var(--sb-ves);line-height:1.2;letter-spacing:-.02em;color:var(--sb-cvet)}
@@ -579,7 +579,7 @@ window.__BS = {igrat};
 .nz.r-ryad .nz-p svg{width:var(--n-r-znachok);height:var(--n-r-znachok);margin-bottom:var(--n-r-zn-sl)}
 .nz.r-ryad .nz-p b{font-size:var(--n-r-slovo);letter-spacing:-.02em;white-space:nowrap}
 /* блок — бежевая карточка, как «Как это работает»; сверху минус пустота над буквами — на глаз отступы равные */
-.nz{width:calc(100% - 2 * var(--n-pole));max-width:650px;margin:var(--n-verh) auto var(--n-niz);padding:calc(var(--n-otst) - .22 * var(--n-zag)) var(--n-k-pole) var(--n-otst);text-align:center;background:var(--n-fon-bloka);border-radius:var(--n-k-radius)}
+.nz{width:calc(100% - 2 * var(--n-pole));max-width:650px;margin:var(--n-verh) auto var(--n-niz);padding:calc(var(--n-otst-verh) - .22 * var(--n-zag)) var(--n-k-pole) var(--n-otst-niz);text-align:center;background:var(--n-fon-bloka);border-radius:var(--n-k-radius)}
 .nz h2{margin:0;font-weight:500;font-size:var(--n-zag);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
 .nz-s{display:grid;grid-template-columns:1fr 1fr;gap:var(--n-zazor);margin-top:var(--n-otst)}
 .nz-p{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--n-vys);padding:var(--n-pole-pl) 10px;border-radius:var(--n-radius);overflow:hidden;
@@ -589,6 +589,10 @@ window.__BS = {igrat};
 .nz-p svg{width:var(--n-znachok);height:var(--n-znachok);margin-bottom:var(--n-zn-sl);color:var(--n-zn-cvet);fill:none;stroke:currentColor;stroke-width:var(--n-zn-tolsh);stroke-linecap:round;stroke-linejoin:round}
 .nz-p svg .z{fill:currentColor;stroke:none}
 .nz-p b{font-weight:500;font-size:var(--n-slovo);line-height:1.1;letter-spacing:-.03em}
+/* строка под значками (слово владельца 09.12 17:08): как всё начнётся после оплаты. Ручки — --n-tx-* */
+:root{--n-tx-otst:24px;--n-tx:15px;--n-tx-cvet:#6B5A48}
+.nz-tx{margin:var(--n-tx-otst) auto 0;font-size:var(--n-tx);line-height:1.35;color:var(--n-tx-cvet);white-space:nowrap;text-wrap:nowrap}
+/* строки — ровно там, где поставлен перенос; не влезает — шрифт сам чуть уменьшается (скрипт у блока) */
 .nz.v-belye .nz-p{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
 .nz.v-belye .nz-p::after{display:none}
 .nz.v-belye .nz-p svg{color:var(--sin)}
@@ -597,14 +601,24 @@ window.__BS = {igrat};
 .nz.v-golubye .nz-p svg{color:var(--sin)}
 </style>
 <section class="nz v-chern r-ryad" id="nuzhno" aria-labelledby="nz-zag">
-<h2 id="nz-zag">это всё<br>что тебе нужно</h2>
+<h2 id="nz-zag">это всё что нужно</h2>
 <div class="nz-s">
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="5.5" width="23" height="16" rx="2.2"/><path d="M1.5 24.5h29a1.7 1.7 0 0 1-1.7 1.7H3.2a1.7 1.7 0 0 1-1.7-1.7zM13.4 24.5h5.2"/></svg><b>Mac</b></div>
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9.5" y="2.5" width="13" height="27" rx="3.4"/><rect class="z" x="13.9" y="5" width="4.2" height="1.7" rx=".85"/></svg><b>iPhone</b></div>
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.6 26h15.2a6.9 6.9 0 0 0 1-13.73A9.6 9.6 0 0 0 7.5 13.4 6.35 6.35 0 0 0 8.6 26z"/></svg><b>iCloud</b></div>
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c.95 5.9 4.6 9.55 11.5 11.5-6.9 1.95-10.55 5.6-11.5 11.5-.95-5.9-4.6-9.55-11.5-11.5 6.9-1.95 10.55-5.6 11.5-11.5z"/></svg><b>Claude</b></div>
 </div>
+<p class="nz-tx" id="nz-tx">Claude сам установит программу<br>за&nbsp;10&nbsp;мин. Тебе останется только<br>снимать и&nbsp;выкладывать.</p>
 </section>
+<script>
+// строка под значками: строки — ровно там, где перенос; если самая длинная не влезает в блок — шрифт сам чуть уменьшается
+{ const e = document.getElementById('nz-tx'); let idet = false;
+  const vlez = () => { if (idet) return; idet = true; e.style.fontSize = ''; const w = e.parentElement.clientWidth - parseFloat(getComputedStyle(e.parentElement).paddingLeft) * 2, sw = e.scrollWidth;
+    if (w > 0 && sw > w) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * w / sw * .98) + 'px'; idet = false; };
+  addEventListener('resize', vlez); addEventListener('load', vlez); if (document.fonts) document.fonts.ready.then(vlez);
+  new MutationObserver(() => requestAnimationFrame(vlez)).observe(e, {childList: true, subtree: true, characterData: true});
+  new MutationObserver(() => requestAnimationFrame(vlez)).observe(document.documentElement, {attributes: true, attributeFilter: ['style']}); vlez(); }
+</script>
 
 <style>
 /* Финальный призыв и окно брони — тексты sait/teksty/bron.md; размеры — --fb-* (блок) и --f-* (окно) в :root;
@@ -743,7 +757,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
 </style>
 <section class="fin v-sin r-a" id="bron" aria-labelledby="fin-zag">
 <div class="fin-k">
-<h2 id="fin-zag" class="fz-a"><span class="tiho">Хватит сливать<br>время и&nbsp;деньги в<br>то, что не&nbsp;даёт<br><span class="yark">прибыль.</span></span></h2>
+<h2 id="fin-zag" class="fz-a"><span class="tiho">Избавь себя от<br>рутины, которая не<br>даёт&nbsp;<span class="yark">прибыль</span></span></h2>
 <script>
 // заголовок призыва (слово владельца 09.12 16:20): строки — ровно там, где поставлен перенос; если самая длинная строка не
 // влезает в карточку, шрифт заголовка сам чуть уменьшается (сам по себе браузер ломал бы её ещё раз)
@@ -1059,7 +1073,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
 <div class="pv-razd"></div>
 <div class="pv-niz">
 <nav class="pv-doki" aria-label="Документы"><a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a><a href="soglasie.html" target="_blank" rel="noopener">Согласие на обработку данных</a></nav>
-<p class="pv-kopi">© 2026 Рилсомёт</p>
+<p class="pv-kopi">© 2026 Рилсомёт в&nbsp;Claude</p>
 </div>
 </footer>
 
