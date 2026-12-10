@@ -8,7 +8,7 @@
 <link rel="preload" href="shrifty/stolzl_medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="shrifty/stolzl_book.woff2" as="font" type="font/woff2" crossorigin>
 <!-- до первой отрисовки: шапка и всё вокруг оффера скрыты, пока идёт вступление — без мелькания в первые доли секунды -->
-<!-- пришёл из второго сообщения бота (ссылка с #x2): вступления нет, окно брони уже открыто с первого кадра, без выезда (слово владельца 08.12) -->
+<!-- пришёл по ссылке с #bron (из анкеты; старые ссылки бота с #x2 — так же): вступления нет, окно брони уже открыто с первого кадра, без выезда (слово владельца 08.12) -->
 <!-- КОРОБКА (10.12, опыт на копии): на телефонах сайт листается внутри своего окна во весь экран (#korobka), а сам документ стоит —
      Safari не прячет и не показывает свои панели при листании. Иначе на каждом развороте пальца Safari перестраивал страницу,
      и лента «Это для тебя, если» замирала и прыгала (проверено владельцем 10.12: в коробке гладко, как в Телеграме).
@@ -27,7 +27,7 @@
 <script>{ // обёртка для реакции на смену размера окна (оставлена для общих вызовов)
   window.__shir = (fn) => () => fn();
 }</script>
-<script>{ const k = document.documentElement; if (new URLSearchParams(location.hash.slice(1)).has('x2')) k.classList.add('br-x2-vhod', 'br-otkr', 'br-srazu', 'x2-zhdu');
+<script>{ const k = document.documentElement; const h = new URLSearchParams(location.hash.slice(1)); if (h.has('bron') || h.has('x2')) k.classList.add('br-vhod', 'br-otkr', 'br-srazu', 'br-zhdu');
   else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) k.classList.add('vst-idet'); }</script>
 <style>
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
@@ -68,10 +68,10 @@ button,a,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipu
 body{margin:0;background:var(--fon);color:var(--ink);font:350 17px/1.47 Stolzl,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-/* вход из бота (#x2): браузер рисует страницу по частям — пока окно брони не нарисовано, сайт не показываем, чтобы не мелькали
+/* вход сразу в окно брони (#bron): браузер рисует страницу по частям — пока окно брони не нарисовано, сайт не показываем, чтобы не мелькали
    шапка и оффер (замечание владельца 08.12 15:17, запись экрана) */
-html.x2-zhdu body>:not(#br-o){visibility:hidden}
-html.x2-zhdu #br-o{visibility:visible}
+html.br-zhdu body>:not(#br-o){visibility:hidden}
+html.br-zhdu #br-o{visibility:visible}
 /* коробка (см. начало страницы): документ стоит, листается #korobka; вбок не листается и не ездит (лента шире экрана — обрезается в #kv) */
 html.korobka,html.korobka body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-y pinch-zoom}
 html.korobka #korobka{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;scroll-behavior:smooth;scroll-padding-top:64px}
@@ -234,7 +234,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     zhdat.then(idti, idti);
   };
   window.__VST = {igrat, blik: posle};
-  if (!kor.classList.contains('br-x2-vhod')) igrat(); }
+  if (!kor.classList.contains('br-vhod')) igrat(); }
 </script>
 
 <style>
@@ -927,45 +927,19 @@ window.__BS = {igrat};
 .br .br-sogl input:checked{border-color:var(--sin);background-color:var(--sin);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .br .br-sogl a{color:var(--sin);text-decoration:none}
 .br .kn{height:var(--f-kn-vys)}
-/* ×2 к спец условиям (идея владельца 08.12): переключатель в окне брони, раскрывает пояснение. Вид — класс у .br:
-   x2-plashka / x2-golub / x2-galka / x2-danet. Из второго сообщения бота сайт открывается с #x2 — окно брони сразу с включённым ×2. */
-.br .br-x2{margin-top:var(--f-zazor)}
-.x2-kn{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--f-pole-vys);padding:10px 12px 10px 14px;border:0;border-radius:var(--f-pole-radius);background:var(--f-fon-pol);color:var(--ink);font:500 15px Stolzl,system-ui,sans-serif;text-align:left;cursor:pointer;transition:box-shadow .25s,background .25s;-webkit-tap-highlight-color:transparent}
-.x2-tx{flex:1}
-.x2-nak{flex:none;font:500 15px/1 Stolzl,system-ui,sans-serif;font-style:normal;letter-spacing:-.03em;padding:4px 8px 5px;border-radius:7px;background:#fff;color:var(--ink);box-shadow:0 2px 0 -.5px var(--sin),0 2px 0 .5px var(--ink),0 0 0 1px var(--ink);transform:rotate(-6deg)}
-.x2-pk{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:#D1D1D6;transition:background .25s}
-.x2-pk::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.3,.8,.3,1)}
-.br-x2.on .x2-pk{background:var(--sin)}
-.br-x2.on .x2-pk::after{transform:translateX(18px)}
-.x2-pod{display:none}
-.br-x2.on .x2-pod{display:block}
-.x2-pod p{margin:0;padding:0 6px}
-.x2-pod .x2-p1{padding-top:10px;font-size:14px;line-height:1.4;color:var(--ink)}
-.x2-pod .x2-p2{margin-top:4px;font-size:13px;line-height:1.4;color:var(--seryy)}
-.x2-dn{display:none}
-.x2-dn>span{display:block;margin:0 4px 6px;font-size:var(--f-metka);color:var(--tihiy)}
-.x2-per{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:var(--f-pole-radius);background:var(--f-fon-pol)}
-.x2-per button{height:calc(var(--f-pole-vys) - 6px);border:0;border-radius:calc(var(--f-pole-radius) - 3px);background:none;color:var(--seryy);font:500 15px Stolzl,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-.x2-per button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(29,29,31,.12)}
-.br.x2-golub .x2-kn{background:#EEF2FC;box-shadow:inset 0 0 0 1.5px rgba(47,95,214,.28)}
-.br.x2-golub .br-x2.on .x2-kn{box-shadow:inset 0 0 0 1.5px var(--sin)}
-.br.x2-galka .x2-kn{min-height:0;padding:2px 4px;background:none;font:400 14px Stolzl,system-ui,sans-serif;gap:10px}
-.br.x2-galka .x2-nak{display:none}
-.br.x2-galka .x2-pk{order:-1;width:22px;height:22px;border-radius:7px;border:1.5px solid #C7C7CC;background:#fff center/14px no-repeat}
-.br.x2-galka .x2-pk::after{display:none}
-.br.x2-galka .br-x2.on .x2-pk{border-color:var(--sin);background-color:var(--sin);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.x2-kart{display:block;width:100%;height:auto;margin-top:12px;border-radius:var(--f-pole-radius)}
-.br.x2-danet .x2-kn{display:none}
-.br.x2-danet .x2-dn{display:block}
-.br-gotovo{display:none;padding:26px 0 10px;text-align:center}
-.br-gotovo i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--sin);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.br-gotovo{display:none;padding:10px 0 10px;text-align:center}
+/* картинка «даю спец условия» (образец sait/obrazcy/kartinka-spec, выбор владельца — «Две белые пилюли») — вместо синей галочки */
+.br-gotovo .br-kart{display:block;width:80%;height:auto;margin:0 auto 14px;border-radius:var(--f-pole-radius);transform:scale(.92);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
 .br-gotovo b{display:block;font-weight:500;font-size:var(--f-zag);letter-spacing:-.03em}
 .br-gotovo p{margin:6px 0 0;font-size:var(--f-str);color:var(--seryy)}
-.br-gotovo .br-mel{display:block;margin-top:10px;font-size:13px;color:var(--tihiy)}
+.br-gotovo .br-ank{margin:20px 0 0;text-decoration:none}
+.br-gotovo .br-g-tg{margin-top:22px;font-size:14px}
+.br-gotovo .br-g-tg+.br-kanal{margin-top:8px}
+.br-gotovo.ank-est .br-ank{display:none}
 .br-gotovo .br-kanal{display:inline-flex;align-items:center;gap:6px;height:44px;margin:18px 0 6px;padding:0 20px;border-radius:22px;background:var(--fon);color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .br-gotovo .br-kanal svg{color:var(--seryy)}
-.br.gotovo form{display:none}.br.gotovo .br-gotovo{display:block}.br.gotovo .br-gotovo i{transform:none;opacity:1}
-@media (prefers-reduced-motion:reduce){.br,.br-fon,.br-gotovo i{transition:none}}
+.br.gotovo form{display:none}.br.gotovo .br-gotovo{display:block}.br.gotovo .br-gotovo .br-kart{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.br,.br-fon,.br-gotovo .br-kart{transition:none}}
 html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!important}
 :root{--br-niz-vys:0px}
 /* Полоски под панелями браузера Телеграма (замечания владельца 08.12 15:17 и 15:33): у Телеграма место под верхней и нижней
@@ -980,6 +954,12 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
    затемнение с размытием уходит под неё на 200px, чтобы сквозь панель был виден размытый сайт, а не резкий. Сайт под окном
    не прячем (владелец: размытый сайт должен оставаться). Низ — белый запас окна 120px под нижней панелью. */
 .br-fon{inset:-200px 0}
+/* Safari на iPhone (iOS 26, замечание владельца 10.12 19:17): полосу под адресной строкой и под нижней панелью Safari красит сам —
+   цветом фона страницы, а не затемнением окна. Пока окно брони открыто, фон страницы = цвет затемнённого сайта (снято с его скрина),
+   и браузеру подсказываем тот же цвет (theme-color) — верх экрана затемнён целиком, без светлой полосы. */
+html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
+/* «Место за тобой» с картинкой выше формы — окно чуть выше и картинка чуть меньше, чтобы всё влезало без прокрутки */
+.br.gotovo{max-height:calc(min(94svh, var(--vidno, 100svh) * .94) + 120px)}
 /* Высота окна (замечание владельца 08.12 15:00): «vh» на iPhone считает экран так, будто панелей браузера нет, — в Телеграме окно выходило
    выше видимой части и его верх уходил под верхнюю панель. Теперь высота — от реально видимой части экрана (svh и --vidno из скрипта). */
 </style>
@@ -1003,7 +983,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
 </section>
 <div class="br-o" id="br-o">
 <div class="br-fon" data-zakr></div>
-<div class="br x2-galka" role="dialog" aria-modal="true" aria-labelledby="br-zag">
+<div class="br" role="dialog" aria-modal="true" aria-labelledby="br-zag">
 <div class="br-ruchka"></div><button type="button" class="br-x" data-zakr aria-label="Закрыть">Закрыть</button>
 <form id="br-forma" novalidate>
 <h3 id="br-zag">Занять место</h3>
@@ -1011,14 +991,11 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
 <label class="pl"><span>Телеграм</span><input type="text" name="tg" placeholder="@ник" autocomplete="off" autocapitalize="off" required></label>
 <label class="pl"><span>Телефон</span><input type="tel" name="tel" placeholder="+7" inputmode="tel" autocomplete="tel" required></label>
 <div class="br-vyb"><span>Как монтируешь сейчас</span><div class="br-per" role="radiogroup"><button type="button" data-v="sam" role="radio" aria-checked="false">сам</button><button type="button" data-v="mon" role="radio" aria-checked="false">есть монтажёр</button></div></div>
-<div class="br-x2" id="br-x2"><button type="button" class="x2-kn" role="switch" aria-checked="false"><i class="x2-nak">×2</i><span class="x2-tx">Хочу ×2 к&nbsp;спец условиям</span><i class="x2-pk" aria-hidden="true"></i></button>
-<div class="x2-dn"><span>Хочу ×2 к&nbsp;спец условиям</span><div class="x2-per" role="radiogroup"><button type="button" data-x2="da" role="radio" aria-checked="false">Да, хочу ×2</button><button type="button" data-x2="net" role="radio" aria-checked="false">Нет</button></div></div>
-<div class="x2-pod"><div><img class="x2-kart" src="x2-krug.jpg" width="720" height="540" alt="×2 к спец условиям" decoding="async"><p class="x2-p1">Даю каждому за простой созвон<br>с моей командой. Поспрашиваем как сейчас делишки с рилсами обстоят и отпустим ;)</p></div></div></div>
 <label class="br-sogl"><input type="checkbox" name="sogl" required><span>Согласен на&nbsp;<a href="soglasie.html" target="_blank" rel="noopener">обработку персональных данных</a> по&nbsp;<a href="politika.html" target="_blank" rel="noopener">политике</a></span></label>
 <input type="text" name="lovushka" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" class="kn" disabled>Занять место</button>
 </form>
-<div class="br-gotovo" aria-live="polite"><i><svg viewBox="0 0 28 28" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5l4.6 4.6L21 9.7"/></svg></i><b>Место за тобой.</b><p>Следи за новостями в&nbsp;моём Телеграм</p><a class="br-kanal" href="https://t.me/xxaritonov" target="_blank" rel="noopener">@xxaritonov<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+<div class="br-gotovo" aria-live="polite"><img class="br-kart" src="spec-krug.jpg" width="720" height="540" alt="Семён: даю спец условия" decoding="async"><b>Место за тобой.</b><p class="br-g-p">А если хочешь получить<br>спец условия - помоги сделать<br>Рилсомёт лучше, ответив на<br>15 простых вопросов</p><a class="kn br-ank" href="anketa/">Конечно, поехали!</a><p class="br-g-tg">Следи за новостями в&nbsp;моём Телеграм</p><a class="br-kanal" href="https://t.me/xxaritonov" target="_blank" rel="noopener">@xxaritonov<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
 </div>
 </div>
 <script>{ // коробка: окно брони живёт прямо на странице, как на основном сайте, а не внутри коробки — иначе, когда iPhone ставит
@@ -1033,44 +1010,31 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   // Устройства владельца (?ya=1) — бронь можно проходить сколько угодно раз (слово владельца 09.12 08:10): «Место уже за тобой» не показываем.
   const uzhe = () => { if (ya) return false; if (pomnyu) return true; try { return !!localStorage.getItem(PAMYAT); } catch (e) { return false; } };
   const zapomnit = () => { pomnyu = true; try { localStorage.setItem(PAMYAT, new Date().toISOString()); } catch (e) {} };
-  const gB = br.querySelector('.br-gotovo b'), gP = br.querySelector('.br-gotovo p');
+  const gB = br.querySelector('.br-gotovo b'), gP = br.querySelector('.br-gotovo .br-g-p'), gA = br.querySelector('.br-ank');
   const gTekst = [gB.innerHTML, gP.innerHTML];
+  // Кнопка «Ответить на вопросы» → анкета за спец условия; что знаем о человеке — в ссылку после «#» (ник, номер в боте, имя).
+  // Анкета уже отправлена с этого телефона — вместо приглашения «Спец условия за тобой», кнопки нет.
+  const ankEst = () => { try { return !!localStorage.getItem('rilsomet-anketa'); } catch (e) { return false; } };
+  const ankSsylka = (o) => { const p = [['u', (o.tg || '').replace(/^@+/, '')], ['c', o.cid], ['n', o.imya]].filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v));
+    gA.href = 'anketa/' + (p.length ? '#' + p.join('&') : ''); };
+  // в образце анкеты нет — кнопка никуда не уходит (иначе окно образца становится белым)
+  gA.addEventListener('click', (e) => { if (OBRAZEC) e.preventDefault(); });
+  const gotovoVid = () => { const est = ankEst(); br.querySelector('.br-gotovo').classList.toggle('ank-est', est); if (est) gP.innerHTML = 'Спец условия за&nbsp;тобой'; };
   // Человек пришёл из бота: бот кладёт в ссылку после «#» то, что уже знает (u — ник, n — имя, t — телефон).
   // Часть после «#» не уходит на сервер. Читаем один раз, убираем из адреса и подставляем в пустые поля окна брони.
-  // ×2 к спец условиям: из второго сообщения бота ссылка с #x2 — окно брони открывается сразу, ×2 включён.
-  const izX2 = new URLSearchParams(location.hash.slice(1)).has('x2');
-  let x2rezhim = izX2, x2 = false, x2v = '';
-  const x2b = document.getElementById('br-x2');
-  const x2set = (v, otvet) => { x2 = v; x2v = otvet || (v ? 'da' : ''); x2b.classList.toggle('on', v); x2b.querySelector('.x2-kn').setAttribute('aria-checked', v);
-    x2b.querySelectorAll('[data-x2]').forEach((b) => { const on = b.dataset.x2 === x2v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); };
-  // Раскрытие ×2 растёт ВВЕРХ (слово владельца 08.12 14:21): кнопка «Занять место» стоит на месте, картинка и текст выдвигаются
-  // над галочкой. Плавность (замечание 14:41): раскладка меняется один раз, а движение — только сдвигом (transform), без пересчёта
-  // страницы на каждом кадре: так анимация идёт ровно и на iPhone.
-  const x2anim = (izmenit) => { const br0 = br, kids = [...br0.querySelectorAll('.br-ruchka, h3, .br-str, #br-forma > *')].filter((e) => e.offsetParent);
-    const pod = x2b.querySelector('.x2-pod'), knB = kn.getBoundingClientRect().top, sB = br0.getBoundingClientRect().top, do_ = kids.map((e) => e.getBoundingClientRect().top);
-    izmenit();
-    br0.scrollTop += kn.getBoundingClientRect().top - knB;
-    const ds = sB - br0.getBoundingClientRect().top;
-    const vse = [[br0, ds], ...kids.map((e, i) => [e, do_[i] - e.getBoundingClientRect().top - ds])].filter(([, d]) => Math.abs(d) > .5);
-    vse.forEach(([e, d]) => { e.style.transition = 'none'; e.style.transform = `translateY(${d}px)`; });
-    if (x2) { pod.style.transition = 'none'; pod.style.opacity = '0'; }
-    br0.getBoundingClientRect();
-    requestAnimationFrame(() => { vse.forEach(([e]) => { e.style.transition = 'transform .45s cubic-bezier(.25,.8,.3,1)'; e.style.transform = ''; });
-      if (x2) { pod.style.transition = 'opacity .3s ease .18s'; pod.style.opacity = '1'; }
-      setTimeout(() => { vse.forEach(([e]) => { e.style.transition = ''; }); pod.style.transition = ''; }, 520); }); };
-  x2b.querySelector('.x2-kn').addEventListener('click', () => x2anim(() => x2set(!x2)));
-  x2b.querySelectorAll('[data-x2]').forEach((b) => b.addEventListener('click', () => x2anim(() => x2set(b.dataset.x2 === 'da', b.dataset.x2))));
+  // Сразу в окно брони: ссылка с #bron (из анкеты — человек без брони; после брони кнопка ведёт обратно в анкету). Старые ссылки бота с #x2 — так же.
+  const izVhod = (() => { const h = new URLSearchParams(location.hash.slice(1)); return h.has('bron') || h.has('x2'); })();
   const izBota = (() => { const h = new URLSearchParams(location.hash.slice(1)); const o = {};
     [['u', 'tg'], ['n', 'imya'], ['t', 'tel'], ['c', 'cid']].forEach(([k, pole]) => { const v = (h.get(k) || '').trim(); if (v && !v.includes('{{')) o[pole] = v; });
-    if (Object.keys(o).length || izX2) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (Object.keys(o).length || izVhod) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     return o; })();
   const podstavit = () => { Object.entries(izBota).forEach(([pole, v]) => { const x = f.elements[pole]; if (!x || x.value) return;
       x.value = pole === 'tg' ? '@' + v.replace(/^@+/, '') : pole === 'tel' ? (v.replace(/\D/g, '').length >= 10 ? '+' + v.replace(/\D/g, '') : '') : v; });
     proverit(); };
   const otkr = () => {
-    const bylo = uzhe() && !x2rezhim; if (!bylo) setTimeout(podstavit, 0); if (x2rezhim) x2set(true);
+    const bylo = uzhe(); if (!bylo) setTimeout(podstavit, 0);
     gB.innerHTML = bylo ? 'Место уже за&nbsp;тобой' : gTekst[0];
-    gP.innerHTML = bylo ? 'Следи за&nbsp;новостями в&nbsp;моём Телеграм' : gTekst[1];
+    gP.innerHTML = gTekst[1]; if (bylo) { let im = '', tg = ''; try { im = localStorage.getItem('rilsomet-imya') || ''; tg = localStorage.getItem('rilsomet-tg') || ''; } catch (e) {} ankSsylka({ tg: tg || izBota.tg, cid, imya: im || izBota.imya }); gotovoVid(); }
     br.classList.toggle('gotovo', bylo); document.documentElement.classList.add('br-otkr'); schet('okno'); };
   const zakr = () => document.documentElement.classList.remove('br-otkr');
   // Окно брони смахивается вниз, как шторка в iPhone (слово владельца 09.12 08:10): тянешь — окно едет за пальцем, отпустил ниже
@@ -1146,7 +1110,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
       body: JSON.stringify({ tip: 'zahod', sobytie, otkuda, ustr: matchMedia('(pointer:coarse)').matches ? 'telefon' : 'kompyuter' }) }).catch(() => {}); } catch (e) {} };
   schet('sait');
   // «открыл окно брони» считается в самом открытии окна (замечание при проверке 08.12 15:45): на телефоне окно открывается по отпусканию
-  // пальца, и «щелчок» по кнопке до счётчика уже не доходил — с 12:02 окно с телефона не считалось. Вход из бота (#x2) — тоже окно.
+  // пальца, и «щелчок» по кнопке до счётчика уже не доходил — с 12:02 окно с телефона не считалось. Вход по ссылке с #bron — тоже окно.
   const knTekst = kn.textContent;
   // Заявка (замечание владельца 14:41: «Отправляем…» висело долго): «Готово» показываем сразу по нажатию, а заявка уходит в фоне.
   // Пока почтальон не подтвердил приём, она лежит в памяти браузера и уйдёт ещё раз при следующем заходе — ничего не теряется.
@@ -1158,12 +1122,11 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
       .then(() => zapOchered(ochered().filter((x) => x !== body))).catch(() => {}); };
   ochered().forEach((body) => otpravit(body));
   // Бронь сообщает боту (слово владельца 09.12; связка проверена 7 из 7): в ссылке из бота есть номер человека в ChatPlace (c=…).
-  // После брони сайт стучится в «звонок» ChatPlace — бот сам пишет человеку «Место за тобой» (с ×2 — свой текст) и ставит метку,
-  // чтобы второе сообщение (×2) не приходило тому, кто уже занял место с ×2. ChatPlace отвечает {"success":true}; нет ответа или
+  // После брони сайт стучится в «звонок» ChatPlace — бот сам пишет человеку «Место за тобой», ставит метку «бронь» и через час
+  // присылает «Даю спец условия» (если анкеты ещё нет). ChatPlace отвечает {"success":true}; нет ответа или
   // ошибка — запрос лежит в памяти браузера и уходит ещё раз (через 5 и 30 секунд и при следующем заходе). Двойной бронь ChatPlace
   // сам отсекает (защита от повторов по номеру, 7 дней). Без номера (человек пришёл не из бота) — ничего не шлём.
-  const BOT_URL = {bron: 'https://api.chatplace.io/hooks/01a2581316cc72aca2a419b8d3002d350ea0239a982defa9514aa95915bc93f3fb74b64082351c41',
-    x2: 'https://api.chatplace.io/hooks/01a25813191d723a8ebf11c68d1a15315dac0286987965ae353f5cbb766f6f89021efc8822a1d1c7'};
+  const BOT_URL = {bron: 'https://api.chatplace.io/hooks/01a2581316cc72aca2a419b8d3002d350ea0239a982defa9514aa95915bc93f3fb74b64082351c41'};
   const CID_PAMYAT = 'rilsomet-cid', BOT_OCHERED = 'rilsomet-bot-ochered';
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   let cid = UUID.test(izBota.cid || '') ? izBota.cid.toLowerCase() : '';
@@ -1172,7 +1135,7 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   const botZap = (o) => { try { o.length ? localStorage.setItem(BOT_OCHERED, JSON.stringify(o)) : localStorage.removeItem(BOT_OCHERED); } catch (e) {} };
   let botPamyat = [];
   const botSlat = (z) => fetch(BOT_URL[z.k], { method: 'POST', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ cid: z.cid, klyuch: ya ? z.cid + '-' + z.id : z.cid, sobytie: z.k === 'x2' ? 'bron_x2' : 'bron' }) })
+      body: JSON.stringify({ cid: z.cid, klyuch: ya ? z.cid + '-' + z.id : z.cid, sobytie: 'bron' }) })
     .then((r) => r.json()).then((j) => { if (j && j.success) { botPamyat = botPamyat.filter((x) => x.id !== z.id); botZap(botOch().filter((x) => x.id !== z.id)); } }).catch(() => {});
   const botVse = () => { const o = botOch(); (o.length ? o : botPamyat).forEach(botSlat); };
   const botu = (k) => { if (OBRAZEC || !cid) return; const z = { id: Date.now() + '-' + k, k, cid };
@@ -1181,14 +1144,13 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   f.addEventListener('submit', (e) => {
     e.preventDefault(); if (kn.disabled) return;
     const d = new FormData(f);
-    const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, x2: x2 ? 'да' : x2v === 'net' ? 'нет' : '', sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
-    if (x2) { gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; }
-    zapomnit(); x2rezhim = false; br.scrollTop = 0; br.classList.add('gotovo'); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
-    otpravit(body); botu(JSON.parse(body).x2 === 'да' ? 'x2' : 'bron');
+    const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
+    const imya = String(d.get('imya')).trim(), tg = String(d.get('tg')).trim().replace(/^@+/, '');
+    try { localStorage.setItem('rilsomet-imya', imya); if (tg) localStorage.setItem('rilsomet-tg', tg); } catch (e) {} // имя — для «Спасибо, …!» в финале анкеты
+    ankSsylka({ tg, cid, imya }); gP.innerHTML = gTekst[1]; gotovoVid();
+    zapomnit(); br.scrollTop = 0; br.classList.add('gotovo'); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+    otpravit(body); botu('bron');
   });
-  const gotovoX2 = () => { otkr(); gB.innerHTML = 'Место за&nbsp;тобой<br>'; gP.innerHTML = 'Менеджер напишет тебе в&nbsp;Телеграм<br>чтобы договориться о&nbsp;времени на созвон<br>и фиксации за тобой 2х.<small class="br-mel">Следи за&nbsp;новостями в&nbsp;моём Телеграм</small>'; br.classList.add('gotovo'); };
-  // вход из второго сообщения бота: окно уже открыто с первого кадра (класс br-otkr стоит с самого начала страницы), здесь только
-  // включаем ×2 и подставляем ник; плавность возвращаем после первой отрисовки — чтобы закрытие и следующие открытия шли как обычно
   // полоски за краями экрана (под панелями Телеграма) — двигаются вместе со страницей, пока окно открыто
   const kraya = ['verh', 'niz'].map((c) => { const d = document.createElement('div'); d.className = 'br-kraj ' + c; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); return d; });
   let kKadr = 0;
@@ -1198,13 +1160,18 @@ html.br-srazu .br,html.br-srazu .br-fon,html.br-srazu .br *{transition:none!impo
   addEventListener('scroll', krayaPusk, {passive: true}); addEventListener('resize', krayaPusk);
   if (window.visualViewport) visualViewport.addEventListener('resize', krayaPusk);
   new MutationObserver(krayaNa).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
+  // цвет панелей браузера, пока окно открыто (см. html.br-otkr в стилях); закрыто — подсказку убираем, браузер берёт цвет сам
+  const tema = document.createElement('meta'); tema.name = 'theme-color'; tema.content = '#A4A3A3';
+  const temaNa = () => { const otkr = document.documentElement.classList.contains('br-otkr'); if (otkr && !tema.parentNode) document.head.appendChild(tema); else if (!otkr && tema.parentNode) tema.remove(); };
+  new MutationObserver(temaNa).observe(document.documentElement, {attributes: true, attributeFilter: ['class']}); temaNa();
   krayaNa();
   // видимая высота экрана (без панелей браузера) — для высоты окна брони
   // пока открыта клавиатура (курсор в поле), высоту не трогаем — окно не прыгает под пальцем
   const vidno = () => { if (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return; const v = window.visualViewport; document.documentElement.style.setProperty('--vidno', (v ? v.height : innerHeight) + 'px'); };
   vidno(); if (window.visualViewport) visualViewport.addEventListener('resize', vidno); addEventListener('resize', vidno);
-  if (izX2) { tOtkr = Date.now(); otkr(); document.documentElement.classList.remove('x2-zhdu'); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('br-srazu'))); }
-  window.__BR = {gotovoX2, x2: () => { x2rezhim = true; otkr(); }, otkr, zakr, gotovo: () => { otkr(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
+  // вход сразу в окно брони: окно открыто с первого кадра (br-otkr стоит с начала страницы); плавность возвращаем после первой отрисовки
+  if (izVhod) { tOtkr = Date.now(); otkr(); document.documentElement.classList.remove('br-zhdu'); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('br-srazu'))); }
+  window.__BR = {otkr, zakr, gotovo: () => { otkr(); ankSsylka({ tg: 'proverka', cid, imya: 'Аня' }); gotovoVid(); br.classList.add('gotovo'); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
 </script>
 
 <style>
