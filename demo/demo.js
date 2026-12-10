@@ -1170,6 +1170,8 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
 .po-d{position:relative;flex:1 1 0;min-width:40px;height:var(--po-vys,6px);border-radius:var(--po-radius,3px);overflow:hidden;background:rgba(var(--po-dor,255,255,255),var(--po-fon,.3))}
 .po-z{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--po-cvet,#2F5FD6)}
 .po-p{position:relative;flex:none;font-weight:500;font-size:var(--po-shrift,14px);line-height:1;color:var(--po-p-cvet,#fff);text-shadow:var(--po-ten,0 1px 3px rgba(0,0,0,.35));font-variant-numeric:tabular-nums;min-width:3.4ch;text-align:right}
+/* место под проценты всегда шириной «100 %» (невидимая подложка): полоса не меняет длину, когда меняются цифры */
+.po-p{display:grid}.po-p>span{grid-area:1/1}.po-ten{visibility:hidden}
 .pr-sleva .po-p{order:-1;text-align:left}
 .pr-nad .po-p,.pr-centr .po-p{order:-1;flex-basis:100%;text-align:right}
 .pr-centr .po-p{text-align:center}
@@ -1196,13 +1198,15 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
     d.appendChild(z);
     const p = document.createElement("div");
     p.className = "po-p";
+    p.innerHTML = '<span class="po-ten" aria-hidden="true">100 %</span><span class="po-zn"></span>';
+    const zn = p.lastChild;
     b.appendChild(d);
     b.appendChild(p);
     sloy.appendChild(b);
     return (t) => {
       const k = clamp2(t / konec, 0, 1);
       z.style.transform = `scaleX(${k.toFixed(4)})`;
-      p.textContent = `${Math.round(k * 100)} %`;
+      zn.textContent = `${Math.round(k * 100)} %`;
       b.style.opacity = String(clamp2((ev.dur - t) / 0.35, 0, 1) * clamp2(t / 0.3, 0, 1));
     };
   }
