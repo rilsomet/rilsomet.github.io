@@ -28,6 +28,7 @@
   window.__shir = (fn) => () => fn();
 }</script>
 <script>{ const k = document.documentElement; const h = new URLSearchParams(location.hash.slice(1)); if (h.has('bron') || h.has('x2')) k.classList.add('br-vhod', 'br-otkr', 'br-srazu', 'br-zhdu');
+  else if (h.has('schet')) { k.classList.add('k-schet'); setTimeout(() => k.classList.add('k-schet-gotovo'), 2500); }
   else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) k.classList.add('vst-idet'); }</script>
 <style>
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
@@ -64,6 +65,7 @@
 /* сайт листается только вниз: в Safari на iPhone наклонённые сцены анимаций раздували ширину страницы, и она ездила вбок
    (замечание владельца 08.12 11:34). Сцены обрезаются по своей карточке (contain:paint), а вбок страница не листается вовсе */
 html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:hidden}
+html.k-schet:not(.k-schet-gotovo) body{visibility:hidden}
 button,a,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{margin:0;background:var(--fon);color:var(--ink);font:350 17px/1.47 Stolzl,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -234,7 +236,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     zhdat.then(idti, idti);
   };
   window.__VST = {igrat, blik: posle};
-  if (!kor.classList.contains('br-vhod')) igrat(); }
+  if (!kor.classList.contains('br-vhod') && !kor.classList.contains('k-schet')) igrat(); }
 </script>
 
 <style>
@@ -789,6 +791,14 @@ s.querySelectorAll('.vs-per button').forEach((b) => b.addEventListener('click', 
 	narPolz(); igrat();
 }));
 document.getElementById('vs-otkr').addEventListener('click', (e) => { const o = s.classList.toggle('otkryto'); e.currentTarget.setAttribute('aria-expanded', o); });
+// Ссылка с #schet (кнопка «посчитать» в боте, слово владельца 11.12 14:48): без вступления, сайт сам листает к калькулятору и раскрывает «Посчитай сам».
+if (document.documentElement.classList.contains('k-schet')) { s.classList.add('otkryto'); document.getElementById('vs-otkr').setAttribute('aria-expanded', true);
+  // листаем, как только готовы шрифты (не дольше 1 с), — не ждём видео; когда догрузится всё, поправляем место, если человек сам ещё не листал
+  let sam = false; ['touchstart', 'wheel', 'keydown'].forEach((e) => addEventListener(e, () => { sam = true; }, {once: true, passive: true}));
+  // пока сайт не встал на калькулятор, его не видно (иначе мелькает оффер и потом скачок — слово владельца 11.12 15:24); не дольше 2,5 с
+  const kSchetu = () => { if (!sam) scrollTo({top: scrollY + s.getBoundingClientRect().top - 76, behavior: 'instant'}); document.documentElement.classList.add('k-schet-gotovo'); };
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 800))]).then(() => setTimeout(kSchetu, 50));
+  if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(kSchetu, 100), {once: true}); }
 narStroki(); narPolz(); schet();
 // первый раз блок играет, когда до него долистали
 new IntersectionObserver((zz, o) => { if (zz.some((x) => x.isIntersecting)) { igrat(); o.disconnect(); } }, {threshold: .25}).observe(stroki);
