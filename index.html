@@ -1115,8 +1115,11 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
   // открыли окно, «долетело» до поля «Имя»), убираем его — клавиатура не выскакивает сама
   f.addEventListener('focusin', (e) => { if (Date.now() - tOtkr < 600 && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.target.blur(); });
   const proverit = () => { const d = new FormData(f); kn.disabled = !(String(d.get('imya')).trim() && String(d.get('tg')).replace('@', '').trim() && String(d.get('tel')).replace(/\D/g, '').length >= 10 && kak && d.get('sogl')); };
+  // Ник: человек часто вставляет не ник, а ссылку на свой профиль (https://t.me/ivan, t.me/ivan, telegram.me/ivan) —
+  // оставляем только сам ник, иначе в таблице «@https://t.me/ivan», а повтор брони и защита анкеты по нику не срабатывают (проверка 11.12).
+  const chistyNik = (v) => { let n = String(v).replace(/\s/g, '').replace(/^@+/, ''); const m = n.match(/^(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.(?:me|dog)\/(.*)$/i); if (m) n = m[1].split(/[/?#]/)[0].replace(/^@+/, ''); return n; };
   // один «@» в нике и один «+7» в телефоне, даже если человек вставил своё
-  f.addEventListener('input', (e) => { const x = e.target; if (x.name === 'tg' && x.value) x.value = '@' + x.value.replace(/^@+/, '').replace(/\s/g, ''); if (x.name === 'tel') x.value = x.value.replace(/^\+7\s*(\+7|8)\s*/, '+7 '); proverit(); });
+  f.addEventListener('input', (e) => { const x = e.target; if (x.name === 'tg' && x.value) x.value = '@' + chistyNik(x.value); if (x.name === 'tel') x.value = x.value.replace(/^\+7\s*(\+7|8)\s*/, '+7 '); proverit(); });
   f.querySelectorAll('.br-per button').forEach((b) => b.addEventListener('click', () => { kak = b.dataset.v; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); proverit(); }));
   const tg = f.elements.tg; tg.addEventListener('focus', () => { if (!tg.value) tg.value = '@'; }); tg.addEventListener('blur', () => { if (tg.value === '@') tg.value = ''; });
   const tel = f.elements.tel; tel.addEventListener('focus', () => { if (!tel.value) tel.value = '+7 '; }); tel.addEventListener('blur', () => { if (tel.value.trim() === '+7') tel.value = ''; });
