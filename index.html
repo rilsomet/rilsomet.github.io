@@ -555,11 +555,17 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 /* кнопка под анимацией — бежевая с чёрным текстом, открывает окно брони; текст «Занять место», как у всех кнопок брони (слово владельца 08.12 11:20, текст — 09.12) */
 .sv .kn{margin-top:var(--sv-an-kn);background:var(--sv-kn-fon);color:var(--sv-kn-tekst)}
 @media (hover:hover){.sv .kn:hover{background:color-mix(in srgb,var(--sv-kn-fon) 92%,#000)}}
+.sv-vkus{white-space:nowrap}
+/* «на свой вкус» — три вида на выбор в образце (12.12): vk-chern — чёрным, vk-plashka — бежевая наклонная плашка, vk-chernplashka — чёрная наклонная плашка */
+#stil.vk-chern .sv-vkus{color:var(--ink);font-weight:500}
+#stil.vk-plashka .sv-vkus,#stil.vk-chernplashka .sv-vkus{display:inline-block;margin-top:6px;padding:3px 11px 4px;border-radius:9px;rotate:-2deg}
+#stil.vk-plashka .sv-vkus{background:#F6EEDC;color:#2A1D14}
+#stil.vk-chernplashka .sv-vkus{background:#1D1D1F;color:#F6EEDC}
 .sv-an{margin-top:var(--sv-str-an);width:100%;aspect-ratio:9/16;overflow:hidden;contain:paint;border-radius:var(--sv-radius);clip-path:inset(0 round var(--sv-radius));background:var(--scena-fon,#F5F5F7)}
 </style>
-<section class="sv" id="stil" aria-labelledby="sv-zag">
+<section class="sv vk-chernplashka" id="stil" aria-labelledby="sv-zag">
 <h2 id="sv-zag">А что по стилю?</h2>
-<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude. Твори<br>без границ.<br><br></p>
+<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude. Создавай&nbsp;анимации, шрифты<br>и визуал любого уровня<br><span class="sv-vkus">на свой вкус.</span><br><br></p>
 <div class="sv-an" id="stil-an" role="img" aria-label="В окне правки курсор Claude открывает вкладку «Сцены» и большое окно библиотеки: нажимает на карточки — анимации играют, листает дальше, перебирает варианты и копирует один. Потом в чате Claude печатают просьбу сделать новую анимацию, задачник проходит шаги, и после обновления окна новая сцена «Удаляю приложение» уже в «Сценах»."></div>
 <button type="button" class="kn" data-bron>хочу себе</button>
 </section>
@@ -928,10 +934,28 @@ window.__BS = {igrat};
 .br input[type=text],.br input[type=tel]{width:100%;height:var(--f-pole-vys);padding:0 16px;border:1.5px solid transparent;border-radius:var(--f-pole-radius);background:var(--f-fon-pol);color:var(--ink);font:400 var(--f-shrift) Stolzl,system-ui,sans-serif;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none}
 .br input:focus{border-color:var(--sin);background:#fff}
 .br .br-vyb{margin-top:var(--f-zazor)}
+/* «У меня нет ника» (12.12): три вида на выбор в образце — nn-a ссылка под полем, nn-b кнопка внутри поля, nn-c переключатель «есть ник / нет ника».
+   Нажал «нет ника» — поле прячется и становится необязательным, ник в заявку не уходит. */
+.br-tg{position:relative}
+.nn-perw,.nn-vnutri,.nn-ssylka,.nn-est{display:none}
+#br-forma.nn-a .nn-ssylka,#br-forma.nn-b .nn-vnutri,#br-forma.nn-c .nn-perw{display:block}
+#br-forma.net-nika .br-tg label.pl,#br-forma.net-nika .nn-ssylka,#br-forma.net-nika .nn-vnutri{display:none}
+#br-forma.net-nika .nn-est{display:block}#br-forma.nn-c .nn-est button{display:none}
+#br-forma.nn-c .br-tg label.pl>span{display:none}#br-forma.nn-c .br-tg label.pl{margin-top:8px}
+.nn-perw{margin-top:var(--f-zazor)}.nn-perw>span{display:block;margin:0 4px 6px;font-size:var(--f-metka);color:var(--tihiy)}
+.nn-ssylka{margin:8px 4px 0;padding:0;border:0;background:none;color:var(--tihiy);font:400 14px Stolzl,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.nn-vnutri{position:absolute;right:8px;bottom:calc((var(--f-pole-vys) - 32px) / 2);height:32px;padding:0 12px;border:0;border-radius:999px;background:#fff;color:var(--seryy);font:500 13px Stolzl,system-ui,sans-serif;box-shadow:0 1px 3px rgba(29,29,31,.12);cursor:pointer}
+#br-forma.nn-b .br-tg input{padding-right:150px}
+.nn-osh{display:none;margin:8px 4px 0;font-size:14px;line-height:1.4;color:#6B5A48}#br-forma.nik-osh:not(.net-nika) .nn-osh{display:block}
+#br-forma.nik-osh:not(.net-nika) .br-tg input{border-color:#D97757}
+/* текст под полем — по тому, откуда человек: из бота (бот его знает) или мимо бота (form.bez-bota — нет номера в боте) */
+#br-forma .nn-t-sait,#br-forma.bez-bota .nn-t-bot{display:none}#br-forma.bez-bota .nn-t-sait{display:inline}
+.nn-est{margin:var(--f-zazor) 4px 0;font-size:14px;line-height:1.4;color:var(--seryy)}
+.nn-est button{padding:0;border:0;background:none;color:var(--sin);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .br .br-vyb>span{display:block;margin:0 4px 6px;font-size:var(--f-metka);color:var(--tihiy)}
-.br .br-per{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:var(--f-pole-radius);background:var(--f-fon-pol)}
-.br .br-per button{height:calc(var(--f-pole-vys) - 6px);border:0;border-radius:calc(var(--f-pole-radius) - 3px);background:none;color:var(--seryy);font:500 15px Stolzl,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
-.br .br-per button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(29,29,31,.12)}
+.br .br-per,.br .nn-per{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:var(--f-pole-radius);background:var(--f-fon-pol)}
+.br .br-per button,.br .nn-per button{height:calc(var(--f-pole-vys) - 6px);border:0;border-radius:calc(var(--f-pole-radius) - 3px);background:none;color:var(--seryy);font:500 15px Stolzl,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.br .br-per button.on,.br .nn-per button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(29,29,31,.12)}
 .br .br-sogl{display:flex;gap:10px;align-items:flex-start;margin:16px 4px 18px;font-size:13px;line-height:1.4;color:var(--seryy);cursor:pointer}
 .br .br-sogl input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C7C7CC;border-radius:7px;background:#fff center/14px no-repeat;transition:background-color .2s,border-color .2s;cursor:pointer}
 .br .br-sogl input:checked{border-color:var(--sin);background-color:var(--sin);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.3l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -948,6 +972,8 @@ window.__BS = {igrat};
 .br-gotovo.ank-est .br-ank{display:none} /* Занял место прямо на сайте, не из бота (нет номера в боте): вместо канала — вход в бота по ссылке-входу «mesto» (ChatPlace: метка «бронь» и цепочка «после брони»), иначе бот о человеке не знает (проверка 11.12) */ .br-gotovo .br-g-bot,.br-gotovo .br-kanal.br-bot{display:none} .br-gotovo.bez-bota .br-g-tg,.br-gotovo.bez-bota .br-g-tg+.br-kanal{display:none} .br-gotovo.bez-bota .br-g-bot{display:block;margin-top:22px;font-size:14px} .br-gotovo.bez-bota .br-g-bot+.br-kanal.br-bot{display:inline-flex;margin-top:8px}
 .br-gotovo .br-kanal{display:inline-flex;align-items:center;gap:6px;height:44px;margin:18px 0 6px;padding:0 20px;border-radius:22px;background:var(--fon);color:var(--ink);font-weight:500;font-size:16px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .br-gotovo .br-kanal svg{color:var(--seryy)}
+/* занял место без ника и не из бота — над кнопкой бота своя строчка вместо «Чтобы не пропустить старт продаж» (12.12) */
+.br-gotovo.bez-bota .br-g-bn,.br-gotovo.bez-bota.bez-nika .br-g-bot:not(.br-g-bn){display:none}.br-gotovo.bez-bota.bez-nika .br-g-bn{display:block}
 .br.gotovo form{display:none}.br.gotovo .br-gotovo{display:block}.br.gotovo .br-gotovo .br-kart{transform:none;opacity:1}
 /* Экран после брони (11.12, вариант А из образца «Анимация после брони», слово владельца 09:35–09:37): сначала крупно галочка
    и «Место за тобой.», потом карточка переворачивается — на обороте наверху маленькое «✓ Место за тобой», ниже картинка «даю спец условия»,
@@ -1011,17 +1037,21 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
 <div class="br-fon" data-zakr></div>
 <div class="br" role="dialog" aria-modal="true" aria-labelledby="br-zag">
 <div class="br-ruchka"></div><button type="button" class="br-x" data-zakr aria-label="Закрыть">Закрыть</button>
-<form id="br-forma" novalidate>
+<form id="br-forma" class="nn-b" novalidate>
 <h3 id="br-zag">Занять место</h3>
 <label class="pl"><span>Имя</span><input type="text" name="imya" autocomplete="given-name" required></label>
-<label class="pl"><span>Телеграм</span><input type="text" name="tg" placeholder="@ник" autocomplete="off" autocapitalize="off" required></label>
+<div class="br-tg"><div class="nn-perw"><span>Телеграм</span><div class="nn-per" role="radiogroup"><button type="button" data-nn="0" role="radio" aria-checked="true" class="on">есть ник</button><button type="button" data-nn="1" role="radio" aria-checked="false">нет ника</button></div></div>
+<label class="pl"><span>Телеграм</span><input type="text" name="tg" placeholder="@ник" autocomplete="off" autocapitalize="off" required></label><button type="button" class="nn-vnutri" data-nn="1">у меня нет ника</button>
+<p class="nn-osh" aria-live="polite">Ник пишется латиницей, цифрами и&nbsp;«_», например @ivan_petrov</p>
+<button type="button" class="nn-ssylka" data-nn="1">У меня нет ника в&nbsp;Телеграме</button>
+<p class="nn-est"><span class="nn-t-bot">Без ника тоже можно&nbsp;— всё придёт в&nbsp;бота.</span><span class="nn-t-sait">Без ника тоже можно. Только после брони открой бота (увидишь кнопку)&nbsp;— без него мне негде зафиксировать спец условия.</span> <button type="button" data-nn="0">Указать ник</button></p></div>
 <label class="pl"><span>Телефон</span><input type="tel" name="tel" placeholder="+7" inputmode="tel" autocomplete="tel" required></label>
 <div class="br-vyb"><span>Как монтируешь сейчас</span><div class="br-per" role="radiogroup"><button type="button" data-v="sam" role="radio" aria-checked="false">сам</button><button type="button" data-v="mon" role="radio" aria-checked="false">есть монтажёр</button></div></div>
 <label class="br-sogl"><input type="checkbox" name="sogl" required><span>Согласен на&nbsp;<a href="soglasie.html" target="_blank" rel="noopener">обработку персональных данных</a> по&nbsp;<a href="politika.html" target="_blank" rel="noopener">политике</a></span></label>
 <input type="text" name="lovushka" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" class="kn" disabled>Занять место</button>
 </form>
-<div class="br-gotovo" aria-live="polite"><div class="br-st"><div class="br-lic" aria-hidden="true"><svg class="br-gal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 20.5l5.5 5.5L28.5 14"/></svg><b>Место за тобой.</b></div><div class="br-obo"><div class="br-verh"><svg class="br-gal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 20.5l5.5 5.5L28.5 14"/></svg><b>Место за тобой</b></div><img class="br-kart" src="spec-krug.jpg" width="720" height="540" alt="Семён: даю спец условия" decoding="async"><p class="br-g-p">А если хочешь получить<br>спец условия - помоги сделать<br>Рилсомёт лучше, ответив на<br>17 простых вопросов</p><a class="kn br-ank" href="anketa/">Конечно, поехали!</a><p class="br-g-tg">Следи за новостями в&nbsp;моём Телеграм</p><a class="br-kanal" href="https://t.me/xxaritonov" target="_blank" rel="noopener">@xxaritonov<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><p class="br-g-bot">Чтобы не пропустить старт продаж</p><a class="br-kanal br-bot" href="https://t.me/xxaritonovw_bot?start=mesto" target="_blank" rel="noopener">запусти бота<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div></div></div>
+<div class="br-gotovo" aria-live="polite"><div class="br-st"><div class="br-lic" aria-hidden="true"><svg class="br-gal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 20.5l5.5 5.5L28.5 14"/></svg><b>Место за тобой.</b></div><div class="br-obo"><div class="br-verh"><svg class="br-gal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M12 20.5l5.5 5.5L28.5 14"/></svg><b>Место за тобой</b></div><img class="br-kart" src="spec-krug.jpg" width="720" height="540" alt="Семён: даю спец условия" decoding="async"><p class="br-g-p">Помоги сделать Рилсомёт лучше,<br>ответив на 17 простых вопросов<br>а с меня лучшие условия&nbsp;<br>на открытии продаж!</p><a class="kn br-ank" href="anketa/">Конечно, поехали!</a><p class="br-g-tg">Следи за новостями в&nbsp;моём Телеграм</p><a class="br-kanal" href="https://t.me/xxaritonov" target="_blank" rel="noopener">@xxaritonov<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a><p class="br-g-bot br-g-bn">Ника у тебя нет&nbsp;— поэтому всё пришлю в&nbsp;бота. Нажми ниже, чтобы он тебя узнал</p><p class="br-g-bot">Чтобы не пропустить старт продаж</p><a class="br-kanal br-bot" href="https://t.me/xxaritonovw_bot?start=mesto" target="_blank" rel="noopener">запусти бота<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div></div></div>
 </div>
 </div>
 <script>{ // коробка: окно брони живёт прямо на странице, как на основном сайте, а не внутри коробки — иначе, когда iPhone ставит
@@ -1063,7 +1093,7 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
         lic.style.visibility = 'hidden'; obo.style.visibility = ''; st.style.height = hO + 'px';
         an(obo, [{transform: os + '(-90deg)'}, {transform: os + '(0)'}], {duration: skor / 2, easing: 'cubic-bezier(.1,.4,.5,1)'}).finished.then(() => { st.classList.remove('igra'); st.style.height = ''; lic.style.visibility = ''; }, () => {});
       }, () => {}); }, pauza + 420); };
-  const gotovoVid = () => { const est = ankEst(); br.querySelector('.br-gotovo').classList.toggle('ank-est', est); br.querySelector('.br-gotovo').classList.toggle('bez-bota', !cid); if (est) gP.innerHTML = 'Спец условия за&nbsp;тобой'; };
+  const gotovoVid = () => { const est = ankEst(); br.querySelector('.br-gotovo').classList.toggle('ank-est', est); br.querySelector('.br-gotovo').classList.toggle('bez-bota', f.classList.contains('bez-bota')); if (est) gP.innerHTML = 'Спец условия за&nbsp;тобой'; };
   // Человек пришёл из бота: бот кладёт в ссылку после «#» то, что уже знает (u — ник, n — имя, t — телефон).
   // Часть после «#» не уходит на сервер. Читаем один раз, убираем из адреса и подставляем в пустые поля окна брони.
   // Сразу в окно брони: ссылка с #bron (из анкеты — человек без брони; после брони кнопка ведёт обратно в анкету). Старые ссылки бота с #x2 — так же.
@@ -1114,14 +1144,22 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
   // курсор в поле только по нажатию человека: если поле получило фокус в первые доли секунды после открытия (касание, которым
   // открыли окно, «долетело» до поля «Имя»), убираем его — клавиатура не выскакивает сама
   f.addEventListener('focusin', (e) => { if (Date.now() - tOtkr < 600 && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.target.blur(); });
-  const proverit = () => { const d = new FormData(f); kn.disabled = !(String(d.get('imya')).trim() && String(d.get('tg')).replace('@', '').trim() && String(d.get('tel')).replace(/\D/g, '').length >= 10 && kak && d.get('sogl')); };
+  let netNika = false; // нажал «нет ника» — поле ника необязательное (12.12)
+  // настоящий ник в Телеграме — латиница, цифры и «_», от 4 до 32 знаков; «нет», «-», кириллица, телефон — не ник (12.12):
+  // кнопка не нажимается, под полем подсказка; так в таблицу не попадает мусор, по которому склеились бы разные люди
+  const NIK = /^[A-Za-z0-9_]{4,32}$/;
+  const nikOsh = (v, dopisal) => { const n = String(v || '').replace(/^@+/, '').trim(); if (!n) return false; if (/[^A-Za-z0-9_]/.test(n)) return true; return dopisal && !NIK.test(n); };
+  const proverit = () => { const d = new FormData(f); kn.disabled = !(String(d.get('imya')).trim() && (netNika || NIK.test(String(d.get('tg')).replace(/^@+/, '').trim())) && String(d.get('tel')).replace(/\D/g, '').length >= 10 && kak && d.get('sogl')); };
   // Ник: человек часто вставляет не ник, а ссылку на свой профиль (https://t.me/ivan, t.me/ivan, telegram.me/ivan) —
   // оставляем только сам ник, иначе в таблице «@https://t.me/ivan», а повтор брони и защита анкеты по нику не срабатывают (проверка 11.12).
   const chistyNik = (v) => { let n = String(v).replace(/\s/g, '').replace(/^@+/, ''); const m = n.match(/^(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.(?:me|dog)\/(.*)$/i); if (m) n = m[1].split(/[/?#]/)[0].replace(/^@+/, ''); return n; };
   // один «@» в нике и один «+7» в телефоне, даже если человек вставил своё
-  f.addEventListener('input', (e) => { const x = e.target; if (x.name === 'tg' && x.value) x.value = '@' + chistyNik(x.value); if (x.name === 'tel') x.value = x.value.replace(/^\+7\s*(\+7|8)\s*/, '+7 '); proverit(); });
+  f.addEventListener('input', (e) => { const x = e.target; if (x.name === 'tg' && x.value) { x.value = '@' + chistyNik(x.value); f.classList.toggle('nik-osh', nikOsh(x.value, false)); } if (x.name === 'tel') x.value = x.value.replace(/^\+7\s*(\+7|8)\s*/, '+7 '); proverit(); });
   f.querySelectorAll('.br-per button').forEach((b) => b.addEventListener('click', () => { kak = b.dataset.v; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); proverit(); }));
-  const tg = f.elements.tg; tg.addEventListener('focus', () => { if (!tg.value) tg.value = '@'; }); tg.addEventListener('blur', () => { if (tg.value === '@') tg.value = ''; });
+  const nnSet = (v) => { netNika = v; f.classList.toggle('net-nika', v); f.querySelectorAll('.nn-per button').forEach((b) => { const on = (b.dataset.nn === '1') === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    if (v) { f.elements.tg.value = ''; f.classList.remove('nik-osh'); } proverit(); };
+  f.querySelectorAll('[data-nn]').forEach((b) => b.addEventListener('click', () => { nnSet(b.dataset.nn === '1'); if (b.dataset.nn === '0' && !f.classList.contains('nn-c')) setTimeout(() => f.elements.tg.focus(), 0); }));
+  const tg = f.elements.tg; tg.addEventListener('focus', () => { if (!tg.value) tg.value = '@'; }); tg.addEventListener('blur', () => { if (tg.value === '@') tg.value = ''; f.classList.toggle('nik-osh', nikOsh(tg.value, true)); });
   const tel = f.elements.tel; tel.addEventListener('focus', () => { if (!tel.value) tel.value = '+7 '; }); tel.addEventListener('blur', () => { if (tel.value.trim() === '+7') tel.value = ''; });
   // Заявка уходит «почтальону» в Google (код — sait/priyom/apps-script.gs) и ложится строкой в таблицу «Рилсомёт — брони».
   // Так же, как анкета Content OS. Метка «откуда пришёл» — из ссылки: ?f=… или ?utm_source=…
@@ -1177,6 +1215,7 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
   const CID_PAMYAT = 'rilsomet-cid', BOT_OCHERED = 'rilsomet-bot-ochered';
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   let cid = UUID.test(izBota.cid || '') ? izBota.cid.toLowerCase() : '';
+  queueMicrotask(() => f.classList.toggle('bez-bota', !cid)); // пришёл мимо бота — свои тексты в окне и после брони (12.12)
   try { if (cid) localStorage.setItem(CID_PAMYAT, cid); else cid = (localStorage.getItem(CID_PAMYAT) || '').match(UUID) ? localStorage.getItem(CID_PAMYAT) : ''; } catch (e) {}
   const botOch = () => { try { return JSON.parse(localStorage.getItem(BOT_OCHERED) || '[]'); } catch (e) { return []; } };
   const botZap = (o) => { try { o.length ? localStorage.setItem(BOT_OCHERED, JSON.stringify(o)) : localStorage.removeItem(BOT_OCHERED); } catch (e) {} };
@@ -1191,11 +1230,11 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
   f.addEventListener('submit', (e) => {
     e.preventDefault(); if (kn.disabled) return;
     const d = new FormData(f);
-    const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
-    const imya = String(d.get('imya')).trim(), tg = String(d.get('tg')).trim().replace(/^@+/, '');
+    const body = JSON.stringify({ imya: String(d.get('imya')).trim(), tg: netNika ? '' : String(d.get('tg')).trim(), tel: String(d.get('tel')).trim(), kak, cid, sogl: d.get('sogl') ? 'да' : '', otkuda, ustr: navigator.userAgent, lovushka: String(d.get('lovushka') || '') });
+    const imya = String(d.get('imya')).trim(), tg = netNika ? '' : String(d.get('tg')).trim().replace(/^@+/, '');
     try { localStorage.setItem('rilsomet-imya', imya); if (tg) localStorage.setItem('rilsomet-tg', tg); } catch (e) {} // имя — для «Спасибо, …!» в финале анкеты
-    ankSsylka({ tg, cid, imya }); gP.innerHTML = gTekst[1]; gotovoVid();
-    zapomnit(); br.scrollTop = 0; br.classList.add('gotovo'); baIgrat(); f.reset(); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+    ankSsylka({ tg, cid, imya }); gP.innerHTML = gTekst[1]; br.querySelector('.br-gotovo').classList.toggle('bez-nika', netNika); gotovoVid();
+    zapomnit(); br.scrollTop = 0; br.classList.add('gotovo'); baIgrat(); f.reset(); nnSet(false); kak = ''; f.querySelectorAll('.br-per button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
     otpravit(body); botu('bron');
   });
   // полоски за краями экрана (под панелями Телеграма) — двигаются вместе со страницей, пока окно открыто
@@ -1218,7 +1257,10 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
   vidno(); if (window.visualViewport) visualViewport.addEventListener('resize', vidno); addEventListener('resize', vidno);
   // вход сразу в окно брони: окно открыто с первого кадра (br-otkr стоит с начала страницы); плавность возвращаем после первой отрисовки
   if (izVhod) { tOtkr = Date.now(); otkr(); document.documentElement.classList.remove('br-zhdu'); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('br-srazu'))); }
-  window.__BR = {otkr, zakr, gotovo: () => { otkr(); ankSsylka({ tg: 'proverka', cid, imya: 'Аня' }); gotovoVid(); br.classList.add('gotovo'); baIgrat(); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
+  window.__BR = {otkr, zakr, gotovo: () => { otkr(); ankSsylka({ tg: 'proverka', cid, imya: 'Аня' }); gotovoVid(); br.classList.add('gotovo'); baIgrat(); },
+    // для образца (12.12): окно брони с нажатой «у меня нет ника» и экран после брони без ника — как увидит человек, пришедший мимо бота
+    netNika: () => { otkr(); br.classList.remove('gotovo'); setTimeout(() => nnSet(true), 50); },
+    bezNika: () => { otkr(); ankSsylka({ tg: '', cid, imya: 'Аня' }); br.querySelector('.br-gotovo').classList.add('bez-nika'); gotovoVid(); br.classList.add('gotovo'); baIgrat(); }, povtor: () => { zapomnit(); otkr(); }, zabyt: () => { pomnyu = false; try { localStorage.removeItem(PAMYAT); } catch (e) {} }}; }
 </script>
 
 <style>
