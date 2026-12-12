@@ -1190,9 +1190,13 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
   const OBRAZEC = (() => { try { return window.top !== window; } catch (e) { return true; } })();
   const SCHET = !OBRAZEC;
   const otmetka = {};
+  // кто открыл (12.12, «считать людей, а не заходы»): номер в боте (b:…), иначе метка этого браузера (g:…) — без имён и телефонов
+  const kto = () => { const U = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i; let c = String(izBota.cid || '');
+    try { if (!U.test(c)) c = localStorage.getItem('rilsomet-cid') || ''; if (U.test(c)) return 'b:' + c.toLowerCase();
+      let g = localStorage.getItem('rilsomet-gost'); if (!g) { g = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem('rilsomet-gost', g); } return 'g:' + g; } catch (e) { return ''; } };
   const schet = (sobytie) => { if (!SCHET || otmetka[sobytie]) return; otmetka[sobytie] = 1;
     try { fetch(ZAYAVKI_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ tip: 'zahod', sobytie, otkuda, ustr: matchMedia('(pointer:coarse)').matches ? 'telefon' : 'kompyuter' }) }).catch(() => {}); } catch (e) {} };
+      body: JSON.stringify({ tip: 'zahod', sobytie, otkuda, kto: kto(), ustr: matchMedia('(pointer:coarse)').matches ? 'telefon' : 'kompyuter' }) }).catch(() => {}); } catch (e) {} };
   schet('sait');
   // «открыл окно брони» считается в самом открытии окна (замечание при проверке 08.12 15:45): на телефоне окно открывается по отпусканию
   // пальца, и «щелчок» по кнопке до счётчика уже не доходил — с 12:02 окно с телефона не считалось. Вход по ссылке с #bron — тоже окно.
