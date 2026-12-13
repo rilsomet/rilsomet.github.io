@@ -312,7 +312,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ol>
 </div>
 </div>
-<div class="kr-bp-o"><div class="kr-bp-v"><p class="kr-bp"><b>0 ручных правок.<br></b><br>Система монтирует по&nbsp;точно заданным параметрам, в&nbsp;этом и&nbsp;есть замысел&nbsp;— 0&nbsp;твоих минут.</p></div></div>
+<div class="kr-bp-o"><div class="kr-bp-v"><p class="kr-bp"><b>0 ручных правок после))<br></b><br>Система устроена так, чтобы делать идеальный Reels сразу и&nbsp;без&nbsp;твоего участия&nbsp;— 0&nbsp;минут.</p></div></div>
 </div>
 </section>
 <script>
@@ -409,7 +409,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="dk-scena"><div class="dk-lip">
 <h2 id="dk-zag">Это для тебя, если</h2>
 <div class="dk-pin">
-<div class="dk-k dk-k1" style="--i:0"><p class="dk-fraza">ты устал <span class="yark">тратить время</span><br>на рилсы, которые&nbsp;<br>не залетают и не дают<br><span class="yark">никакой прибыли</span></p></div>
+<div class="dk-k dk-k1" style="--i:0"><p class="dk-fraza">ты устал <span class="yark">тратить время</span><br>на монтаж рилс, которые&nbsp;<br>не залетают и не дают<br><span class="yark">прибыли</span></p></div>
 <div class="dk-k dk-k2" style="--i:1"><p class="dk-fraza">твой потолок&nbsp;— <span class="yark">1 Reels<br>в день</span>, а чтобы выйти на<br>хорошую прибыль с блога<br><span class="yark">нужно больше, а времени<br>на это нет</span></p></div>
 <div class="dk-k dk-k3" style="--i:2"><p class="dk-fraza">ты хочешь вкладывать<br>время в сценарии и воронку,<br>а не в монтаж, который<br>может вообще не залететь</p></div>
 <div class="dk-k dk-k4" style="--i:3"><p class="dk-fraza">ты хочешь жить так: снимаешь<br>днём рилсы, кладёшь телефон<br>в карман&nbsp;— а утром они уже<br><span class="yark">готовые в галерее.</span></p></div>
@@ -756,14 +756,14 @@ const STROKI = {
 	sam: [
 		['Время на монтаж', (z) => `${ch(chasy(z))} ч в месяц`, () => '0 минут'],
 		['Кол-во Reels', (z) => `${z.rd} в день`, () => `до ${DO_V_DEN} в день`],
-		['Охват', (z) => ohv(z.ohv), (z) => `до ${ohv(z.ohv * raz(z))}`],
+		['Охват', (z) => ohv(z.ohv), (z) => `до ${raz(z)} раз<br>больше`],
 		['Доход с блога', (z) => z.doh ? deng(z.doh) : '—', (z) => z.doh ? `до ${raz(z)} раз больше` : '—'],
 		['Reels не залетел', (z) => z.mn === 60 ? 'час впустую' : `${z.mn} мин впустую`, () => 'не жалко'],
 	],
 	mon: [
 		['За ролик', (z) => `${ch(z.cena)} ₽`, () => `≈ ${SEBEST} ₽`],
 		['В месяц', (z) => `${ch(z.rd * DNEY * z.cena)} ₽`, (z) => `≈ ${ch(z.rd * DNEY * SEBEST)} ₽`],
-		['Правки', () => 'правки и переписка', () => 'твой стиль с первого раза'],
+		['Правки', () => 'правки и переписка', () => 'твой стиль<br>сразу'],
 		['Готово', () => 'ждёшь днями', () => 'сразу'],
 	],
 };
@@ -777,7 +777,7 @@ let vkl = 'sam';
 const narStroki = () => { stroki.innerHTML = STROKI[vkl].map(([m], i) => `<div class="vs-r" style="--i:${i}"><div class="vs-m">${m}</div><div class="vs-dv"><div class="vs-b"><p class="vs-bt"><span data-b="${i}"></span></p></div><svg class="vs-str" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h9M8 3.5L11.5 7 8 10.5"/></svg><div class="vs-s" data-s="${i}"></div></div></div>`).join(''); };
 const schet = () => {
 	const z = zn[vkl];
-	STROKI[vkl].forEach(([, b, st], i) => { stroki.querySelector(`[data-b="${i}"]`).textContent = b(z); stroki.querySelector(`[data-s="${i}"]`).textContent = st(z); });
+	STROKI[vkl].forEach(([, b, st], i) => { stroki.querySelector(`[data-b="${i}"]`).textContent = b(z); stroki.querySelector(`[data-s="${i}"]`).innerHTML = st(z); });
 	sn.textContent = SN[vkl];
 	// «есть монтажёр» — про деньги: экономия = роликов в месяц × (монтажёру за ролик − себестоимость 20 ₽) (слово владельца 08.12 11:14)
 	itogo.innerHTML = vkl === 'mon'
