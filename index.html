@@ -161,7 +161,7 @@ body.sh-polosa .nav-pol{display:block}
 .bezpr svg{flex:none;width:calc(var(--bp-shrift) + 2px);height:calc(var(--bp-shrift) + 2px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* плитки: три чёрные + широкая чёрная плашка «Программа для Mac. Не курс» (слово владельца 08.12) */
 .fakty.chern .fakt{background:var(--pl-chern-fon);color:#fff}.fakty.chern .fakt span{color:var(--pl-chern-podp)}
-/* «~20р» — бежевым Scrapbook, подпись «себестоимость» как у остальных плиток (слово владельца 08.12 11:34, текст — 09.12) */
+/* «~20р» — бежевым Scrapbook, подпись «за 1 Reels» (слово владельца 08.12 11:34, текст — 13.12) */
 .fakty .fakt.bezh b{color:var(--pl-bezh,#F6EEDC)}
 .fakt.shir{grid-column:1/-1;flex-direction:row;gap:6px;min-height:var(--pl-shir-vys)}
 .fakt.shir b{font-size:var(--pl-shir-shrift)}.fakt.shir span{margin:0;font-size:var(--pl-shir-shrift);font-weight:500;letter-spacing:-.035em}
@@ -191,7 +191,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
 <div class="fakt"><b>твой</b><span>стиль</span></div>
-<div class="fakt bezh"><b>~20р</b><span>себестоимость</span></div>
+<div class="fakt bezh"><b>~20р</b><span>за 1 Reels</span></div>
 <div class="fakt shir"><b>Программа для macOS</b><span>+ Claude</span></div>
 </div>
 </main>
@@ -409,9 +409,9 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="dk-scena"><div class="dk-lip">
 <h2 id="dk-zag">Это для тебя, если</h2>
 <div class="dk-pin">
-<div class="dk-k dk-k1" style="--i:0"><p class="dk-fraza">ты устал <span class="yark">тратить время</span><br>на рилсы, которые&nbsp;<br>не залетают и не дают<br><span class="yark">никакого выхлопа</span></p></div>
-<div class="dk-k dk-k2" style="--i:1"><p class="dk-fraza">твой потолок&nbsp;— <span class="yark">1 Reels<br>в день</span>, а чтобы выйти на<br>хорошую прибыль с блога<br>— <span class="yark">нужно больше))</span></p></div>
-<div class="dk-k dk-k3" style="--i:2"><p class="dk-fraza">ты хочешь вкладывать<br>время в то, что даёт&nbsp;<span class="yark">прибыль<br></span>и не заниматься рутиной</p></div>
+<div class="dk-k dk-k1" style="--i:0"><p class="dk-fraza">ты устал <span class="yark">тратить время</span><br>на рилсы, которые&nbsp;<br>не залетают и не дают<br><span class="yark">никакой прибыли</span></p></div>
+<div class="dk-k dk-k2" style="--i:1"><p class="dk-fraza">твой потолок&nbsp;— <span class="yark">1 Reels<br>в день</span>, а чтобы выйти на<br>хорошую прибыль с блога<br><span class="yark">нужно больше, а времени<br>на это нет</span></p></div>
+<div class="dk-k dk-k3" style="--i:2"><p class="dk-fraza">ты хочешь вкладывать<br>время в сценарии и воронку,<br>а не в монтаж, который<br>может вообще не залететь</p></div>
 <div class="dk-k dk-k4" style="--i:3"><p class="dk-fraza">ты хочешь жить так: снимаешь<br>днём рилсы, кладёшь телефон<br>в карман&nbsp;— а утром они уже<br><span class="yark">готовые в галерее.</span></p></div>
 </div>
 <div class="dk-tochki" aria-hidden="true"></div>
@@ -558,7 +558,8 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .sv-vkus{white-space:nowrap}
 /* «на свой вкус» — три вида на выбор в образце (12.12): vk-chern — чёрным, vk-plashka — бежевая наклонная плашка, vk-chernplashka — чёрная наклонная плашка */
 #stil.vk-chern .sv-vkus{color:var(--ink);font-weight:500}
-#stil.vk-plashka .sv-vkus,#stil.vk-chernplashka .sv-vkus{display:inline-block;margin-top:6px;padding:3px 11px 4px;border-radius:9px;rotate:-2deg}
+/* наклон — через отдельный слой с мягким краем: без этого телефон рисует края плашки «лесенкой» (слово владельца 13.12) */
+#stil.vk-plashka .sv-vkus,#stil.vk-chernplashka .sv-vkus{display:inline-block;margin-top:6px;padding:3px 11px 4px;border-radius:9px;transform:rotate(-2deg) translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;outline:1px solid transparent;will-change:transform}
 #stil.vk-plashka .sv-vkus{background:#F6EEDC;color:#2A1D14}
 #stil.vk-chernplashka .sv-vkus{background:#1D1D1F;color:#F6EEDC}
 .sv-an{margin-top:var(--sv-str-an);width:100%;aspect-ratio:9/16;overflow:hidden;contain:paint;border-radius:var(--sv-radius);clip-path:inset(0 round var(--sv-radius));background:var(--scena-fon,#F5F5F7)}
