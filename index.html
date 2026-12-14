@@ -1413,7 +1413,10 @@ body.zv-niz .qa-zv i{width:auto;height:auto;background:none}
 </style>
 <section class="qa v-kartochka svernut" id="voprosy" aria-labelledby="qa-zag">
 <h2 id="qa-zag">Остались вопросы?</h2>
-<div class="qa-para"><button type="button" class="qa-otkr" aria-expanded="false" aria-controls="qa-vse"><span>Показать вопросы</span><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></i></button><a class="qa-zv" href="https://t.me/tpxxar" target="_blank" rel="noopener"><span class="qa-zv-t"><span class="qa-zv-pr">Не нашёл ответа? </span>Задать вопрос</span><i aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4M4.6 4H8v3.4"/></svg></i></a></div>
+<div class="qa-para"><button type="button" class="qa-otkr" aria-expanded="false" aria-controls="qa-vse"><span>Показать вопросы</span><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></i></button><a class="qa-zv" href="https://t.me/tpxxar" target="_blank" rel="noopener"><span class="qa-zv-t"><span class="qa-zv-pr">Не нашёл ответа? </span>Задать вопрос</span><i aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4M4.6 4H8v3.4"/></svg></i></a><div class="zv" id="zadat">
+<p class="zv-pod">Не нашёл ответа — напиши мне лично</p>
+<a class="zv-kn" href="https://t.me/tpxxar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6c0 4.4-3.8 7.9-8.5 7.9-1.2 0-2.4-.2-3.4-.7L4 20l1.2-3.6c-1-1.3-1.7-3-1.7-4.8 0-4.4 3.8-7.9 8.5-7.9s8.5 3.5 8.5 7.9z"/></svg><span>Задать вопрос</span></a>
+</div></div>
 <div class="qa-vse" id="qa-vse"><div>
 <h3>О программе</h3>
 <div class="qa-sp">
@@ -1450,8 +1453,12 @@ body.zv-niz .qa-zv i{width:auto;height:auto;background:none}
    отдельной кнопкой под вопросами — zv-bel (белая) / zv-sin (синяя) / zv-obv (обводка);
    вместе с «Показать вопросы» (кнопка .qa-zv внутри блока вопросов) — zv-para (одна карточка, черта) / zv-ryad (две кнопки рядом) / zv-niz (карточка с голубой строкой снизу);
    строчка над кнопкой — класс s-pod; размеры — --zv-* */
-:root{--zv-verh:-72px;--zv-niz:56px;--zv-pole:15px;--zv-vys:52px;--zv-shrift:16px;--zv-radius:24px;--zv-pod:14px;--zv-pod-kn:10px;--zv-pod-cvet:#6E6E73}
-.zv{max-width:680px;margin:var(--zv-verh) auto var(--zv-niz);padding:0 var(--zv-pole);text-align:center}
+:root{--zv-otst:8px;--zv-vys:52px;--zv-shrift:16px;--zv-radius:24px;--zv-pod:14px;--zv-pod-kn:10px;--zv-pod-cvet:#6E6E73}
+/* 14.12: кнопка живёт ВНУТРИ блока вопросов, сразу под «Показать вопросы» — отступ обычный (--zv-otst), без минусов:
+   раньше она стояла отдельным блоком и подтягивалась минусом через невидимый отступ свёрнутого списка, а в Safari
+   этот отступ другой — кнопка наехала на «Показать вопросы» */
+.zv{margin:var(--zv-otst) 0 0;text-align:center}
+.qa:not(.svernut) .zv{display:none}
 .zv-pod{display:none;margin:0 0 var(--zv-pod-kn);font-size:var(--zv-pod);line-height:1.35;color:var(--zv-pod-cvet)}
 .zv.s-pod .zv-pod{display:block}
 body.zv-para #zadat,body.zv-ryad #zadat,body.zv-niz #zadat{display:none}
@@ -1463,10 +1470,6 @@ body.zv-sin .zv-kn{background:var(--sin);color:#fff}
 @media (hover:hover){body.zv-sin .zv-kn:hover{background:var(--sin-zhat)}body.zv-bel .zv-kn:hover,body.zv-obv .zv-kn:hover{background:#EEF2FC}}
 body.zv-obv .zv-kn{background:transparent;color:var(--sin);box-shadow:inset 0 0 0 1.5px var(--sin)}
 </style>
-<section class="zv" id="zadat" aria-label="Задать вопрос">
-<p class="zv-pod">Не нашёл ответа — напиши мне лично</p>
-<a class="zv-kn" href="https://t.me/tpxxar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6c0 4.4-3.8 7.9-8.5 7.9-1.2 0-2.4-.2-3.4-.7L4 20l1.2-3.6c-1-1.3-1.7-3-1.7-4.8 0-4.4 3.8-7.9 8.5-7.9s8.5 3.5 8.5 7.9z"/></svg><span>Задать вопрос</span></a>
-</section>
 <style>
 /* Блок 6 «Подвал» — тексты sait/teksty/podval.md; размеры и цвета — переменные --pv-* в :root (подбираются в образце).
    Вид — класс у .pv: v-levo / v-centr / v-dve; фон: f-bel / f-chern / f-bez; ссылки: s-ser / s-sin / s-chern. */
@@ -1500,7 +1503,7 @@ body.zv-obv .zv-kn{background:transparent;color:var(--sin);box-shadow:inset 0 0 
 <p class="pv-snoska">* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой в&nbsp;России</p>
 </footer>
 
-<script src="demo/demo.js?v=2026-12-10"></script><!-- ?v= — новая версия анимации доходит сразу, без старой копии в памяти браузера; поменял demo.js — поменяй дату -->
+<script src="demo/demo.js?v=2026-12-14"></script><!-- ?v= — новая версия анимации доходит сразу, без старой копии в памяти браузера; поменял demo.js — поменяй дату -->
 <script>
 // первая анимация стартует, когда шрифт оффера уже пришёл: её видео (~2 МБ) не отнимают у телефона первые секунды —
 // оффер появляется сразу и при первом заходе (замечание владельца 08.12 11:55); пока идёт вступление, сцену всё равно не видно
@@ -1550,7 +1553,7 @@ html.js-poy body{overflow-x:clip}
     ['#bs h2', 'z'], ['#bs .vs-per', 'u'], ['#bs .vs-t', 'r', 1], ['#bs .vs-itogo', 'z'],
     ['#nuzhno', 'l', 1], ['#nuzhno h2', 'z'], ['#nuzhno .nz-p', 'lr'],
     ['#bron .fin-k', 'g', 1], ['#bron h2.fz-a', 'z'], ['#bron .fin-k > p', 'u'], ['#bron .fin-k > .kn', 'u'],
-    ['#voprosy h2', 'z'], ['#voprosy .qa-para', 'r'], ['#voprosy .qa-vse', 'u'], ['#zadat', 'u'], ['#podval', 'u', 1]];
+    ['#voprosy h2', 'z'], ['#voprosy .qa-para', 'r'], ['#voprosy .qa-vse', 'u'], ['#podval', 'u', 1]];
   const ely = [];
   PLAN.forEach(([sel, vid, k]) => document.querySelectorAll(sel).forEach((e, i) => {
     ely.push({e, v: vid === 'lr' ? (i % 2 ? 'r' : 'l') : vid, k: !!k, st: vid === 'lr' ? Math.floor(i / 2) + (i % 2) * .6 : 0, s: 0, y: 0, gotov: false}); }));

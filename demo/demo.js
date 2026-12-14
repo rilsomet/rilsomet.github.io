@@ -1112,6 +1112,11 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
     // «стало»: готовый рилс про карусели из системы монтажа (output/_etalon-S261126-IMG_2321 — Б.mp4, 0–8,4 с — карусели и субтитры);
     // в плеере сырое видео сменяется готовым на деле «стало» — на анимациях, когда камера подлетает к плееру (паттерн «было → стало», brend/baza.md)
     gotovyy: "gotovyy.mp4",
+    // кадры-заглушки (14.12, замечание владельца: карточка была чёрной, пока не пришло видео): первый кадр сырого ролика и кадр
+    // готового в миг проявки — видно сразу, пока видео грузится; zhdat — сколько секунд анимация стоит на месте, ждёт видео
+    // (не дождалась — идёт дальше на кадрах-заглушках, а не на чёрном). Новое видео — новый кадр: ffmpeg -frames:v 1
+    kadry: { syroe: "rolik-kadr.jpg", gotovyy: "gotovyy-kadr.jpg" },
+    zhdat: 3.5,
     stalo: "anim",
     // фон сцены — под фон страницы, чтобы анимация не сидела в цветном прямоугольнике
     fon: "#F5F5F7",
@@ -1316,9 +1321,11 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
       var _a;
       const api = make(stage, data);
       let vbox = null, gotovyy = null, syroe = null;
-      const video = (src) => {
+      const video = (src, kadr) => {
         const v = document.createElement("video");
-        Object.assign(v, { src, muted: true, playsInline: true, preload: "auto" });
+        Object.assign(v, { muted: true, playsInline: true, preload: "auto" });
+        if (kadr) v.poster = kadr;
+        v.src = src;
         v.setAttribute("muted", "");
         v.setAttribute("playsinline", "");
         v.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover";
@@ -1326,10 +1333,11 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
       };
       if (api.slot) {
         vbox = document.createElement("div");
-        vbox.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#000";
-        syroe = video(put + NASTROYKI.video);
+        vbox.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#000 center/cover no-repeat";
+        vbox.style.backgroundImage = `url(${put + NASTROYKI.kadry.syroe})`;
+        syroe = video(put + NASTROYKI.video, put + NASTROYKI.kadry.syroe);
         vbox.appendChild(syroe);
-        gotovyy = video(put + NASTROYKI.gotovyy);
+        gotovyy = video(put + NASTROYKI.gotovyy, put + NASTROYKI.kadry.gotovyy);
         gotovyy.style.opacity = "0";
         vbox.appendChild(gotovyy);
         api.slot.appendChild(vbox);
@@ -1424,7 +1432,9 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
         });
         if (Math.abs(v.currentTime - nado) > 0.25) v.currentTime = nado;
       };
-      let tc = 0, pred = performance.now();
+      let tc = 0, pred = performance.now(), zhdal = 0;
+      // видео готово играть дальше без остановки (есть кадры впереди)
+      const gotovo = (v) => !v || v.readyState >= 3;
       const kadr = (now) => {
         var _a2;
         const temp = W2.__TEMP != null ? +W2.__TEMP : tempAdres, dt = Math.min(0.1, (now - pred) / 1e3);
@@ -1435,7 +1445,12 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
         }
         if (W2.__T != null) tc = +W2.__T;
         const stoim = !!W2.__PAUZA || W2.__T != null || stop != null;
-        if (!stoim) tc = (tc + dt * temp) % ev.dur;
+        // пока видео не пришло — время сцены стоит (кадр-заглушка вместо чёрного), но не дольше zhdat секунд за проход:
+        // сырое нужно с начала, готовое — за 1,5 с до проявки
+        const tsZhd = (ev[NASTROYKI.stalo] != null ? ev[NASTROYKI.stalo] : 1e9) - 1.5;
+        const zhdem = !stoim && zhdal < NASTROYKI.zhdat && (!gotovo(syroe) || (tc >= tsZhd && !gotovo(gotovyy)));
+        if (zhdem) zhdal += dt;
+        else if (!stoim) { const bylo = tc; tc = (tc + dt * temp) % ev.dur; if (tc < bylo) zhdal = 0; }
         const t = stop != null ? parseFloat(stop) : tc;
         W2.__TSEK = t;
         api.render(t, ev);
