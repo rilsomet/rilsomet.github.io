@@ -81,15 +81,17 @@ html.korobka #kv{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html.korobka #korobka{scroll-behavior:auto}}
 </style>
 </head>
-<body class="sh-pod">
+<body class="sh-pod zv-sin">
 <div id="korobka"><div id="kv">
 <script>{ const k = document.getElementById('korobka'); // в коробке её листание = листание страницы: старый код слушает окно — передаём ему
   if (document.documentElement.classList.contains('korobka')) k.addEventListener('scroll', () => dispatchEvent(new Event('scroll')), {passive: true}); }</script>
 <style>
 .nav{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pole);background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(29,29,31,.06)}
-.znak{display:flex;align-items:center;gap:9px;font-weight:500;font-size:16px;letter-spacing:-.02em}
+/* строка с именем в шапке (слово владельца 14.12): размеры — ручки --zn-* */
+:root{--zn-imya:13.5px;--zn-pod:11.5px;--zn-mezhdu:2px;--zn-zazor:9px;--zn-pod-cvet:#6E6E73}
+.znak{display:flex;align-items:center;gap:var(--zn-zazor);font-weight:500;font-size:var(--zn-imya);letter-spacing:-.02em;white-space:nowrap;min-width:0}
 .znak img{width:var(--znak);height:var(--znak);border-radius:calc(var(--znak) * .227);box-shadow:0 2px 6px rgba(22,52,140,.18)}
-.mini{background:var(--sin);color:#fff;font-size:13px;font-weight:500;padding:8px 15px;border-radius:980px;transition:background .2s}
+.mini{background:var(--sin);color:#fff;font-size:13px;font-weight:500;padding:8px 15px;border-radius:980px;transition:background .2s;white-space:nowrap;flex-shrink:0;margin-left:10px}
 @media (hover:hover){.mini:hover{background:var(--sin-zhat)}}
 /* пометка «программа для Mac» в шапке — варианты классом у body (слово владельца 08.12 11:17):
    sh-ryadom — «для Mac» серым в строку с именем; sh-pod — вторая строчка «программа для macOS» под именем;
@@ -98,7 +100,7 @@ html.korobka #kv{overflow-x:clip}
 .zn-mac,.zn-pod,.zn-metka,.nav-pol{display:none}
 body.sh-ryadom .zn-t{flex-direction:row;align-items:baseline;gap:5px}
 body.sh-ryadom .zn-mac{display:inline;font-weight:400;color:var(--tihiy)}
-body.sh-pod .zn-pod{display:block;margin-top:2px;font-size:11.5px;font-weight:400;letter-spacing:0;color:var(--seryy)}
+body.sh-pod .zn-pod{display:block;margin-top:var(--zn-mezhdu);font-size:var(--zn-pod);font-weight:400;letter-spacing:0;color:var(--zn-pod-cvet)}
 body.sh-metka .zn-metka{display:inline-flex;align-items:center;margin-left:-3px;padding:3px 7px;border-radius:7px;border:1px solid rgba(29,29,31,.16);font-size:11px;font-weight:500;letter-spacing:0;color:var(--seryy)}
 .nav-pol{padding:7px 12px;background:#1D1D1F;color:#fff;font-size:12.5px;line-height:1.2;letter-spacing:-.01em;text-align:center}
 .nav-pol span{color:#A1A1A6}
@@ -108,7 +110,7 @@ body.sh-polosa .nav-pol{display:block}
 </style>
 <div class="nav-pol">Программа для Mac <span>· не курс</span></div>
 <header class="nav">
-<a class="znak" href="#verh"><span class="zn-t"><span>Рилсомёт в Claude<span class="zn-mac">для Mac</span></span><span class="zn-pod">программа для macOS</span></span><span class="zn-metka">macOS</span></a>
+<a class="znak" href="#verh"><span class="zn-t"><span class="zn-imya">Рилсомёт для Claude/Codex<span class="zn-mac">для Mac</span></span><span class="zn-pod">программа на macOS</span></span><span class="zn-metka">macOS</span></a>
 <a class="mini" href="#bron">Занять место</a>
 </header>
 
@@ -164,6 +166,24 @@ body.sh-polosa .nav-pol{display:block}
 /* «~20р» — бежевым Scrapbook, подпись «за 1 Reels» (слово владельца 08.12 11:34, текст — 13.12) */
 .fakty .fakt.bezh b{color:var(--pl-bezh,#F6EEDC)}
 .fakt.shir{grid-column:1/-1;flex-direction:row;gap:6px;min-height:var(--pl-shir-vys)}
+/* «+ Claude / + Codex» в длинной плитке (слово владельца 14.12): шрифт и цвет — как были, сменяется только слово раз в --pk-pauza;
+   вид — класс у #pk-kx: pk-lenta (лента вверх) / pk-perev (переворот) / pk-proyav (проявление); длительность — --pk-t */
+:root{--pk-pauza:1.55s;--pk-t:.45s;--pk-sdvig:110%;--pk-razmyt:5px}
+.fakt.shir .pk-o{display:inline-grid;vertical-align:top;overflow:hidden;padding:.12em 0;margin:-.12em 0}
+.fakt.shir .pk-o.pk-proyav,.fakt.shir .pk-o.pk-perev{overflow:visible}
+.fakt.shir .pk-s{grid-area:1/1;display:block;margin:0;visibility:hidden;text-align:left}
+.fakt.shir .pk-s.pk-on,.fakt.shir .pk-s.pk-uh{visibility:visible}
+.pk-lenta .pk-on.pk-go{animation:pk-l-vh var(--pk-t) cubic-bezier(.2,.8,.2,1) both}
+.pk-lenta .pk-uh{animation:pk-l-uh var(--pk-t) cubic-bezier(.4,0,.6,1) both}
+@keyframes pk-l-vh{from{transform:translateY(var(--pk-sdvig));opacity:0}to{transform:none;opacity:1}}
+@keyframes pk-l-uh{from{transform:none;opacity:1}to{transform:translateY(calc(-1 * var(--pk-sdvig)));opacity:0}}
+.pk-perev.pk-flip{animation:pk-flip var(--pk-t) cubic-bezier(.45,0,.55,1) both}
+.pk-perev .pk-uh{visibility:hidden}
+@keyframes pk-flip{0%{transform:perspective(300px) rotateX(0)}50%{transform:perspective(300px) rotateX(90deg)}50.01%{transform:perspective(300px) rotateX(-90deg)}100%{transform:perspective(300px) rotateX(0)}}
+.pk-proyav .pk-on.pk-go{animation:pk-p-vh var(--pk-t) ease-out both}
+.pk-proyav .pk-uh{animation:pk-p-uh var(--pk-t) ease-in both}
+@keyframes pk-p-vh{from{opacity:0;filter:blur(var(--pk-razmyt));transform:scale(1.08)}to{opacity:1;filter:none;transform:none}}
+@keyframes pk-p-uh{from{opacity:1;filter:none;transform:none}to{opacity:0;filter:blur(var(--pk-razmyt));transform:scale(.92)}}
 .fakt.shir b{font-size:var(--pl-shir-shrift)}.fakt.shir span{margin:0;font-size:var(--pl-shir-shrift);font-weight:500;letter-spacing:-.035em}
 /* «на прибыль»: один мягкий блик, когда оффер встал на место */
 .pribyl{background:linear-gradient(100deg,var(--ink) 38%,var(--blik-cvet) 50%,var(--ink) 62%) 100% 0 / 260% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -186,14 +206,26 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <main class="hero" id="verh">
 <h1 id="ofer"><span class="tiho">Забудь про монтаж</span><br>Займись <span class="pribyl">прибылью</span></h1>
-<p class="pod v1">Claude сам смонтирует<br>до 20 разговорных Reels за&nbsp;ночь в&nbsp;твоём стиле&nbsp;<span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
+<p class="pod v1">Рилсомёт сам смонтирует<br>до 20 разговорных Reels за&nbsp;ночь в&nbsp;твоём стиле&nbsp;<span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
 <div class="scena-o pr-sprava pf-sin pd-tem pt-chern pp-net" id="scena-o"><div class="scena" id="scena" role="img" aria-label="Ночью Claude сам забирает видео из галереи телефона, режет паузы, ставит субтитры, анимации и музыку и к утру возвращает готовый Reels в галерею. Твоё время — 0 минут"></div><div class="polosa" id="polosa" aria-hidden="true"></div></div>
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
 <div class="fakt"><b>твой</b><span>стиль</span></div>
 <div class="fakt bezh"><b>~20р</b><span>за 1 Reels</span></div>
-<div class="fakt shir"><b>Программа для macOS</b><span>+ Claude</span></div>
+<div class="fakt shir"><b>Программа для macOS</b><span>+ <span class="pk-o pk-perev" id="pk-kx" aria-label="Claude или Codex"><span class="pk-s pk-on">Claude</span><span class="pk-s" aria-hidden="true">Codex</span></span></span></div>
 </div>
+<script>
+// «+ Claude / + Codex» в длинной плитке первого экрана: раз в --pk-pauza сменяет слово; как именно — класс у #pk-kx
+{ const o = document.getElementById('pk-kx'), s = o.querySelectorAll('.pk-s'); let i = 0;
+  const sek = (v, z) => { const x = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); const n = parseFloat(x); return isNaN(n) ? z : (x.endsWith('ms') ? n : n * 1000); };
+  const shag = () => { const t = sek('--pk-t', 450), staroe = s[i]; i = (i + 1) % s.length; const novoe = s[i];
+    s.forEach((e) => e.classList.remove('pk-on', 'pk-uh', 'pk-go')); void o.offsetWidth;
+    if (o.classList.contains('pk-perev')) { o.classList.remove('pk-flip'); void o.offsetWidth; o.classList.add('pk-flip'); staroe.classList.add('pk-on'); setTimeout(() => { staroe.classList.remove('pk-on'); novoe.classList.add('pk-on'); }, t / 2); }
+    else { staroe.classList.add('pk-uh'); novoe.classList.add('pk-on', 'pk-go'); setTimeout(() => staroe.classList.remove('pk-uh'), t); }
+    s.forEach((e) => e.setAttribute('aria-hidden', e === novoe ? 'false' : 'true'));
+    setTimeout(shag, Math.max(t, sek('--pk-pauza', 1000))); };
+  setTimeout(shag, sek('--pk-pauza', 1000)); }
+</script>
 </main>
 <script>
 // Вступление (слово владельца 08.12): оффер крупно по центру → через паузу уезжает на своё место → остальное появляется;
@@ -299,7 +331,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="kr-lenta"><span class="kr-tochka" aria-hidden="true"></span>
 <ol class="kr-sp">
 <li><span class="kr-p1">Ты только снимаешь рилсы</span></li>
-<li>Claude забирает их из&nbsp;галереи</li>
+<li>Claude/Codex забирает из&nbsp;галереи</li>
 <li>Вырезает паузы</li>
 <li>Убирает повторы и&nbsp;оговорки</li>
 <li>Накладывает субтитры</li>
@@ -566,7 +598,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </style>
 <section class="sv vk-chernplashka" id="stil" aria-labelledby="sv-zag">
 <h2 id="sv-zag">А что по стилю?</h2>
-<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude. Создавай&nbsp;анимации, шрифты<br>и визуал любого уровня<br><span class="sv-vkus">на свой вкус.</span><br><br></p>
+<p>Бери готовый или создай свой<br>прямо через чат в&nbsp;Claude / Codex. Создавай&nbsp;анимации, шрифты<br>и визуал любого уровня<br><span class="sv-vkus">на свой вкус.</span><br><br></p>
 <div class="sv-an" id="stil-an" role="img" aria-label="В окне правки курсор Claude открывает вкладку «Сцены» и большое окно библиотеки: нажимает на карточки — анимации играют, листает дальше, перебирает варианты и копирует один. Потом в чате Claude печатают просьбу сделать новую анимацию, задачник проходит шаги, и после обновления окна новая сцена «Удаляю приложение» уже в «Сценах»."></div>
 <button type="button" class="kn" data-bron>хочу себе</button>
 </section>
@@ -844,17 +876,46 @@ window.__BS = {igrat};
 .nz.v-golubye .nz-p{background:color-mix(in srgb,var(--sin) calc(var(--n-ton) * 100%),#fff);color:var(--ink);box-shadow:none}
 .nz.v-golubye .nz-p::after{display:none}
 .nz.v-golubye .nz-p svg{color:var(--sin)}
+/* плитка «Claude / Codex» (слово владельца 14.12): слово и значок сменяются раз в --kx-pauza; вид — класс у .nz:
+   kx-lenta (лента вверх) / kx-perev (плитка переворачивается) / kx-proyav (растворение и проявление); длительность — --kx-t */
+:root{--kx-pauza:1.55s;--kx-t:.45s;--kx-sdvig:110%;--kx-razmyt:6px}
+.nz-kx{display:grid;place-items:center}
+.kx-s{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden}
+.kx-s.kx-on,.kx-s.kx-uh{visibility:visible}
+.nz.kx-lenta .kx-on.kx-go{animation:kx-l-vh var(--kx-t) cubic-bezier(.2,.8,.2,1) both}
+.nz.kx-lenta .kx-uh{animation:kx-l-uh var(--kx-t) cubic-bezier(.4,0,.6,1) both}
+@keyframes kx-l-vh{from{transform:translateY(var(--kx-sdvig));opacity:0}to{transform:none;opacity:1}}
+@keyframes kx-l-uh{from{transform:none;opacity:1}to{transform:translateY(calc(-1 * var(--kx-sdvig)));opacity:0}}
+.nz.kx-perev .nz-kx.kx-flip{animation:kx-flip var(--kx-t) cubic-bezier(.45,0,.55,1) both}
+.nz.kx-perev .kx-uh{visibility:hidden}
+@keyframes kx-flip{0%{transform:perspective(420px) rotateX(0)}50%{transform:perspective(420px) rotateX(90deg)}50.01%{transform:perspective(420px) rotateX(-90deg)}100%{transform:perspective(420px) rotateX(0)}}
+.nz.kx-proyav .kx-on.kx-go{animation:kx-p-vh var(--kx-t) ease-out both}
+.nz.kx-proyav .kx-uh{animation:kx-p-uh var(--kx-t) ease-in both}
+@keyframes kx-p-vh{from{opacity:0;filter:blur(var(--kx-razmyt));transform:scale(1.08)}to{opacity:1;filter:none;transform:none}}
+@keyframes kx-p-uh{from{opacity:1;filter:none;transform:none}to{opacity:0;filter:blur(var(--kx-razmyt));transform:scale(.92)}}
 </style>
-<section class="nz v-chern r-ryad" id="nuzhno" aria-labelledby="nz-zag">
+<section class="nz v-chern r-ryad kx-lenta" id="nuzhno" aria-labelledby="nz-zag">
 <h2 id="nz-zag">это всё что нужно</h2>
 <div class="nz-s">
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="5.5" width="23" height="16" rx="2.2"/><path d="M1.5 24.5h29a1.7 1.7 0 0 1-1.7 1.7H3.2a1.7 1.7 0 0 1-1.7-1.7zM13.4 24.5h5.2"/></svg><b>Mac</b></div>
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9.5" y="2.5" width="13" height="27" rx="3.4"/><rect class="z" x="13.9" y="5" width="4.2" height="1.7" rx=".85"/></svg><b>iPhone</b></div>
 <div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.6 26h15.2a6.9 6.9 0 0 0 1-13.73A9.6 9.6 0 0 0 7.5 13.4 6.35 6.35 0 0 0 8.6 26z"/></svg><b>iCloud</b></div>
-<div class="nz-p"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c.95 5.9 4.6 9.55 11.5 11.5-6.9 1.95-10.55 5.6-11.5 11.5-.95-5.9-4.6-9.55-11.5-11.5 6.9-1.95 10.55-5.6 11.5-11.5z"/></svg><b>Claude</b></div>
+<div class="nz-p nz-kx" id="nz-kx" aria-label="Claude или Codex"><span class="kx-s kx-on"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c.95 5.9 4.6 9.55 11.5 11.5-6.9 1.95-10.55 5.6-11.5 11.5-.95-5.9-4.6-9.55-11.5-11.5 6.9-1.95 10.55-5.6 11.5-11.5z"/></svg><b>Claude</b></span><span class="kx-s" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="5.5" width="25" height="21" rx="5"/><path d="M9.5 12.5l4 3.5-4 3.5M16.5 20h6"/></svg><b>Codex</b></span></div>
 </div>
-<p class="nz-tx" id="nz-tx">Claude сам установит программу<br>Тебе остаётся только снимать.</p>
+<p class="nz-tx" id="nz-tx">Claude/Codex сам установит программу<br>Тебе остаётся только снимать.</p>
 </section>
+<script>
+// плитка «Claude / Codex»: раз в --kx-pauza сменяет слово и значок; как именно — класс у блока (kx-lenta / kx-perev / kx-proyav)
+{ const p = document.getElementById('nz-kx'), bl = document.getElementById('nuzhno'), s = p.querySelectorAll('.kx-s'); let i = 0;
+  const sek = (v, z) => { const x = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); const n = parseFloat(x); return isNaN(n) ? z : (x.endsWith('ms') ? n : n * 1000); };
+  const shag = () => { const t = sek('--kx-t', 450), staroe = s[i]; i = (i + 1) % s.length; const novoe = s[i];
+    s.forEach((e) => e.classList.remove('kx-on', 'kx-uh', 'kx-go')); void p.offsetWidth;
+    if (bl.classList.contains('kx-perev')) { p.classList.remove('kx-flip'); void p.offsetWidth; p.classList.add('kx-flip'); staroe.classList.add('kx-on'); setTimeout(() => { staroe.classList.remove('kx-on'); novoe.classList.add('kx-on'); }, t / 2); }
+    else { staroe.classList.add('kx-uh'); novoe.classList.add('kx-on', 'kx-go'); setTimeout(() => staroe.classList.remove('kx-uh'), t); }
+    s.forEach((e) => e.setAttribute('aria-hidden', e === novoe ? 'false' : 'true'));
+    setTimeout(shag, Math.max(t, sek('--kx-pauza', 1000))); };
+  setTimeout(shag, sek('--kx-pauza', 1000)); }
+</script>
 <script>
 // строка под значками: строки — ровно там, где перенос; если самая длинная не влезает в блок — шрифт сам чуть уменьшается
 { const e = document.getElementById('nz-tx'); let idet = false;
@@ -1323,10 +1384,36 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
 .qa.v-linii .qa-v{border-top-color:rgba(29,29,31,.1)}
 .qa.v-linii .qa-q,.qa.v-linii .qa-o p{padding-left:4px}
 @media (prefers-reduced-motion:reduce){.qa *{transition:none!important}}
+/* «Показать вопросы» + «Задать вопрос» вместе (слово владельца 14.12) — виды zv-para / zv-ryad / zv-niz у body; размеры — --zvp-* */
+:root{--zvp-vys:52px;--zvp-shrift:16px;--zvp-ryad-shrift:15px;--zvp-cherta:18px;--zvp-zazor:8px;--zvp-niz-vys:46px;--zvp-niz-shrift:14.5px;--zvp-niz-fon:#EEF2FC}
+.qa-zv{display:none;align-items:center;gap:10px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.qa-zv-pr{display:none}
+.qa-zv i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--sin) 10%,#fff);color:var(--sin)}
+body.zv-para .qa-zv,body.zv-ryad .qa-zv,body.zv-niz .qa-zv{display:flex}
+.qa:not(.svernut) .qa-zv{display:none!important}
+/* 4. одна карточка: «Показать вопросы», черта, «Задать вопрос» */
+body.zv-para .qa.svernut .qa-para{border-radius:var(--q-radius);background:#fff;box-shadow:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06);overflow:hidden}
+body.zv-para .qa-para .qa-otkr,body.zv-niz .qa-para .qa-otkr{background:none;box-shadow:none;border-radius:0;height:var(--zvp-vys);font-size:var(--zvp-shrift)}
+body.zv-para .qa-zv{position:relative;height:var(--zvp-vys);padding:0 18px;color:var(--ink);font:500 var(--zvp-shrift) Stolzl,system-ui,sans-serif}
+body.zv-para .qa-zv .qa-zv-t{flex:1}
+body.zv-para .qa-zv::before{content:"";position:absolute;top:0;left:var(--zvp-cherta);right:var(--zvp-cherta);border-top:1px solid rgba(29,29,31,.08)}
+/* 5. две кнопки рядом */
+body.zv-ryad .qa.svernut .qa-para{display:grid;grid-template-columns:1fr 1fr;gap:var(--zvp-zazor)}
+body.zv-ryad .qa-para .qa-otkr{justify-content:center;height:var(--zvp-vys);padding:0 10px;font-size:var(--zvp-ryad-shrift);white-space:nowrap;text-align:center}
+body.zv-ryad .qa-para .qa-otkr span{flex:none}
+body.zv-ryad .qa-para .qa-otkr i{display:none}
+body.zv-ryad .qa-zv{justify-content:center;height:var(--zvp-vys);padding:0 10px;border-radius:var(--q-radius);background:var(--zvp-niz-fon);color:var(--sin);font:500 var(--zvp-ryad-shrift) Stolzl,system-ui,sans-serif;white-space:nowrap}
+body.zv-ryad .qa-zv i{display:none}
+/* 6. карточка, снизу голубая строка «Не нашёл ответа? Задать вопрос» */
+body.zv-niz .qa.svernut .qa-para{border-radius:var(--q-radius);background:#fff;box-shadow:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06);overflow:hidden}
+body.zv-niz .qa-zv{justify-content:center;gap:6px;height:var(--zvp-niz-vys);background:var(--zvp-niz-fon);color:var(--sin);font:500 var(--zvp-niz-shrift) Stolzl,system-ui,sans-serif}
+body.zv-niz .qa-zv-pr{display:inline;color:var(--seryy);font-weight:400}
+body.zv-niz .qa-zv i{width:auto;height:auto;background:none}
+@media (hover:hover){body.zv-para .qa-zv:hover{background:#F5F5F7}body.zv-ryad .qa-zv:hover,body.zv-niz .qa-zv:hover{background:color-mix(in srgb,var(--zvp-niz-fon) 85%,var(--sin))}}
 </style>
 <section class="qa v-kartochka svernut" id="voprosy" aria-labelledby="qa-zag">
 <h2 id="qa-zag">Остались вопросы?</h2>
-<button type="button" class="qa-otkr" aria-expanded="false" aria-controls="qa-vse"><span>Показать вопросы</span><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></i></button>
+<div class="qa-para"><button type="button" class="qa-otkr" aria-expanded="false" aria-controls="qa-vse"><span>Показать вопросы</span><i><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></i></button><a class="qa-zv" href="https://t.me/tpxxar" target="_blank" rel="noopener"><span class="qa-zv-t"><span class="qa-zv-pr">Не нашёл ответа? </span>Задать вопрос</span><i aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4M4.6 4H8v3.4"/></svg></i></a></div>
 <div class="qa-vse" id="qa-vse"><div>
 <h3>О программе</h3>
 <div class="qa-sp">
@@ -1339,10 +1426,11 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
 <h3>Что нужно</h3>
 <div class="qa-sp">
 <div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o5"><span>Какой Mac подойдёт?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o5"><div><p>Любой.</p></div></div></div>
-<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o6"><span>Какая подписка Claude нужна?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o6"><div><p>Подойдёт любая, от $20 в месяц. Чем больше подписка — тем больше роликов.</p></div></div></div>
-<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o7"><span>Сколько роликов тянет подписка?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o7"><div><p>Примерно: Pro ($20) — 2–3 в день, Max ($100) — около 13, Max ($200) — 20 и больше.</p></div></div></div>
-<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o8"><span>Что делать, если нет Claude?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o8"><div><p>Внутри пошаговая инструкция, как оформить и оплатить.</p></div></div></div>
-<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o9"><span>Работает с другими нейросетями?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o9"><div><p>Пока только с Claude.</p></div></div></div>
+<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o6"><span>Какая подписка нужна?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o6"><div><p>Claude или ChatGPT, от $20 в&nbsp;месяц. Чем больше подписка — тем больше роликов.</p></div></div></div>
+<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o7"><span>Сколько роликов тянет подписка?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o7"><div><p>На Claude примерно: Pro ($20) — 2–3 в день, Max ($100) — около 13, Max ($200) — 20 и больше. Для Codex назовём после замера.</p></div></div></div>
+<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o8"><span>Что делать, если нет ни Claude, ни ChatGPT?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o8"><div><p>Внутри пошаговая инструкция, как оформить и оплатить.</p></div></div></div>
+<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o9"><span>С какими нейросетями работает?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o9"><div><p>С Claude и Codex. Выбираешь ту, на&nbsp;которую у&nbsp;тебя уже есть подписка.</p></div></div></div>
+<div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o12"><span>У меня уже есть ChatGPT. Подойдёт?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o12"><div><p>Да. Codex — помощник от&nbsp;создателей ChatGPT, он уже входит в&nbsp;твою подписку. Ничего докупать не&nbsp;нужно.</p></div></div></div>
 <div class="qa-v"><button type="button" class="qa-q" aria-expanded="false" aria-controls="qa-o10"><span>Сколько стоит?</span><i aria-hidden="true"></i></button><div class="qa-o" id="qa-o10"><div><p>Стоимость назовём к открытию продаж. Бронь сейчас — место за тобой и спец условия.</p></div></div></div>
 </div>
 </div></div>
@@ -1357,6 +1445,28 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
 
 
 
+<style>
+/* Кнопка «Задать вопрос» (слово владельца 14.12): ведёт в личку Телеграма @tpxxar. Вид — класс у body, шесть вариантов:
+   отдельной кнопкой под вопросами — zv-bel (белая) / zv-sin (синяя) / zv-obv (обводка);
+   вместе с «Показать вопросы» (кнопка .qa-zv внутри блока вопросов) — zv-para (одна карточка, черта) / zv-ryad (две кнопки рядом) / zv-niz (карточка с голубой строкой снизу);
+   строчка над кнопкой — класс s-pod; размеры — --zv-* */
+:root{--zv-verh:-72px;--zv-niz:56px;--zv-pole:15px;--zv-vys:52px;--zv-shrift:16px;--zv-radius:24px;--zv-pod:14px;--zv-pod-kn:10px;--zv-pod-cvet:#6E6E73}
+.zv{max-width:680px;margin:var(--zv-verh) auto var(--zv-niz);padding:0 var(--zv-pole);text-align:center}
+.zv-pod{display:none;margin:0 0 var(--zv-pod-kn);font-size:var(--zv-pod);line-height:1.35;color:var(--zv-pod-cvet)}
+.zv.s-pod .zv-pod{display:block}
+body.zv-para #zadat,body.zv-ryad #zadat,body.zv-niz #zadat{display:none}
+.zv-kn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:var(--zv-vys);border-radius:var(--zv-radius);font:500 var(--zv-shrift) Stolzl,system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;transition:background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.zv-kn svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.zv-bel .zv-kn{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.06)}
+body.zv-bel .zv-kn svg{color:var(--sin)}
+body.zv-sin .zv-kn{background:var(--sin);color:#fff}
+@media (hover:hover){body.zv-sin .zv-kn:hover{background:var(--sin-zhat)}body.zv-bel .zv-kn:hover,body.zv-obv .zv-kn:hover{background:#EEF2FC}}
+body.zv-obv .zv-kn{background:transparent;color:var(--sin);box-shadow:inset 0 0 0 1.5px var(--sin)}
+</style>
+<section class="zv" id="zadat" aria-label="Задать вопрос">
+<p class="zv-pod">Не нашёл ответа — напиши мне лично</p>
+<a class="zv-kn" href="https://t.me/tpxxar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6c0 4.4-3.8 7.9-8.5 7.9-1.2 0-2.4-.2-3.4-.7L4 20l1.2-3.6c-1-1.3-1.7-3-1.7-4.8 0-4.4 3.8-7.9 8.5-7.9s8.5 3.5 8.5 7.9z"/></svg><span>Задать вопрос</span></a>
+</section>
 <style>
 /* Блок 6 «Подвал» — тексты sait/teksty/podval.md; размеры и цвета — переменные --pv-* в :root (подбираются в образце).
    Вид — класс у .pv: v-levo / v-centr / v-dve; фон: f-bel / f-chern / f-bez; ссылки: s-ser / s-sin / s-chern. */
@@ -1379,13 +1489,13 @@ html.br-otkr,html.br-otkr body{background-color:#A4A3A3}
 .pv.v-dve .pv-niz{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.pv.v-dve .pv-kopi{margin:0;white-space:nowrap}
 </style>
 <footer class="pv v-levo f-bel s-ser" id="podval">
-<a class="pv-brend" href="#verh"><img src="znak.png" alt="" width="28" height="28"><span class="pv-imya">Рилсомёт в Claude</span></a>
+<a class="pv-brend" href="#verh"><img src="znak.png" alt="" width="28" height="28"><span class="pv-imya">Рилсомёт</span></a>
 <p class="pv-kto">Семён Харитонов</p>
 <nav class="pv-doki pv-svyaz" aria-label="Связь"><a href="https://t.me/tpxxar" target="_blank" rel="noopener">Написать в Телеграм</a><a href="mailto:xxaritonovs@yandex.ru">xxaritonovs@yandex.ru</a></nav>
 <div class="pv-razd"></div>
 <div class="pv-niz">
 <nav class="pv-doki" aria-label="Документы"><a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a><a href="soglasie.html" target="_blank" rel="noopener">Согласие на обработку данных</a></nav>
-<p class="pv-kopi">© 2026 Рилсомёт в&nbsp;Claude</p>
+<p class="pv-kopi">© 2026 Рилсомёт</p>
 </div>
 <p class="pv-snoska">* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой в&nbsp;России</p>
 </footer>
@@ -1440,7 +1550,7 @@ html.js-poy body{overflow-x:clip}
     ['#bs h2', 'z'], ['#bs .vs-per', 'u'], ['#bs .vs-t', 'r', 1], ['#bs .vs-itogo', 'z'],
     ['#nuzhno', 'l', 1], ['#nuzhno h2', 'z'], ['#nuzhno .nz-p', 'lr'],
     ['#bron .fin-k', 'g', 1], ['#bron h2.fz-a', 'z'], ['#bron .fin-k > p', 'u'], ['#bron .fin-k > .kn', 'u'],
-    ['#voprosy h2', 'z'], ['#voprosy .qa-otkr', 'r'], ['#voprosy .qa-vse', 'u'], ['#podval', 'u', 1]];
+    ['#voprosy h2', 'z'], ['#voprosy .qa-para', 'r'], ['#voprosy .qa-vse', 'u'], ['#zadat', 'u'], ['#podval', 'u', 1]];
   const ely = [];
   PLAN.forEach(([sel, vid, k]) => document.querySelectorAll(sel).forEach((e, i) => {
     ely.push({e, v: vid === 'lr' ? (i % 2 ? 'r' : 'l') : vid, k: !!k, st: vid === 'lr' ? Math.floor(i / 2) + (i % 2) * .6 : 0, s: 0, y: 0, gotov: false}); }));
