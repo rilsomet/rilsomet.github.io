@@ -416,16 +416,17 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 
 <style>
 /* Блок «Это для тебя, если» (id dk; слово владельца 09.12 19:19, 10.12 06:31) — сразу после «Как это работает». Заголовок на фоне
-   страницы, под ним четыре карточки — каждая продолжает заголовок, от боли к мечте. Строки фраз — ровно как поставлены (шрифт сам
+   страницы, под ним шесть карточек — каждая продолжает заголовок, от боли к мечте. Строки фраз — ровно как поставлены (шрифт сам
    ужимается, если строка не влезает). Пять анимаций на выбор (класс у #dk): an-stopka — стопка при листании, an-koloda — колода,
    an-lenta — лента вбок (блок встаёт по центру экрана, листание вниз двигает ленту вбок, пока не дойдёт до последней карточки), an-veer — веер, an-raskl — раскладка из пачки. Цвета: cv-raz — у каждой карточки свои, cv-chern — все как
-   первая. Без движения (настройка «уменьшить движение») — просто столбик карточек. Смыслы — smysly/smysly.md, текст —
+   первая (цвета карточек — только чёрный, тёмный, бежевый и белый по очереди; слово владельца 15.12). Без движения (настройка «уменьшить движение») — просто столбик карточек. Смыслы — smysly/smysly.md, текст —
    sait/teksty/dlya-kogo.md. Ручки — --dk-* (в образце). */
 :root{--dk-verh:0px;--dk-pole:15px;--dk-niz:56px;--dk-radius:28px;--dk-k-verh:30px;--dk-k-bok:20px;--dk-fon:#000000;--dk-zazor:10px;
  --dk-zag:28px;--dk-zag-ves:450;--dk-zag-cvet:#6E6E73;--dk-zag-bukv:-.03em;--dk-zag-otst:16px;
  --dk-fraza:20px;--dk-fraza-ves:350;--dk-fraza-yark-ves:350;--dk-fraza-str:1.01;--dk-fraza-bukv:0em;--dk-fraza-cvet:#AEAEB2;--dk-fraza-yark:#F6EEDC;
  --dk-c1-fon:#000000;--dk-c1-tx:#AEAEB2;--dk-c1-ya:#F6EEDC;--dk-c2-fon:#2A1D14;--dk-c2-tx:#9C8B76;--dk-c2-ya:#F6EEDC;
- --dk-c3-fon:#F6EEDC;--dk-c3-tx:#6B5A48;--dk-c3-ya:#2A1D14;--dk-c4-fon:#2F5FD6;--dk-c4-tx:#A9C1FF;--dk-c4-ya:#FFFFFF;
+ --dk-c3-fon:#F6EEDC;--dk-c3-tx:#6B5A48;--dk-c3-ya:#2A1D14;--dk-c4-fon:#FFFFFF;--dk-c4-tx:#9C8B76;--dk-c4-ya:#2A1D14;
+ --dk-c5-fon:#000000;--dk-c5-tx:#AEAEB2;--dk-c5-ya:#F6EEDC;--dk-c6-fon:#2A1D14;--dk-c6-tx:#9C8B76;--dk-c6-ya:#F6EEDC;
  --dk-st-verh:90px;--dk-st-shag:9px;--dk-st-put:260px;--dk-st-mash:.92;--dk-st-temno:.35;
  --dk-ko-verh:120px;--dk-ko-sdvig:12px;--dk-ko-ugol:3;--dk-ko-put:70;--dk-ko-vylet:.6;
  --dk-le-kraj:28px;--dk-le-zazor:12px;--dk-le-ugol:3;--dk-le-mash:.92;--dk-le-put:1;--dk-le-pauza:.3;
@@ -445,6 +446,8 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .dk.cv-raz .dk-k2{--kf:var(--dk-c2-fon);--kt:var(--dk-c2-tx);--ky:var(--dk-c2-ya)}
 .dk.cv-raz .dk-k3{--kf:var(--dk-c3-fon);--kt:var(--dk-c3-tx);--ky:var(--dk-c3-ya)}
 .dk.cv-raz .dk-k4{--kf:var(--dk-c4-fon);--kt:var(--dk-c4-tx);--ky:var(--dk-c4-ya)}
+.dk.cv-raz .dk-k5{--kf:var(--dk-c5-fon);--kt:var(--dk-c5-tx);--ky:var(--dk-c5-ya)}
+.dk.cv-raz .dk-k6{--kf:var(--dk-c6-fon);--kt:var(--dk-c6-tx);--ky:var(--dk-c6-ya)}
 /* 1. стопка: карточка прилипает к верху, следующая наезжает, предыдущая уходит вглубь (меньше и темнее) */
 .dk.dk-js.an-stopka .dk-k{position:sticky;top:calc(var(--dk-st-verh) + var(--i) * var(--dk-st-shag));transform-origin:50% 0}
 .dk.dk-js.an-stopka .dk-k+.dk-k{margin-top:var(--dk-st-put)}
@@ -480,10 +483,12 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="dk-scena"><div class="dk-lip">
 <h2 id="dk-zag">Это для тебя, если</h2>
 <div class="dk-pin">
-<div class="dk-k dk-k1" style="--i:0"><p class="dk-fraza">ты устал <span class="yark">тратить время</span><br>на монтаж рилс, которые&nbsp;<br>не залетают и не дают<br><span class="yark">прибыли</span></p></div>
-<div class="dk-k dk-k2" style="--i:1"><p class="dk-fraza">твой потолок&nbsp;— <span class="yark">1 Reels<br>в день</span>, а чтобы выйти на<br>хороший доход с блога<br><span class="yark">нужно больше, а времени<br>на это нет</span></p></div>
-<div class="dk-k dk-k3" style="--i:2"><p class="dk-fraza">ты хочешь освободить<br>время от рутины и больше<br>заниматься сценариями,<br>воронкой и прибылью</p></div>
-<div class="dk-k dk-k4" style="--i:3"><p class="dk-fraza">ты хочешь жить так: снимаешь<br>днём рилсы, кладёшь телефон<br>в карман&nbsp;— а утром они уже<br><span class="yark">готовые в галерее.</span></p></div>
+<div class="dk-k dk-k1" style="--i:0"><p class="dk-fraza">ты снимаешь<br><span class="yark">разговорные рилс</span><br>с лицом в кадре<br>и хочешь <span class="yark">расти<br>в прибыли</span></p></div>
+<div class="dk-k dk-k2" style="--i:1"><p class="dk-fraza">ты тратишь<br><span class="yark">час на один ролик</span>, а он<br>не залетает и не приносит<br><span class="yark">ни подписчиков,<br>ни заявок</span></p></div>
+<div class="dk-k dk-k3" style="--i:2"><p class="dk-fraza">ты устал <span class="yark">платить<br>монтажёру</span>, а потом<br>ещё ждать, объяснять<br>и <span class="yark">править за ним</span></p></div>
+<div class="dk-k dk-k4" style="--i:3"><p class="dk-fraza">твой потолок&nbsp;— <span class="yark">1 Reels<br>в день</span>, а чтобы выйти на<br>хороший доход с блога<br><span class="yark">нужно больше, а времени<br>и так нет</span></p></div>
+<div class="dk-k dk-k5" style="--i:4"><p class="dk-fraza">ты хочешь проводить<br><span class="yark">вечера с близкими</span>, а не<br>сидеть над монтажем<br>в телефоне</p></div>
+<div class="dk-k dk-k6" style="--i:5"><p class="dk-fraza">ты хочешь жить так: снимаешь<br>днём рилсы, кладёшь телефон<br>в карман&nbsp;— а утром они уже<br><span class="yark">готовые в галерее.</span></p></div>
 </div>
 <div class="dk-tochki" aria-hidden="true"></div>
 </div></div>
