@@ -234,6 +234,11 @@ body.sh-polosa .nav-pol{display:block}
 html.vst-idet #ofer{opacity:0}
 html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0}
 .hero>:not(h1),.nav,.nav-pol{transition:opacity .5s ease}
+/* мелкая строчка у первой анимации «для разговорных Reels / UGC» (слово владельца 15.12 07:28) — ручки --pdp-*; где стоит
+   (под или над анимацией), выравнивание и регистр — классы у #pdp (выбор в образце) */
+:root{--pdp-shrift:12px;--pdp-ves:400;--pdp-cvet:#86868B;--pdp-prozr:1;--pdp-bukv:0em;--pdp-verh:10px;--pdp-niz:0px}
+.pdp{margin:var(--pdp-verh) calc(var(--scena-pole) - var(--pole)) var(--pdp-niz);font-size:var(--pdp-shrift);font-weight:var(--pdp-ves);line-height:1.3;letter-spacing:var(--pdp-bukv);color:var(--pdp-cvet);opacity:var(--pdp-prozr);text-align:center}
+.pdp.pdp-l{text-align:left}.pdp.pdp-r{text-align:right}.pdp.pdp-zagl{text-transform:uppercase}
 /* ВРЕМЕННО выключено до компьютерной версии (было min-width:900px) — см. страховку внизу страницы */
 @media (min-width:99999px){.hero{padding-top:72px}.hero h1{font-size:72px;line-height:1.05}.pod{font-size:24px;margin-top:20px}.scena-o{width:420px;margin:40px auto 0}}
 </style>
@@ -241,6 +246,13 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <h1 id="ofer"><span class="tiho">Забудь про монтаж</span><br>Займись <span class="pribyl">прибылью</span></h1>
 <p class="pod v1">Рилсомёт сам смонтирует<br>до 20 разговорных Reels за&nbsp;ночь в&nbsp;твоём стиле&nbsp;<span class="vmeste">за&nbsp;<span class="nol" id="nol">0&nbsp;минут</span></span></p>
 <div class="scena-o pr-sprava pf-sin pd-tem pt-chern pp-net" id="scena-o"><div class="scena" id="scena" role="img" aria-label="Ночью Claude сам забирает видео из галереи телефона, режет паузы, ставит субтитры, анимации и музыку и к утру возвращает готовый Reels в галерею. Твоё время — 0 минут"></div><div class="polosa" id="polosa" aria-hidden="true"></div></div>
+<p class="pdp pdp-pod" id="pdp">для разговорных Reels / UGC / экспертов</p>
+<script>
+// строчка «для разговорных Reels / UGC»: класс pdp-nad — встаёт над анимацией, иначе — под ней
+{ const p = document.getElementById('pdp'), sc = document.getElementById('scena-o');
+  const mesto = () => { const nad = p.classList.contains('pdp-nad'); if (nad && p.nextElementSibling !== sc) sc.before(p); if (!nad && sc.nextElementSibling !== p) sc.after(p); };
+  new MutationObserver(mesto).observe(p, {attributes: true, attributeFilter: ['class']}); mesto(); }
+</script>
 <div class="fakty chern">
 <div class="fakt"><b>0 мин</b><span>на монтаж</span></div>
 <div class="fakt"><b>твой</b><span>стиль</span></div>
