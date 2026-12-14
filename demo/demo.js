@@ -1116,7 +1116,7 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
     // готового в миг проявки — видно сразу, пока видео грузится; zhdat — сколько секунд анимация стоит на месте, ждёт видео
     // (не дождалась — идёт дальше на кадрах-заглушках, а не на чёрном). Новое видео — новый кадр: ffmpeg -frames:v 1
     kadry: { syroe: "rolik-kadr.jpg", gotovyy: "gotovyy-kadr.jpg" },
-    zhdat: 3.5,
+    zhdat: 2,
     stalo: "anim",
     // фон сцены — под фон страницы, чтобы анимация не сидела в цветном прямоугольнике
     fon: "#F5F5F7",
@@ -1322,10 +1322,12 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
       const api = make(stage, data);
       let vbox = null, gotovyy = null, syroe = null;
       const video = (src, kadr) => {
-        const v = document.createElement("video");
-        Object.assign(v, { muted: true, playsInline: true, preload: "auto" });
+        // загрузчик страницы уже подготовил это видео (загружено, стоит на начале) — берём его же; нет — создаём сами
+        const gotovoe = window.__ZAGR && window.__ZAGR.video && window.__ZAGR.video[src];
+        const v = gotovoe || document.createElement("video");
+        Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: false });
         if (kadr) v.poster = kadr;
-        v.src = src;
+        if (!gotovoe) v.src = src;
         v.setAttribute("muted", "");
         v.setAttribute("playsinline", "");
         v.style.cssText = "position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover";
@@ -1434,7 +1436,7 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
       };
       let tc = 0, pred = performance.now(), zhdal = 0;
       // видео готово играть дальше без остановки (есть кадры впереди)
-      const gotovo = (v) => !v || v.readyState >= 3;
+      const gotovo = (v) => !v || v.readyState >= 2;
       const kadr = (now) => {
         var _a2;
         const temp = W2.__TEMP != null ? +W2.__TEMP : tempAdres, dt = Math.min(0.1, (now - pred) / 1e3);
@@ -1447,10 +1449,12 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
         const stoim = !!W2.__PAUZA || W2.__T != null || stop != null;
         // пока видео не пришло — время сцены стоит (кадр-заглушка вместо чёрного), но не дольше zhdat секунд за проход:
         // сырое нужно с начала, готовое — за 1,5 с до проявки
-        const tsZhd = (ev[NASTROYKI.stalo] != null ? ev[NASTROYKI.stalo] : 1e9) - 1.5;
-        const zhdem = !stoim && zhdal < NASTROYKI.zhdat && (!gotovo(syroe) || (tc >= tsZhd && !gotovo(gotovyy)));
-        if (zhdem) zhdal += dt;
-        else if (!stoim) { const bylo = tc; tc = (tc + dt * temp) % ev.dur; if (tc < bylo) zhdal = 0; }
+        // пока на экране вступление (оффер по центру), сцена стоит в самом начале — человек увидит её с первой секунды;
+        // сырое видео ещё не готово — тоже ждём, но только на старте и не дольше zhdat секунд (посреди анимации не стоим)
+        const vst = document.documentElement.classList.contains("vst-idet");
+        const zhdem = !stoim && (vst || (tc === 0 && zhdal < NASTROYKI.zhdat && !gotovo(syroe)));
+        if (zhdem) { if (!vst) zhdal += dt; }
+        else if (!stoim) tc = (tc + dt * temp) % ev.dur;
         const t = stop != null ? parseFloat(stop) : tc;
         W2.__TSEK = t;
         api.render(t, ev);
@@ -1478,11 +1482,11 @@ ${c(BOK, 71, 106, 43, 200, 71)}<div class="${PR}-url" style="left:306px;top:80px
         }
         const pr = { ...NASTROYKI.proyavka, ...W2.__PROYAVKA || {} }, ts = ((_a2 = ev[NASTROYKI.stalo]) != null ? _a2 : 1e9) + pr.cherez, Vr = NASTROYKI.vremya;
         const seredina = ts + pr.za / 2, kSyr = Vr.syroe / seredina;
-        if (syroe) sinhron(syroe, Math.min(Vr.syroeKonec, t * kSyr), kSyr * temp, stoim);
+        if (syroe) sinhron(syroe, Math.min(Vr.syroeKonec, t * kSyr), kSyr * temp, stoim || zhdem);
         if (gotovyy) {
           gotovyy.style.opacity = String(kl((t - ts) / Math.max(0.01, pr.za)));
           const L = Vr.gotovyyKonec, g = Vr.gotovyy + (t - seredina);
-          sinhron(gotovyy, (g % L + L) % L, temp, stoim);
+          sinhron(gotovyy, (g % L + L) % L, temp, stoim || zhdem);
         }
         if (po) po(t);
         if (vbox && api.slot) vbox.style.transform = `scale(${(parseFloat(getComputedStyle(api.slot).width) || 1080) / 1080})`;

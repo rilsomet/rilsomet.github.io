@@ -30,6 +30,32 @@
 <script>{ const k = document.documentElement; const h = new URLSearchParams(location.hash.slice(1)); if (h.has('bron') || h.has('x2')) k.classList.add('br-vhod', 'br-otkr', 'br-srazu', 'br-zhdu');
   else if (h.has('schet')) { k.classList.add('k-schet'); setTimeout(() => k.classList.add('k-schet-gotovo'), 2500); }
   else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) k.classList.add('vst-idet'); }</script>
+<script>
+// Загрузчик первой анимации (слово владельца 14.12 12:19): человек сразу видит идеальную картинку — пока видео и картинки первой
+// сцены не готовы, оффер стоит по центру, под ним полоска «загружаю» (вступление ждёт window.__ZAGR.gotovo, не дольше ZAGR_MAX).
+// 14.12 12:45: видео готовим НАСТОЯЩИМИ элементами (а не копией в памяти — на iPhone такая копия стояла одним кадром): тихо играют
+// за кадром, пока не загрузятся настолько, что пойдут без остановок (canplaythrough), потом встают на начало; анимация берёт эти же
+// видео (window.__ZAGR.video). iPhone в режиме энергосбережения не даёт видео играть самому — тогда не ждём. Новое видео или
+// картинка начала сцены — дописать в VIDEO / KARTINKI.
+{ const ZAGR_MAX = 12000, PUT = 'demo/';
+  const VIDEO = ['rolik.mp4', 'gotovyy.mp4'];
+  const KARTINKI = ['rolik-kadr.jpg', 'gotovyy-kadr.jpg', 'sklad/galereya-1.jpg', 'sklad/galereya-2.jpg', 'sklad/galereya-3.jpg', 'sklad/galereya-4.jpg',
+    'sklad/galereya-5.jpg', 'sklad/galereya-6.jpg', 'sklad/galereya-7.jpg', 'sklad/galereya-8.jpg', 'sklad/okno-pravki-na-vsyu-shirinu.png'];
+  const Z = window.__ZAGR = {video: {}, dolya: 0, gotovo: null};
+  const ves = {}, prishlo = {};
+  const schet = () => { let a = 0, b = 0; for (const k in ves) { a += ves[k] * Math.min(1, prishlo[k] || 0); b += ves[k]; } Z.dolya = b ? Math.min(1, a / b) : 0; if (Z.naDolyu) Z.naDolyu(Z.dolya); };
+  const video = (f) => new Promise((ok) => { ves[f] = 8; let gotov = false;
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.loop = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.src = PUT + f; Z.video[PUT + f] = v;
+    const hod = () => { try { if (v.duration && v.buffered.length) prishlo[f] = v.buffered.end(v.buffered.length - 1) / v.duration; } catch (e) {} schet(); };
+    const est = () => { if (gotov) return; gotov = true; prishlo[f] = 1; schet(); v.pause(); try { v.currentTime = 0; } catch (e) {} ok(); };
+    v.addEventListener('progress', hod); v.addEventListener('canplaythrough', est); v.addEventListener('error', est);
+    const pl = v.play(); if (pl && pl.catch) pl.catch(() => est()); });
+  const kartinka = (f) => { ves[f] = 0.3; return new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => { prishlo[f] = 1; schet(); ok(); }; i.src = PUT + f; }); };
+  const vse = Promise.all([...VIDEO.map(video), ...KARTINKI.map(kartinka)]);
+  Z.gotovo = Promise.race([vse, new Promise((ok) => setTimeout(ok, ZAGR_MAX))]);
+}
+</script>
 <style>
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
    PICTURE: живая сцена 9:16 из системы монтажа в карточке. COLOUR: #F5F5F7 фон, #1D1D1F текст, два серых; акцент — синий
@@ -196,6 +222,13 @@ body.sh-polosa .nav-pol{display:block}
 .vstup h1{margin:0;white-space:nowrap;font-weight:500;font-size:clamp(20px,calc((100vw - 2 * var(--pole-ofer))/12.1),36px);line-height:1.08;letter-spacing:-.05em;text-align:center;transform-origin:50% 50%;opacity:0;transform:scale(var(--vst-masht))}
 .vstup h1 .tiho{color:var(--tihiy)}
 .vstup.poyav h1{opacity:1;transition:opacity .3s ease}
+/* полоска «загружаю» под оффером, пока грузится первая анимация (14.12); размеры и цвет — ручки --zg-* */
+:root{--zg-niz:64px;--zg-shir:220px;--zg-vys:3px;--zg-cvet:#2F5FD6;--zg-tekst:12px;--zg-tekst-cvet:#86868B;--zg-otst:10px}
+.vstup-zagr{position:fixed;left:50%;bottom:calc(var(--zg-niz) + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(56vw,var(--zg-shir));text-align:center;opacity:0;transition:opacity .4s ease}
+.vstup.poyav .vstup-zagr.vid{opacity:1}.vstup.uhod .vstup-zagr{opacity:0;transition:opacity .2s ease}
+.vstup-zagr i{display:block;height:var(--zg-vys);border-radius:var(--zg-vys);background:rgba(29,29,31,.08);overflow:hidden}
+.vstup-zagr i b{display:block;height:100%;width:100%;border-radius:var(--zg-vys);background:var(--zg-cvet);transform-origin:0 50%;transform:scaleX(var(--zg,0));transition:transform .3s ease}
+.vstup-zagr span{display:block;margin-top:var(--zg-otst);font-size:var(--zg-tekst);letter-spacing:0;color:var(--zg-tekst-cvet)}
 .vstup.uhod{background:transparent;transition:background var(--vst-poezdka) ease}
 .vstup.uhod h1{transition:transform var(--vst-poezdka) cubic-bezier(.65,0,.25,1)}
 html.vst-idet #ofer{opacity:0}
@@ -246,7 +279,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
     if (sloy) { sloy.remove(); sloy = null; } kor.classList.remove('vst-idet'); if (!srazu) return; nol.textContent = '0\u00A0минут'; };
   const propusk = () => konec(true);
   const igrat = () => { konec(false); if (tishe.matches) return; idet = true; scrollTo(0, 0);
-    sloy = document.createElement('div'); sloy.className = 'vstup'; sloy.setAttribute('aria-hidden', 'true'); sloy.innerHTML = '<h1>' + ofer.innerHTML + '</h1>';
+    sloy = document.createElement('div'); sloy.className = 'vstup'; sloy.setAttribute('aria-hidden', 'true'); sloy.innerHTML = '<h1>' + ofer.innerHTML + '</h1><div class="vstup-zagr"><i><b></b></i><span>загружаю</span></div>';
     document.body.appendChild(sloy); kor.classList.add('vst-idet'); const h = sloy.firstChild;
     ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => addEventListener(e, propusk, {capture: true, passive: true}));
     // оффер показываем, когда загружен его шрифт (только он, не дольше 1 с), — тогда он не меняет размер на лету и едет на место плавно
@@ -256,7 +289,13 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
       // шрифт так и не загрузился (медленный интернет в Телеграме) — вступление не играем, иначе оффер покажется чужим шрифтом
       // и на глазах сменится на Stolzl, «станет крупнее» (замечание владельца 08.12 15:17). Сайт сразу как есть.
       if (document.fonts && !document.fonts.check('500 36px Stolzl')) { konec(true); return; } requestAnimationFrame(() => sloy && sloy.classList.add('poyav'));
-    potom(() => { if (!sloy) return;
+    // оффер стоит по центру, пока не загрузится первая анимация; полоска появляется, только если ждать дольше паузы
+    const zg = sloy.querySelector('.vstup-zagr'), Z = window.__ZAGR;
+    if (Z) Z.naDolyu = (d) => { if (zg) zg.style.setProperty('--zg', d.toFixed(3)); };
+    if (Z && zg) zg.style.setProperty('--zg', Z.dolya.toFixed(3));
+    const pauza = new Promise((ok) => potom(ok, sek('--vst-pauza')));
+    potom(() => { if (zg && sloy) zg.classList.add('vid'); }, sek('--vst-pauza'));
+    Promise.all([pauza, Z ? Z.gotovo : null]).then(() => { if (!sloy || !idet) return; if (zg) zg.style.setProperty('--zg', '1');
       // мерим сами строки текста (а не ширину блока): у настоящего оффера блок во всю ширину, у копии — по тексту; из-за этого
       // раньше копия вырастала крупнее и в конце скачком садилась (замечание владельца 08.12 11:45). Масштаб — по размеру шрифта.
       const tekst = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
@@ -264,7 +303,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
       const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
       sloy.classList.add('uhod'); h.style.transform = `translate(${dx}px,${dy}px) scale(${m})`;
       potom(() => { kor.classList.remove('vst-idet'); if (sloy) { sloy.remove(); sloy = null; } idet = false;
-        ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => removeEventListener(e, propusk, true)); posle(); }, sek('--vst-poezdka')); }, sek('--vst-pauza')); };
+        ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((e) => removeEventListener(e, propusk, true)); posle(); }, sek('--vst-poezdka')); }); };
     zhdat.then(idti, idti);
   };
   window.__VST = {igrat, blik: posle};
@@ -1503,12 +1542,12 @@ body.zv-obv .zv-kn{background:transparent;color:var(--sin);box-shadow:inset 0 0 
 <p class="pv-snoska">* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой в&nbsp;России</p>
 </footer>
 
-<script src="demo/demo.js?v=2026-12-14"></script><!-- ?v= — новая версия анимации доходит сразу, без старой копии в памяти браузера; поменял demo.js — поменяй дату -->
+<script src="demo/demo.js?v=2026-12-14c"></script><!-- ?v= — новая версия анимации доходит сразу, без старой копии в памяти браузера; поменял demo.js — поменяй дату -->
 <script>
 // первая анимация стартует, когда шрифт оффера уже пришёл: её видео (~2 МБ) не отнимают у телефона первые секунды —
 // оффер появляется сразу и при первом заходе (замечание владельца 08.12 11:55); пока идёт вступление, сцену всё равно не видно
 { const start = () => { try { rilsometDemo(document.getElementById('scena'), 'demo/', document.getElementById('polosa')); } catch (e) { console.error(e); } };
-  Promise.race([document.fonts ? document.fonts.load('500 36px Stolzl').catch(() => {}) : Promise.resolve(), new Promise((r) => setTimeout(r, 1000))]).then(() => setTimeout(start, 200)); }
+  (window.__ZAGR ? window.__ZAGR.gotovo : Promise.resolve()).then(start, start); }
 </script>
 
 <style>
