@@ -57,6 +57,8 @@
 }
 </script>
 <style>
+/* iPhone сам увеличивает шрифты на некоторых страницах — запрещаем, шрифты ровно как задано (21.12) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* VOICE: спокойно и точно, как Apple. IDEA: первый экран — сам продукт в работе: настоящая анимация «Claude сам монтирует».
    PICTURE: живая сцена 9:16 из системы монтажа в карточке. COLOUR: #F5F5F7 фон, #1D1D1F текст, два серых; акцент — синий
    из значка «0 мин» (кнопки и главное «0 минут»); зелёная точка — только «работает». TYPE: Stolzl.
@@ -370,7 +372,17 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .dp-pusk{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;
  background:rgba(0,0,0,.45);color:#FFFFFF;opacity:0;transform:translateZ(0) scale(.85);transition:opacity .2s,transform .2s;pointer-events:none}
 .dp-pusk svg{width:30px;height:30px;margin-left:3px}
-.dp-v.pauza .dp-pusk{opacity:1;transform:translateZ(0)}
+.dp-v.pauza .dp-pusk,.dp-v.zablok .dp-pusk{opacity:1;transform:translateZ(0)}
+/* «Слабый интернет» (слово владельца 21.12 17:41): видео не пошло за 1,5 с или встало подгружаться — поверх первого кадра
+   спокойная плашка с бегущей полоской; пошло — исчезает сама */
+.dp-slab{position:absolute;left:50%;top:50%;z-index:3;width:max-content;max-width:80%;transform:translate(-50%,-50%) translateZ(0);padding:10px 16px 9px;border-radius:16px;
+ background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FFFFFF;font-size:13px;line-height:1.25;
+ text-align:center;opacity:0;transition:opacity .25s ease;pointer-events:none}
+.dp-slab i{display:block;position:relative;height:2px;margin-top:7px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.dp-slab i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;border-radius:2px;background:#FFFFFF;animation:dp-slab 1.1s ease-in-out infinite}
+@keyframes dp-slab{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+.dp-v.medl .dp-slab{opacity:1}
+.dp-v.medl .dp-pusk{opacity:0}
 .dp-pil{position:absolute;left:var(--dp-pil-otst);top:var(--dp-pil-otst);padding:5px 11px;border-radius:980px;font-size:var(--dp-pil);font-weight:500;line-height:1.2;
  background:rgba(0,0,0,.45);color:#FFFFFF}
 .dp-po .dp-pil{background:var(--a)}
@@ -450,7 +462,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </div>
 <div class="dp-lenta" id="dp-lenta">
 <article class="dp-sl dp-do" data-para="rey7628" aria-label="До: исходник">
-<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" src="demo/dp/v/rey7628-do-kadr.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/rey7628-do/spisok" data-lite="demo/dp/rey-do-13min.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/rey7628-do-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/rey7628-do/spisok" data-lite="demo/dp/rey-do-13min.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
 <li><b>13 мин</b><span>длина</span></li>
@@ -461,7 +473,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ul>
 </article>
 <article class="dp-sl dp-po" data-para="rey7628" aria-label="После: готовый Reels">
-<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" src="demo/dp/v/rey7628-posle-kadr.jpg" alt="" decoding="async"><video data-src="demo/dp/v/rey7628-posle.mp4" data-lite="demo/dp/rey-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/rey7628-posle-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/rey7628-posle/spisok" data-lite="demo/dp/rey-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
 <li><b>1 мин</b><span>длина</span></li>
@@ -476,7 +488,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ul>
 </article>
 <article class="dp-sl dp-do" data-para="sem2638" aria-label="До: исходник">
-<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" src="demo/dp/v/sem2638-do-kadr.jpg" alt="" decoding="async"><video data-src="demo/dp/v/sem2638-do.mp4" data-lite="demo/dp/lite/sem2638-do.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2638-do-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2638-do/spisok" data-lite="demo/dp/lite/sem2638-do.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
 <li><b>1:03</b><span>длина</span></li>
@@ -486,7 +498,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ul>
 </article>
 <article class="dp-sl dp-po" data-para="sem2638" aria-label="После: готовый Reels">
-<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" src="demo/dp/v/sem2638-posle-kadr.jpg" alt="" decoding="async"><video data-src="demo/dp/v/sem2638-posle.mp4" data-lite="demo/dp/lite/sem2638-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2638-posle-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2638-posle/spisok" data-lite="demo/dp/lite/sem2638-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
 <li><b>0:29</b><span>длина</span></li>
@@ -501,7 +513,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ul>
 </article>
 <article class="dp-sl dp-do" data-para="sem2655" aria-label="До: исходник">
-<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" src="demo/dp/v/sem2655-do-kadr.jpg" alt="" decoding="async"><video data-src="demo/dp/v/sem2655-do.mp4" data-lite="demo/dp/lite/sem2655-do.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2655-do-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2655-do/spisok" data-lite="demo/dp/lite/sem2655-do.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
 <li><b>1:18</b><span>длина</span></li>
@@ -511,7 +523,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </ul>
 </article>
 <article class="dp-sl dp-po" data-para="sem2655" aria-label="После: готовый Reels">
-<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" src="demo/dp/v/sem2655-posle-kadr.jpg" alt="" decoding="async"><video data-src="demo/dp/v/sem2655-posle.mp4" data-lite="demo/dp/lite/sem2655-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+<div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2655-posle-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2655-posle/spisok" data-lite="demo/dp/lite/sem2655-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
 <li><b>0:29</b><span>длина</span></li>
@@ -530,79 +542,119 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 </div>
 </section>
 <script>
-// «До / после»: пары «до → после» подряд в одной ленте. v2 (слово владельца 21.12 08:21 — сразу идеальное качество, без чёрного экрана,
-// стоп/пуск нажатием, без тормозов): короткие видео — цельные mp4 1080p (data-src), 13 минут Рей — кусочки по 2 с в 1080p (data-hls);
-// поверх каждого видео — его первый кадр (dp-kadr), пока видео не пошло; заранее грузятся текущее и соседние, дальние выгружаются
-// (телефон держит в памяти не больше трёх видео); в окне образца файлов нет — берётся лёгкая копия (data-lite).
+// «До / после»: пары «до → после» подряд в одной ленте. Короткие видео — цельные mp4 1080p (data-src), 13 минут Рей — кусочки по 2 с
+// в 1080p (data-hls); поверх каждого видео — его первый кадр (dp-kadr), пока видео не пошло.
+// v3 (21.12 15:47, разбор владельца: «само не стартует», «назад — заедает»):
+//  · «играй» запоминается и срабатывает, как только видео готово (canplay), — а не уходит в пустоту, если адрес ещё не пришёл;
+//  · 13 минут Рей получают адрес сразу (.m3u8 на сайте есть всегда);
+//  · «заранее» смотрит на коробку телефона (#korobka) — первая пара грузится до того, как блок виден;
+//  · держим не больше трёх видео (текущее и соседи), блок ушёл с экрана — отпускаем все (у iPhone мало декодеров видео на страницу);
+//  · лёгкие копии (data-lite) — только в окне образца; на сайте при сбое видео просто пробует ещё раз;
+//  · пока человек ни разу не нажал на страницу, видео сразу идут без звука (без неудачных попыток со звуком, которые
+//    на iPhone ставят видео на паузу); первое нажатие — звук; если телефон запрещает любое самовключение
+//    (энергосбережение), посередине значок ▶.
 { const s = document.getElementById('dp'), lenta = document.getElementById('dp-lenta');
   const sl = [...lenta.querySelectorAll('.dp-sl')], vid = sl.map((x) => x.querySelector('video')), ram = sl.map((x) => x.querySelector('.dp-v')), tchO = s.querySelector('.dp-tch');
   sl.forEach((x, i) => { const t = document.createElement('i'); if (!i) t.className = 'on'; tchO.appendChild(t); }); const tch = [...tchO.children];
+  const obrazec = !/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname); // окно образца: там нет полных видео, только лёгкие копии
   const HLSJS = 'demo/dp/hls.min.js'; // hls.js 1.5.20 (Apache-2.0), своим файлом — без чужих серверов
   let hlsZagr = null;
   const hlsLib = () => hlsZagr || (hlsZagr = new Promise((ok, ne) => { const x = document.createElement('script'); x.src = HLSJS; x.onload = () => ok(window.Hls); x.onerror = ne; document.head.appendChild(x); }));
-  // звук (слово владельца 21.12 08:53): со звуком сразу. Браузеры (особенно iPhone) не дают видео играть со звуком, пока человек
-  // ни разу не нажал на страницу; тогда видео идёт без звука, кнопка звука мигает, а первое же нажатие где угодно на странице
-  // (или на само видео) включает звук — и дальше все видео идут со звуком.
-  let tek = 0, vidno = false, zvuk = true, blizko = false; const ruchnaya = new Set();
-  const znak = () => { const v = vid[tek]; const slyshno = zvuk && v && !v.muted; s.classList.toggle('zvuk-on', slyshno); s.classList.toggle('zhdu-zvuk', zvuk && !!v && v.muted && !v.paused);
+  let tek = 0, vidno = false, zvuk = true, razreshen = false, blizko = false; const ruchnaya = new Set(), hochu = vid.map(() => false), popytki = vid.map(() => 0);
+  const zhdet = (v) => zvuk && v.muted; // звук хотим, а видео пока без звука
+  // без звука — и свойством, и атрибутом muted: iPhone разрешает самовключение только «немому» видео
+  const nemoe = (v, da) => { v.muted = da; if (da) v.setAttribute('muted', ''); else v.removeAttribute('muted'); };
+  const znak = () => { const v = vid[tek]; const slyshno = !!v && !v.muted; s.classList.toggle('zvuk-on', slyshno); s.classList.toggle('zhdu-zvuk', !!v && zhdet(v) && !v.paused);
     s.querySelectorAll('.dp-zvuk').forEach((x) => x.setAttribute('aria-label', slyshno ? 'Выключить звук' : 'Включить звук')); };
-  const pusk = (v) => { v.muted = !zvuk; const p = v.play();
-    if (p && p.catch) p.catch((e) => { if (!v.muted && e && e.name === 'NotAllowedError') { v.muted = true; const q = v.play(); if (q && q.catch) q.catch(() => {}); } znak(); });
-    if (p && p.then) p.then(znak); else znak(); };
-  const zapas = (v) => { const l = v.dataset.lite; if (!l || v.dataset.zapas) return; v.dataset.zapas = '1'; if (v.__hls) { v.__hls.destroy(); v.__hls = null; } v.src = l; v.load(); if (vidno && vid.indexOf(v) === tek) pusk(v); };
-  const cherezHls = (v, u) => hlsLib().then((H) => { if (!H || !H.isSupported()) { v.src = u + '.m3u8'; return; }
-    const h = new H({maxBufferLength: 10, startLevel: -1}); v.__hls = h; h.loadSource(u + '.txt'); h.attachMedia(v);
-    h.on(H.Events.ERROR, (e, d) => { if (d && d.fatal) zapas(v); }); }).catch(() => zapas(v));
-  // загрузить заранее: mp4 — сразу в полном качестве, браузер качает начало; кусочки — первые секунды
-  const zagr = (v) => { if (v.dataset.est) return; v.dataset.est = '1'; v.preload = 'auto';
+  // запасной ход при сбое загрузки: в образце — лёгкая копия; на сайте — ещё раз тот же адрес (до 3 раз)
+  const sboy = (v) => { const k = vid.indexOf(v);
+    if (obrazec && v.dataset.lite && !v.dataset.zapas) { v.dataset.zapas = '1'; if (v.__hls) { v.__hls.destroy(); v.__hls = null; } v.src = v.dataset.lite; v.load(); return; }
+    if (popytki[k]++ >= 3) return; setTimeout(() => { delete v.dataset.est; if (v.__hls) { v.__hls.destroy(); v.__hls = null; } zagr(v); }, 800 * popytki[k]); };
+  // Быстрый способ (21.12 17:50): кусочки по 2 с через hls.js — и в Safari/iPhone (там ManagedMediaSource). Проверено в движке
+  // Safari: старт 0,3 с против 2,5–3,5 с у встроенного способа Safari, а возврат к видео после выгрузки у встроенного зависал.
+  // Встроенный способ (.m3u8 самим Safari) — только если быстрого в браузере нет (очень старые телефоны).
+  const cherezHls = (v, u) => hlsLib().then((H) => { if (!v.dataset.est || v.__hls) return;
+    if (!H || !H.isSupported()) { v.src = u + (obrazec ? '.txt' : '.m3u8'); v.load(); return; }
+    const k = vid.indexOf(v); v.disableRemotePlayback = true;
+    const h = new H({maxBufferLength: k === tek ? 20 : 4, maxMaxBufferLength: 30, backBufferLength: 10}); v.__hls = h; h.loadSource(u + (obrazec ? '.txt' : '.m3u8')); h.attachMedia(v);
+    h.on(H.Events.ERROR, (e, d) => { if (d && d.fatal) sboy(v); }); }).catch(() => sboy(v));
+  // загрузить: mp4 — адрес сразу; кусочки — быстрым способом (cherezHls)
+  const zagr = (v) => { const k = vid.indexOf(v); v.preload = k === tek ? 'auto' : 'metadata'; if (v.__hls) v.__hls.config.maxBufferLength = k === tek ? 20 : 4; if (v.dataset.est) return; v.dataset.est = '1';
+    if (obrazec && v.dataset.lite) v.dataset.zapas = '1'; // в окне образца нет полных видео — сразу лёгкая копия
     if (v.dataset.zapas) { v.src = v.dataset.lite; v.load(); return; }
-    if (v.dataset.src) { v.addEventListener('error', () => zapas(v), {once: true}); v.src = v.dataset.src; v.load(); return; }
+    if (v.dataset.src) { v.src = v.dataset.src; v.load(); return; }
     const u = v.dataset.hls; if (!u) return;
-    if (v.canPlayType('application/vnd.apple.mpegurl') !== '') fetch(u + '.m3u8', {method: 'HEAD'}).then((r) => { if (r.ok) { v.src = u + '.m3u8'; v.load(); } else cherezHls(v, u); }, () => cherezHls(v, u));
-    else cherezHls(v, u); };
-  // выгрузить далёкое видео: освобождает память телефона; поверх снова встаёт первый кадр
-  const vygr = (v, k) => { if (!v.dataset.est) return; delete v.dataset.est; v.pause(); if (v.__hls) { v.__hls.destroy(); v.__hls = null; } v.removeAttribute('src'); v.load(); ram[k].classList.remove('idet', 'pauza'); };
-  const sosedi = () => vid.forEach((v, k) => { const d = Math.abs(k - tek); if (blizko && d <= 1) zagr(v); else if (d >= 3) vygr(v, k); });
-  const igrat = () => { sosedi(); vid.forEach((v, k) => { if (k !== tek) { if (!v.paused) v.pause(); v.muted = true; } });
-    const v = vid[tek]; if (vidno && !ruchnaya.has(tek)) pusk(v); else if (!v.paused) v.pause(); znak(); };
-  // первое нажатие на странице — звук разрешён: текущее видео сразу со звуком
-  // по самому видео и кнопке звука решает их собственное нажатие
-  const razreshit = (e) => { if (!zvuk || (e && e.target && e.target.closest && e.target.closest('#dp .dp-v'))) return; const v = vid[tek]; if (v && v.muted && !v.paused && vidno) { v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; znak(); }); znak(); } };
+    cherezHls(v, u); };
+  // «играй»: запоминается; если видео ещё не готово — сработает само, когда будет готово (canplay)
+  const pusk = (v) => { const k = vid.indexOf(v); hochu[k] = true; if (v.paused || v.readyState < 3) slab(k, true); zagr(v); nemoe(v, !(zvuk && razreshen));
+    const p = v.play(); if (!p || !p.catch) { znak(); return; }
+    p.then(() => { ram[k].classList.remove('zablok'); znak(); }, (e) => {
+      const nelzya = e && e.name === 'NotAllowedError';
+      if (nelzya && !v.muted) { nemoe(v, true); razreshen = false; pusk(v); return; } // звук не дали — сразу без звука
+      if (nelzya) { ram[k].classList.add('zablok'); znak(); return; } // телефон запретил любое самовключение — ▶ посередине
+      znak(); }); }; // не готово — дождёмся canplay
+  // выгрузить видео: у iPhone мало «декодеров» видео на всю страницу (первый экран, «А что по стилю?» и этот блок делят их) —
+  // держим не больше трёх видео блока (текущее и соседи), а когда блок ушёл с экрана — отпускаем все; поверх снова первый кадр
+  const vygr = (v, k) => { if (!v.dataset.est) return; delete v.dataset.est; hochu[k] = false; v.pause(); if (v.__hls) { v.__hls.destroy(); v.__hls = null; }
+    v.removeAttribute('src'); v.load(); slab(k, false); ram[k].classList.remove('idet', 'pauza', 'zablok'); };
+  // плашка «Слабый интернет»: текущее видео хотим, а оно 1,5 с не идёт (или встало подгружаться) — показать; пошло — убрать
+  ram.forEach((r) => { const x = document.createElement('span'); x.className = 'dp-slab'; x.setAttribute('aria-hidden', 'true'); x.innerHTML = 'Слабый интернет<br>видео загружается…<i></i>'; r.appendChild(x); });
+  const slabT = vid.map(() => 0);
+  const slab = (k, zhdat) => { clearTimeout(slabT[k]); slabT[k] = 0; if (!zhdat) { ram[k].classList.remove('medl'); return; }
+    slabT[k] = setTimeout(() => { const v = vid[k]; if (k === tek && vidno && hochu[k] && (v.paused || v.readyState < 3)) ram[k].classList.add('medl'); }, 1500); };
+  const igrat = () => { vid.forEach((v, k) => { if (k !== tek) slab(k, false); const d = Math.abs(k - tek); if (d <= 1 && blizko) zagr(v); else if (d >= 2) vygr(v, k); if (k !== tek) { hochu[k] = false; if (!v.paused) v.pause(); nemoe(v, true); } });
+    const v = vid[tek]; if (vidno && !ruchnaya.has(tek)) pusk(v); else { hochu[tek] = false; if (!v.paused) v.pause(); } znak(); };
+  vid.forEach((v, k) => {
+    ['canplay', 'loadeddata'].forEach((ev) => v.addEventListener(ev, () => { if (hochu[k] && k === tek && vidno && v.paused && !ruchnaya.has(k)) pusk(v); }));
+    v.addEventListener('waiting', () => { if (k === tek && hochu[k]) slab(k, true); });
+    v.addEventListener('playing', () => { slab(k, false); ram[k].classList.add('idet'); ram[k].classList.remove('pauza', 'zablok'); znak(); });
+    v.addEventListener('pause', () => { if (!hochu[k]) slab(k, false); if (ruchnaya.has(k)) ram[k].classList.add('pauza'); znak(); });
+    v.addEventListener('volumechange', () => { if (k === tek) znak(); });
+    v.addEventListener('error', () => { if (v.getAttribute('src') && v.dataset.est) sboy(v); }); });
+  // первое нажатие где угодно на странице — звук разрешён; по самому видео решает его собственное нажатие
+  const razreshit = (e) => { razreshen = true; if (!zvuk || (e && e.target && e.target.closest && e.target.closest('#dp .dp-v'))) return;
+    const v = vid[tek]; if (v && v.muted && !v.paused && vidno) { nemoe(v, false); znak(); } };
   ['pointerup', 'touchend', 'keydown'].forEach((ev) => document.addEventListener(ev, razreshit, {capture: true, passive: true}));
-  vid.forEach((v, k) => { v.addEventListener('playing', () => { ram[k].classList.add('idet'); ram[k].classList.remove('pauza'); });
-    v.addEventListener('pause', () => { if (ruchnaya.has(k)) ram[k].classList.add('pauza'); }); v.addEventListener('volumechange', () => { if (k === tek) znak(); }); });
   // какая карточка на экране — ближайшая к месту, куда лента прилипает
   const mesta = () => sl.map((x) => Math.min(x.offsetLeft - sl[0].offsetLeft, lenta.scrollWidth - lenta.clientWidth));
   const kakaya = () => { const m = mesta(), y = lenta.scrollLeft; let b = 0; m.forEach((p, i) => { if (Math.abs(p - y) < Math.abs(m[b] - y)) b = i; }); return b; };
   const kK = (n) => lenta.scrollTo({left: mesta()[n], behavior: 'smooth'});
-  // смена видео — сразу, как только лента перевалила за середину к соседнему (не ждём, пока доедет): прошлое тут же встаёт, новое тут же идёт
+  // смена видео — сразу, как только лента перевалила за середину к соседнему: прошлое тут же встаёт, новое тут же идёт
   let kadrL = 0;
   lenta.addEventListener('scroll', () => { if (lenta.scrollLeft > 8) s.classList.add('listali'); if (kadrL) return;
     kadrL = requestAnimationFrame(() => { kadrL = 0; const k = kakaya(); if (k !== tek) { tek = k; ruchnaya.delete(k); tch.forEach((t, i) => t.classList.toggle('on', i === k)); igrat(); } }); }, {passive: true});
-  new IntersectionObserver((z) => { if (z[0].isIntersecting && !blizko) { blizko = true; sosedi(); } }, {rootMargin: '1200px 0px'}).observe(lenta);
-  new IntersectionObserver((z) => { vidno = z[0].isIntersecting; igrat(); }, {threshold: .35}).observe(lenta);
-  s.querySelectorAll('.dp-zvuk').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const v = vid[tek];
-    const slyshno = zvuk && v && !v.muted; zvuk = !slyshno; v.muted = !zvuk; if (zvuk) { ruchnaya.delete(tek); zagr(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); } znak(); }));
-  // нажатие на видео: своё — стоп / пуск; соседнее (торчащий край) — лента едет к нему
+  // «заранее» и «видно» считаем по коробке телефона (на телефоне сайт листается внутри #korobka), на компьютере — по окну
+  const korobka = document.documentElement.classList.contains('korobka') ? document.getElementById('korobka') : null;
+  // заранее — только когда первый экран со своей анимацией уже загрузился (событие load) и до ленты меньше 200 px:
+  // иначе видео блока отбирают интернет у анимации первого экрана и она застывает (замечание владельца 21.12 15:57).
+  // Заранее грузится только начало первых двух видео (preload «metadata» → первые секунды), целиком — то, что играет.
+  let zagruzhen = document.readyState === 'complete'; addEventListener('load', () => { zagruzhen = true; if (ryadom) nachat(); }, {once: true});
+  let ryadom = false; const nachat = () => { if (blizko || !zagruzhen) return; blizko = true; hlsLib().catch(() => {}); zagr(vid[0]); if (vid[1]) zagr(vid[1]); };
+  new IntersectionObserver((z) => { ryadom = z[0].isIntersecting; if (ryadom) nachat(); else { blizko = false; vid.forEach(vygr); } }, {root: korobka, rootMargin: '200px 0px'}).observe(lenta); // 200 px — пока смотрят первый экран, блок ничего не качает
+  new IntersectionObserver((z) => { vidno = z[0].isIntersecting; if (vidno) blizko = true; igrat(); }, {root: korobka, threshold: .35}).observe(lenta);
+  s.querySelectorAll('.dp-zvuk').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); razreshen = true; const v = vid[tek];
+    const slyshno = !v.muted; zvuk = !slyshno; nemoe(v, !zvuk); if (zvuk && v.paused) { ruchnaya.delete(tek); pusk(v); } znak(); }));
+  // нажатие на видео: своё — стоп / пуск (если шло без звука, а звук хотим, — первое нажатие включает звук); соседнее — лента едет к нему
   sl.forEach((x, k) => x.addEventListener('click', (e) => { if (e.target.closest('.dp-zvuk') || e.target.closest('.dp-skr')) return;
     if (k !== tek) { kK(k); return; } if (!e.target.closest('.dp-v')) return;
-    const v = vid[k]; if (v.paused) { ruchnaya.delete(k); zagr(v); pusk(v); }
-    else if (zvuk && v.muted) { v.muted = false; znak(); } // шло без звука (браузер не дал) — первое нажатие включает звук, а не паузу
-    else { ruchnaya.add(k); v.pause(); } znak(); }));
-  // перемотка: тянешь пальцем по линии — видео встаёт на это место; время — минуты:секунды (обновляется по ходу видео, без лишних перерисовок)
+    const v = vid[k]; razreshen = true;
+    if (v.paused) { ruchnaya.delete(k); pusk(v); }
+    else if (zvuk && v.muted) { nemoe(v, false); znak(); }
+    else { ruchnaya.add(k); hochu[k] = false; slab(k, false); v.pause(); } }));
+  // перемотка: тянешь пальцем по линии — видео встаёт на это место; время — минуты:секунды
   const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   sl.forEach((x, k) => { const o = x.querySelector('.dp-skr'), tr = o.querySelector('.dp-tr'), v = vid[k], t1 = o.querySelectorAll('.dp-t1'), t2 = o.querySelectorAll('.dp-t2'), puz = o.querySelector('.dp-puz');
     let bylo = -1;
     const pis = () => { const d = v.duration, t = v.currentTime; if (!o.classList.contains('tyanu')) o.style.setProperty('--p', d ? t / d : 0);
       const c = Math.floor(t || 0); if (c !== bylo) { bylo = c; const m = mmss(t); t1.forEach((e) => { e.textContent = m; }); }
-      if (d && !o.dataset.d) { o.dataset.d = '1'; t2.forEach((e) => { e.textContent = mmss(d); }); } };
+      if (d && isFinite(d) && !o.dataset.d) { o.dataset.d = '1'; t2.forEach((e) => { e.textContent = mmss(d); }); } };
     const kuda = (e) => { const r = tr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); o.style.setProperty('--p', p);
       if (v.duration) { v.currentTime = p * v.duration; const m = mmss(p * v.duration); puz.textContent = m; t1.forEach((y) => { y.textContent = m; }); } };
     tr.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); zagr(v); try { tr.setPointerCapture(e.pointerId); } catch (z) {} o.classList.add('tyanu'); kuda(e); });
     tr.addEventListener('pointermove', (e) => { if (o.classList.contains('tyanu')) kuda(e); });
     const otpustil = () => { if (!o.classList.contains('tyanu')) return; o.classList.remove('tyanu'); pis(); };
     tr.addEventListener('pointerup', otpustil); tr.addEventListener('pointercancel', otpustil);
-    ['loadedmetadata', 'timeupdate', 'seeked'].forEach((ev) => v.addEventListener(ev, pis)); });
+    ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach((ev) => v.addEventListener(ev, pis)); });
   window.__DP = {k: kK, snova: () => { s.classList.remove('listali'); lenta.scrollTo({left: 0}); }}; }
 </script>
 
