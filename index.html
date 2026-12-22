@@ -329,7 +329,7 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 /* Блок «До / после» (слово владельца 21.12): сразу под первым экраном — обещание, а следом доказательство.
    Карточка, внутри лента вбок: первым стоит исходник «до», справа торчит край «после» — человек смахивает влево и видит готовый Reels.
    Под каждым видео — список пунктов (слово владельца 21.12 06:34, по его посту): у «до» первой строкой длина, дальше
-   недостатки прочерками; у «после» — длина и всё, что сделал Рилсомёт. Видео — кейс Рей: «до» — весь исходник, 13 мин,
+   недостатки крестиками; у «после» — длина и всё, что сделал Рилсомёт. Видео — кейс Рей: «до» — весь исходник, 13 мин,
    «после» — готовый ролик целиком; умная подача (HLS) в demo/dp/hls, как сделать — demo/dp/hls/README.md. Играет только то видео, что на экране; второе стоит.
    Цвета — только готовые сочетания сайта: чёрный (как «Не залетел»), бежевый (как «Как это работает»), белый.
    Ручки — --dp-* (подбираются в образце). */
@@ -402,6 +402,14 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 .dp-sp b{font-weight:500;font-size:var(--dp-chislo);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--z)}
 .dp-do .dp-sp b{opacity:var(--dp-do-prozr)}
 .dp-po .dp-sp b{color:var(--a)}
+/* строка «длина» — пилюля во всю ширину (выбор владельца 22.12): у «до» тихая серая, у «после» синяя. Ручки — --dp-dl-* */
+:root{--dp-dl-chislo:26px;--dp-dl-tx:15px;--dp-dl-pole:11px;--dp-dl-bok:16px;--dp-dl-radius:30px;--dp-dl-niz:6px}
+.dp-sp .dp-dl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:var(--dp-dl-niz);padding:var(--dp-dl-pole) var(--dp-dl-bok);border-radius:var(--dp-dl-radius);background:var(--mf);font-size:var(--dp-dl-tx);white-space:nowrap}
+.dp-sp .dp-dl b{font-size:var(--dp-dl-chislo);opacity:1}
+.dp-sp .dp-dl+li{border-top:0}
+.dp-po .dp-sp .dp-dl{background:var(--a);color:rgba(255,255,255,.8)}
+.dp-po .dp-sp .dp-dl b{color:#FFFFFF}
+.dp-do .dp-sp .dp-dl b{opacity:1}
 /* перемотка (слово владельца 21.12 07:01): видно, на какой минуте, и можно пролистать все 13 минут исходника.
    Четыре вида — класс у #dp (выбран skr-pilyulya — «на видео, без подложки»): skr-liniya, skr-pilyulya, skr-taym, skr-insta; skr-tolko-do — только у «до». Ручки — --dp-skr-*. */
 :root{--dp-skr-vys:4px;--dp-skr-kn:14px;--dp-skr-otst:12px;--dp-skr-shrift:12px;--dp-skr-taym:20px}
@@ -465,18 +473,18 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/rey7628-do-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/rey7628-do/spisok" data-lite="demo/dp/rey-do-13min.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
-<li><b>13 мин</b><span>длина</span></li>
-<li><b>—</b><span>оговорки</span></li>
-<li><b>—</b><span>шёпот</span></li>
-<li><b>—</b><span>повторы</span></li>
-<li><b>—</b><span>паузы</span></li>
+<li class="dp-dl"><b>13 мин</b><span>длина</span></li>
+<li><b>✕</b><span>оговорки</span></li>
+<li><b>✕</b><span>шёпот</span></li>
+<li><b>✕</b><span>повторы</span></li>
+<li><b>✕</b><span>паузы</span></li>
 </ul>
 </article>
 <article class="dp-sl dp-po" data-para="rey7628" aria-label="После: готовый Reels">
 <div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/rey7628-posle-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/rey7628-posle/spisok" data-lite="demo/dp/rey-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
-<li><b>1 мин</b><span>длина</span></li>
+<li class="dp-dl"><b>1 мин</b><span>длина</span></li>
 <li><b>0</b><span>пауз</span></li>
 <li><b>0</b><span>оговорок</span></li>
 <li><b>0</b><span>повторов</span></li>
@@ -491,17 +499,17 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2638-do-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2638-do/spisok" data-lite="demo/dp/lite/sem2638-do.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
-<li><b>1:03</b><span>длина</span></li>
-<li><b>—</b><span>оговорки</span></li>
-<li><b>—</b><span>повторы</span></li>
-<li><b>—</b><span>паузы</span></li>
+<li class="dp-dl"><b>1:03</b><span>длина</span></li>
+<li><b>✕</b><span>оговорки</span></li>
+<li><b>✕</b><span>повторы</span></li>
+<li><b>✕</b><span>паузы</span></li>
 </ul>
 </article>
 <article class="dp-sl dp-po" data-para="sem2638" aria-label="После: готовый Reels">
 <div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2638-posle-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2638-posle/spisok" data-lite="demo/dp/lite/sem2638-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
-<li><b>0:29</b><span>длина</span></li>
+<li class="dp-dl"><b>0:29</b><span>длина</span></li>
 <li><b>0</b><span>пауз</span></li>
 <li><b>0</b><span>оговорок</span></li>
 <li><b>0</b><span>повторов</span></li>
@@ -516,17 +524,17 @@ html.vst-idet .hero>:not(h1),html.vst-idet .nav,html.vst-idet .nav-pol{opacity:0
 <div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2655-do-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2655-do/spisok" data-lite="demo/dp/lite/sem2655-do.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">до</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
-<li><b>1:18</b><span>длина</span></li>
-<li><b>—</b><span>оговорки</span></li>
-<li><b>—</b><span>повторы</span></li>
-<li><b>—</b><span>паузы</span></li>
+<li class="dp-dl"><b>1:18</b><span>длина</span></li>
+<li><b>✕</b><span>оговорки</span></li>
+<li><b>✕</b><span>повторы</span></li>
+<li><b>✕</b><span>паузы</span></li>
 </ul>
 </article>
 <article class="dp-sl dp-po" data-para="sem2655" aria-label="После: готовый Reels">
 <div class="dp-vo"><div class="dp-v"><img class="dp-kadr" fetchpriority="low" src="demo/dp/v/sem2655-posle-kadr-m.jpg" alt="" decoding="async"><video data-hls="demo/dp/hls/sem2655-posle/spisok" data-lite="demo/dp/lite/sem2655-posle.mp4" muted playsinline loop preload="none"></video><span class="dp-pil">после</span><span class="dp-pusk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
 <button type="button" class="dp-zvuk" aria-label="Включить звук"><svg class="zv-vykl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg><svg class="zv-vkl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button></div><div class="dp-skr" aria-label="Перемотка"><span class="dp-t1">0:00</span><div class="dp-tr"><i class="dp-zap"></i><i class="dp-kn"><b class="dp-puz">0:00</b></i></div><span class="dp-t2">—</span><span class="dp-taym"><b class="dp-t1">0:00</b> из <span class="dp-t2">—</span></span></div></div>
 <ul class="dp-sp">
-<li><b>0:29</b><span>длина</span></li>
+<li class="dp-dl"><b>0:29</b><span>длина</span></li>
 <li><b>0</b><span>пауз</span></li>
 <li><b>0</b><span>оговорок</span></li>
 <li><b>0</b><span>повторов</span></li>
